@@ -10,7 +10,7 @@ citations. Further information for all these can be found at <https://www.generi
 
 
 The BibTeX entry for the PyGMT paper is:
-```
+```bibtex
 @article{pygmt_2026_2026GC013105,
   author       = {Tian, Dongdong and
                   Fröhlich, Yvonne and
@@ -31,7 +31,7 @@ The BibTeX entry for the PyGMT paper is:
 }
 ```
 The BibTeX entry for the latest Zenodo archive, i.e., release 0.19.0, of the PyGMT software is:
-```
+```bibtex
 @software{pygmt_2026_19398871,
   author       = {Tian, Dongdong and
                   Leong, Wei Ji and
