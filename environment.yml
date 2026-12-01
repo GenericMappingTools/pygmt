@@ -17,7 +17,7 @@ dependencies:
     - ipython
     - pyarrow-core>=16
     - rioxarray
-    # Development dependencies (general)
+    # Dev dependencies (general)
     - git-lfs
     - jupyter
     - make
@@ -51,3 +51,4 @@ dependencies:
     # Dev dependencies (type hints)
     - mypy
     - pandas-stubs
+    - pyarrow-stubs
