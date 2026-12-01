@@ -119,9 +119,9 @@ def filter1d(
 
     Examples
     --------
-    Apply a Gaussian filter to smooth a noisy time series. The input
-    contains time values in the first column and observations in the
-    second column. Setting ``end=True`` retains the endpoints.
+    Apply a Gaussian filter to smooth a noisy time series. The input contains time
+    values in the first column and observations in the second column. Setting
+    ``end=True`` retains the endpoints.
 
     >>> import numpy as np
     >>> import pygmt
