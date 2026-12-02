@@ -11,7 +11,7 @@ from pygmt._typing import PathLike, TableLike
 from pygmt.alias import Alias, AliasSystem
 from pygmt.clib import Session
 from pygmt.exceptions import GMTParameterError
-from pygmt.helpers import build_arg_list, fmt_docstring, is_given, use_alias
+from pygmt.helpers import build_arg_list, fmt_docstring, use_alias
 
 __doctest_skip__ = ["sphdistance"]
 
@@ -137,9 +137,11 @@ def sphdistance(
     aliasdict.merge(kwargs)
 
     # GMT ignores any input table when -Q is given, so reject calls that would
-    # silently discard the position data.
+    # silently discard the position data. An empty string is not a polygon file
+    # and keeps its previous behaviour: it is passed on as a bare -Q.
     voronoi = aliasdict.get("Q")
-    if is_given(voronoi) and (data is not None or x is not None or y is not None):
+    voronoi_file = isinstance(voronoi, PathLike) and voronoi
+    if voronoi_file and (data is not None or x is not None or y is not None):
         raise GMTParameterError(
             conflicts_with=("voronoi", ["data", "x", "y"]),
             reason="Input data is ignored when Voronoi polygons are given.",
@@ -152,7 +154,7 @@ def sphdistance(
                 data=data,
                 x=x,
                 y=y,
-                required=not is_given(voronoi),
+                required=x is not None or not voronoi_file,
             ) as vintbl,
             lib.virtualfile_out(kind="grid", fname=outgrid) as voutgrd,
         ):
