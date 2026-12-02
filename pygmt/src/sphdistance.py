@@ -135,13 +135,10 @@ def sphdistance(
     )
     aliasdict.merge(kwargs)
 
-    voronoi_only = (
-        isinstance(aliasdict.get("Q"), PathLike)
-        and bool(aliasdict["Q"])
-        and data is None
-        and x is None
-        and y is None
-    )
+    voronoi = aliasdict.get("Q")
+    voronoi_only = False
+    if isinstance(voronoi, PathLike) and voronoi:  # An empty filename gives a bare -Q.
+        voronoi_only = data is None and x is None and y is None
     with Session() as lib:
         with (
             lib.virtualfile_in(

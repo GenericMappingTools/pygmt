@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import numpy.testing as npt
 import pytest
+import xarray as xr
 from pygmt import sphdistance
 from pygmt.clib import Session
 from pygmt.enums import GridRegistration, GridType
@@ -73,6 +74,7 @@ def test_sphdistance_voronoi(array, tmp_path, with_node_table):
     """
     polygons = tmp_path / "polygons.txt"
     nodes = tmp_path / "nodes.txt" if with_node_table else None
+    # Precompute Voronoi polygons using sphtriangulate.
     with Session() as lib:
         with lib.virtualfile_in(check_kind="vector", data=array) as vintbl:
             args = [vintbl, "-Qv"]
@@ -86,10 +88,8 @@ def test_sphdistance_voronoi(array, tmp_path, with_node_table):
     )
     assert actual is not None
     assert expected is not None
-    assert actual.dims == expected.dims
-    for dim in actual.dims:
-        npt.assert_array_equal(actual.coords[dim], expected.coords[dim])
-    npt.assert_allclose(actual, expected, rtol=1e-6)
+    assert actual.coords.equals(expected.coords)
+    xr.testing.assert_allclose(a=actual, b=expected, rtol=1e-6, atol=0)
 
 
 def test_sphdistance_fails(array):
