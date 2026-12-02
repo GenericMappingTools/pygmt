@@ -11,7 +11,7 @@ from pygmt._typing import PathLike, TableLike
 from pygmt.alias import Alias, AliasSystem
 from pygmt.clib import Session
 from pygmt.exceptions import GMTParameterError
-from pygmt.helpers import build_arg_list, fmt_docstring, use_alias
+from pygmt.helpers import build_arg_list, fmt_docstring, is_given, use_alias
 
 __doctest_skip__ = ["sphdistance"]
 
@@ -57,10 +57,9 @@ def sphdistance(
     data
         Pass in (x, y) or (longitude, latitude) values by
         providing a file name to an ASCII data table, a 2-D
-        $table_classes. The coordinate table may be omitted when ``voronoi``
-        is provided.
+        $table_classes. Must not be combined with ``voronoi``.
     x/y : 1-D arrays
-        Arrays of x and y coordinates.
+        Arrays of x and y coordinates. Must not be combined with ``voronoi``.
     $outgrid
     $spacing
     single_form : bool
@@ -98,7 +97,9 @@ def sphdistance(
     voronoi : str or pathlib.Path
         File with precomputed Voronoi polygons, such as the output of
         :gmt-docs:`sphtriangulate.html` with ``-Qv``. By default, Voronoi polygons
-        are constructed from the input coordinates.
+        are constructed from the input coordinates. Must not be combined with
+        ``data``, ``x``, or ``y``, because input data is ignored when this parameter
+        is set.
     $region
     $verbose
 
@@ -135,7 +136,15 @@ def sphdistance(
     )
     aliasdict.merge(kwargs)
 
+    # GMT ignores any input table when -Q is given, so reject calls that would
+    # silently discard the position data.
     voronoi = aliasdict.get("Q")
+    if is_given(voronoi) and (data is not None or x is not None or y is not None):
+        raise GMTParameterError(
+            conflicts_with=("voronoi", ["data", "x", "y"]),
+            reason="Input data is ignored when Voronoi polygons are given.",
+        )
+
     with Session() as lib:
         with (
             lib.virtualfile_in(
@@ -143,9 +152,7 @@ def sphdistance(
                 data=data,
                 x=x,
                 y=y,
-                required=(
-                    x is not None or not (isinstance(voronoi, PathLike) and voronoi)
-                ),
+                required=not is_given(voronoi),
             ) as vintbl,
             lib.virtualfile_out(kind="grid", fname=outgrid) as voutgrd,
         ):
