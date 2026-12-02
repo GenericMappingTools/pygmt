@@ -15,7 +15,7 @@
 ### Enhancements
 
 * BREAKING: Figure.coast: Add parameter 'river_lakes' for setting fills of river-lakes separately ([#4376](https://github.com/GenericMappingTools/pygmt/pull/4376))
-* Figure.colorbar: Add parameter 'no_font_scaling' (for -H option) ([#4783](https://github.com/GenericMappingTools/pygmt/pull/4783))
+* Figure.colorbar: Add alias 'no_font_scaling' for option '-H' ([#4783](https://github.com/GenericMappingTools/pygmt/pull/4783))
 * Figure.directional_rose: Add parameter 'upright_labels' to force readable labels for rotated projections ([#4867](https://github.com/GenericMappingTools/pygmt/pull/4867))
 * Figure.histogram: Add parameter 'out_range' to handle extreme values ([#4882](https://github.com/GenericMappingTools/pygmt/pull/4882))
 * Figure.histogram: Add parameters to annotate bars ([#4895](https://github.com/GenericMappingTools/pygmt/pull/4895))
@@ -26,7 +26,7 @@
 * Figure.histogram: Let parameter 'series' accept a sequence ([#4899](https://github.com/GenericMappingTools/pygmt/pull/4899))
 * Figure.hlines/Figure.vlines: Add the parameter 'panel' to specify the subplot panel ([#4892](https://github.com/GenericMappingTools/pygmt/pull/4892))
 * Figure.image: Add parameter 'fgcolor'/'bgcolor'/'transparent_color' ([#4872](https://github.com/GenericMappingTools/pygmt/pull/4872))
-* pygmt.blockmean/blockmedian/blockmode: Add parameter 'center' (-C) ([#4780](https://github.com/GenericMappingTools/pygmt/pull/4780))
+* pygmt.blockmean/blockmedian/blockmode: Add alias 'center' for option '-C' ([#4780](https://github.com/GenericMappingTools/pygmt/pull/4780))
 
 ### Deprecations
 
