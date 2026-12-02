@@ -14,9 +14,9 @@ from pygmt.helpers import (
     build_arg_list,
     fmt_docstring,
     is_nonstr_iter,
-    sequence_join,
     use_alias,
 )
+from pygmt.src._common import _parse_series
 
 
 def _explicit_series(series) -> np.ndarray:
@@ -157,14 +157,13 @@ def makecpt(
         append **-** to build ranges *start*-*start+1* as labels instead.
     series : str or array-like
         [*min/max/inc*\ [**+b**\|\ **l**\|\ **n**]\|\ *file*\|\ *list*].
-        A two-value sequence specifies *min* and *max*. A three-value sequence
-        adds *inc*. A one-dimensional sequence of four or more finite real
-        numbers specifies the boundaries directly. For example,
-        ``series=[0, 0.25, 0.9, 2]`` creates three color slices. Masked entries
-        are skipped when reading explicit boundaries. A string can contain a
-        file name, GMT's range syntax, or a comma-separated list of boundaries.
-        Use GMT's string syntax to specify two or three explicit boundaries or
-        a list of absolute times.
+        A sequence of two values specifies *min* and *max*. A list or tuple of
+        three values adds *inc*. Any other sequence is interpreted as a list of
+        color slice boundaries; for example, ``series=[0, 0.25, 0.9, 2]``
+        creates three color slices. Masked entries are skipped when reading
+        explicit boundaries. A string can contain a file name, GMT's range
+        syntax, or a comma-separated list of boundaries. Use GMT's string syntax
+        to specify two or three explicit boundaries or a list of absolute times.
         If ``series`` is omitted, use the range of the master CPT. The **+n**
         modifier sets the number of boundaries, which is one more than the
         number of color slices. For details on array creation, see
@@ -232,16 +231,17 @@ def makecpt(
     ).add_common(
         V=verbose,
     )
-    series = kwargs.pop("T", None)
-    aliasdict.merge(kwargs)
-
+    series = _parse_series(kwargs.pop("T", None))
     if is_nonstr_iter(series):
         if not hasattr(series, "__len__"):
             series = tuple(series)
-        if (size := len(series)) <= 3:
-            series = sequence_join(tuple(series), sep="/", ndim=1) if size else ""
+        if len(series) == 2:
+            # Unlike other modules using _parse_series, a two-value sequence
+            # means *min*/*max* for makecpt.
+            series = "/".join(str(item) for item in series)
         else:
             series = _explicit_series(series)
+    aliasdict.merge(kwargs)
 
     with Session() as lib:
         series_context = (

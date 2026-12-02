@@ -113,7 +113,8 @@ def test_makecpt_output_cpt_file():
         pytest.param([0, 2], "0/2", id="two-value-list"),
         pytest.param(np.array([0, 2]), "0/2", id="two-value-array"),
         pytest.param((0, 2, 0.5), "0/2/0.5", id="three-value-tuple"),
-        pytest.param(np.array([0, 2, 0.5]), "0/2/0.5", id="three-value-array"),
+        # A three-element array is explicit boundaries, not *min*/*max*/*inc*.
+        pytest.param(np.array([0, 2, 0.5]), "0,2,0.5", id="three-value-array"),
         pytest.param(
             np.array(["2020-01-01", "2020-01-15"], dtype="datetime64[s]"),
             "2020-01-01T00:00:00/2020-01-15T00:00:00",
