@@ -136,13 +136,16 @@ def sphdistance(
     aliasdict.merge(kwargs)
 
     voronoi = aliasdict.get("Q")
-    voronoi_only = False
-    if isinstance(voronoi, PathLike) and voronoi:  # An empty filename gives a bare -Q.
-        voronoi_only = data is None and x is None and y is None
     with Session() as lib:
         with (
             lib.virtualfile_in(
-                check_kind="vector", data=data, x=x, y=y, required=not voronoi_only
+                check_kind="vector",
+                data=data,
+                x=x,
+                y=y,
+                required=(
+                    x is not None or not (isinstance(voronoi, PathLike) and voronoi)
+                ),
             ) as vintbl,
             lib.virtualfile_out(kind="grid", fname=outgrid) as voutgrd,
         ):

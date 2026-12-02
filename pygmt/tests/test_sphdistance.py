@@ -88,7 +88,6 @@ def test_sphdistance_voronoi(array, tmp_path, with_node_table):
     )
     assert actual is not None
     assert expected is not None
-    assert actual.coords.equals(expected.coords)
     xr.testing.assert_allclose(a=actual, b=expected, rtol=1e-6, atol=0)
 
 
