@@ -2,6 +2,7 @@
 Test pygmt.makecpt.
 """
 
+from datetime import datetime
 from fractions import Fraction
 from pathlib import Path
 
@@ -111,7 +112,13 @@ def test_makecpt_output_cpt_file():
             id="masked-array",
         ),
         pytest.param([0, 2], "0/2", id="two-value-list"),
+        pytest.param((0, 2), "0/2", id="two-value-tuple"),
         pytest.param(np.array([0, 2]), "0/2", id="two-value-array"),
+        pytest.param(
+            [datetime(2020, 1, 1), datetime(2020, 1, 15)],
+            "2020-01-01T00:00:00/2020-01-15T00:00:00",
+            id="datetime-list",
+        ),
         pytest.param((0, 2, 0.5), "0/2/0.5", id="three-value-tuple"),
         # A three-element array is explicit boundaries, not *min*/*max*/*inc*.
         pytest.param(np.array([0, 2, 0.5]), "0,2,0.5", id="three-value-array"),
@@ -244,6 +251,13 @@ def test_makecpt_nonnumeric_boundaries(tmp_path, series):
             "must be one-dimensional",
             id="two-dimensional",
         ),
+        pytest.param(
+            np.arange(8).reshape(2, 4),
+            "Expected a 1-D sequence",
+            id="two-row-two-dimensional",
+        ),
+        pytest.param([], "at least two unmasked boundaries", id="empty-list"),
+        pytest.param([0.5], "at least two unmasked boundaries", id="single-list"),
         pytest.param(
             np.ma.array([0, 0.25, 0.9, 2], mask=[False, True, True, True]),
             "must provide at least two unmasked boundaries",

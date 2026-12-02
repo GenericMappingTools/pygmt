@@ -4,7 +4,7 @@ makecpt - Make GMT color palette tables.
 
 from collections.abc import Sequence
 from contextlib import nullcontext
-from typing import Literal
+from typing import Any, Literal
 
 import numpy as np
 from pygmt.alias import Alias, AliasSystem
@@ -14,6 +14,7 @@ from pygmt.helpers import (
     build_arg_list,
     fmt_docstring,
     is_nonstr_iter,
+    sequence_join,
     use_alias,
 )
 from pygmt.src._common import _parse_series
@@ -231,16 +232,22 @@ def makecpt(
     ).add_common(
         V=verbose,
     )
-    series = _parse_series(kwargs.pop("T", None))
-    if is_nonstr_iter(series):
-        if not hasattr(series, "__len__"):
-            series = tuple(series)
-        if len(series) == 2:
-            # Unlike other modules using _parse_series, a two-value sequence
-            # means *min*/*max* for makecpt.
-            series = "/".join(str(item) for item in series)
-        else:
-            series = _explicit_series(series)
+    series: Any = kwargs.pop("T", None)
+    if isinstance(series, (list, tuple)) and len(series) == 3:
+        # sequence_join keeps the one-dimensional check and the ISO format for
+        # datetime values, which _parse_series does not.
+        series = sequence_join(tuple(series), sep="/", ndim=1)
+    else:
+        series = _parse_series(series)
+        if is_nonstr_iter(series):
+            if not hasattr(series, "__len__"):
+                series = tuple(series)
+            if len(series) == 2:
+                # Unlike other modules using _parse_series, a two-value
+                # sequence means *min*/*max* for makecpt.
+                series = sequence_join(tuple(series), sep="/", ndim=1)
+            else:
+                series = _explicit_series(series)
     aliasdict.merge(kwargs)
 
     with Session() as lib:
