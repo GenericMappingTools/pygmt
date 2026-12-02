@@ -4,7 +4,6 @@ sphere.
 """
 
 from collections.abc import Sequence
-from os import fsdecode
 from typing import Literal
 
 import xarray as xr
@@ -136,14 +135,13 @@ def sphdistance(
     )
     aliasdict.merge(kwargs)
 
-    # Pass file paths directly to GMT to preserve characters such as apostrophes.
-    filenames = {
-        option: fsdecode(aliasdict.pop(option))
-        for option in ("N", "Q")
-        if isinstance(aliasdict.get(option), PathLike)
-    }
-    voronoi_only = bool(filenames.get("Q")) and data is None and x is None and y is None
-    aliasdict.pop("G", None)  # The output name comes from virtualfile_out.
+    voronoi_only = (
+        isinstance(aliasdict.get("Q"), PathLike)
+        and bool(aliasdict["Q"])
+        and data is None
+        and x is None
+        and y is None
+    )
     with Session() as lib:
         with (
             lib.virtualfile_in(
@@ -151,10 +149,8 @@ def sphdistance(
             ) as vintbl,
             lib.virtualfile_out(kind="grid", fname=outgrid) as voutgrd,
         ):
-            args = build_arg_list(aliasdict, infile=vintbl)
-            args.extend(
-                f"-{option}{filename}" for option, filename in filenames.items()
+            aliasdict["G"] = voutgrd
+            lib.call_module(
+                module="sphdistance", args=build_arg_list(aliasdict, infile=vintbl)
             )
-            args.append(f"-G{fsdecode(voutgrd)}")
-            lib.call_module(module="sphdistance", args=args)
             return lib.virtualfile_to_raster(vfname=voutgrd, outgrid=outgrid)
