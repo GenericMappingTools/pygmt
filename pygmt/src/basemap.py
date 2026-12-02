@@ -20,16 +20,16 @@ def basemap(
     frame: Frame | Axis | Literal["none"] | str | Sequence[str] | bool = False,
     zscale: float | str | None = None,
     zsize: float | str | None = None,
-    map_scale: str | None = None,
-    compass: str | None = None,
-    rose: str | None = None,
-    box: Box | str | bool = False,
     verbose: Literal["quiet", "error", "warning", "timing", "info", "compat", "debug"]
     | bool = False,
     panel: int | Sequence[int] | bool = False,
     coltypes: str | None = None,
     perspective: float | Sequence[float] | str | bool = False,
     transparency: float | None = None,
+    map_scale: str | None = None,
+    compass: str | None = None,
+    rose: str | None = None,
+    box: Box | str | bool = False,
     **kwargs,
 ):
     """
