@@ -39,8 +39,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # fetch all history so that setuptools-scm works
-          fetch-depth: 0
           persist-credentials: false
 
       # Install Micromamba with conda-forge dependencies
@@ -49,7 +47,7 @@ jobs:
         with:
           environment-name: pygmt
           create-args: >-
-            python=3.14
+            python=3.15
             gmt=6.7.0
             numpy
             pandas
@@ -69,14 +67,7 @@ jobs:
 
       # Download cached remote files (artifacts) from GitHub
       - name: Download remote data from GitHub
-        run: |
-          # Download cached files to ~/.gmt directory and list them
-          gh run download --name gmt-cache --dir ~/.gmt/
-          # Change modification times of the two files, so GMT won't refresh it
-          touch ~/.gmt/gmt_data_server.txt ~/.gmt/gmt_hash_server.txt
-          ls -lhR ~/.gmt
-        env:
-          GH_TOKEN: ${{ github.token }}
+        uses: $/.github/actions/download-gmt-cache
 
       # Install the package that we want to test
       - name: Install the package

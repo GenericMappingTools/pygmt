@@ -127,7 +127,7 @@ def cache_data() -> None:
         "@hotspots.txt",
         "@mars370d.txt",
         "@ridge.txt",
-        "@srtm_tiles.nc",  # Needed for earth relief 03s and 01s data.
+        "@srtm_tiles.nc",  # Needed for Earth's relief 03s and 01s data.
         "@static_earth_relief.nc",
         "@ternary.txt",
         "@test.dat.nc",
@@ -135,5 +135,6 @@ def cache_data() -> None:
         "@tut_quakes.ngdc",
         "@tut_ship.xyz",
         "@usgs_quakes_22.txt",
+        "@vader1.png",
     ]
     which(fname=datasets, download="auto")
