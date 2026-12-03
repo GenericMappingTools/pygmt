@@ -169,7 +169,7 @@ class Figure:
         array([ 0., 10.,  0., 10.])
         """
         self._activate_figure()
-        # Run "basemap -B+n" which draws nothing but takes -R from the history, then 
+        # Run "basemap -B+n" which draws nothing but takes -R from the history, then
         # read the -R setting from the same session.
         with Session() as lib:
             lib.call_module(module="basemap", args=["-B+n"])
