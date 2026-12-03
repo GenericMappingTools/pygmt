@@ -136,12 +136,8 @@ def sphdistance(
     )
     aliasdict.merge(kwargs)
 
-    # GMT ignores any input table when -Q is given, so reject calls that would
-    # silently discard the position data. An empty string is not a polygon file
-    # and keeps its previous behaviour: it is passed on as a bare -Q.
-    voronoi = aliasdict.get("Q")
-    voronoi_file = isinstance(voronoi, PathLike) and voronoi
-    if voronoi_file and (data is not None or x is not None or y is not None):
+    # GMT ignores the input table when Voronoi polygons are given.
+    if aliasdict.get("Q") and (data is not None or x is not None or y is not None):
         raise GMTParameterError(
             conflicts_with=("voronoi", ["data", "x", "y"]),
             reason="Input data is ignored when Voronoi polygons are given.",
@@ -154,7 +150,7 @@ def sphdistance(
                 data=data,
                 x=x,
                 y=y,
-                required=x is not None or not voronoi_file,
+                required=not aliasdict.get("Q"),
             ) as vintbl,
             lib.virtualfile_out(kind="grid", fname=outgrid) as voutgrd,
         ):

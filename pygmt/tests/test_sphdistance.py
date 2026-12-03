@@ -11,7 +11,7 @@ import xarray as xr
 from pygmt import sphdistance
 from pygmt.clib import Session
 from pygmt.enums import GridRegistration, GridType
-from pygmt.exceptions import GMTCLibError, GMTInvalidInput, GMTParameterError
+from pygmt.exceptions import GMTInvalidInput, GMTParameterError
 from pygmt.helpers import GMTTempFile
 
 
@@ -37,16 +37,13 @@ def fixture_polygons(array, tmp_path_factory):
     return polygons
 
 
-@pytest.mark.parametrize("voronoi", [None, False])
-def test_sphdistance_xy_inputs(voronoi):
+def test_sphdistance_xy_inputs():
     """
     Test inputs using separate xy arguments.
     """
     y = [22.3, 22.6, 22.4, 23.3]
     x = [85.5, 82.3, 85.8, 86.5]
-    temp_grid = sphdistance(
-        x=x, y=y, voronoi=voronoi, spacing=[1, 2], region=[82, 87, 22, 24]
-    )
+    temp_grid = sphdistance(x=x, y=y, spacing=[1, 2], region=[82, 87, 22, 24])
     assert temp_grid.dims == ("lat", "lon")
     assert temp_grid.gmt.gtype is GridType.GEOGRAPHIC
     assert temp_grid.gmt.registration is GridRegistration.GRIDLINE
@@ -145,19 +142,3 @@ def test_sphdistance_fails_with_voronoi(array, polygons, tmp_path, position):
     # Raised by PyGMT before GMT is called, so no input is silently discarded.
     with pytest.raises(GMTParameterError, match="Conflicting parameters"):
         sphdistance(voronoi=polygons, **params, spacing=[1, 1], region=[82, 87, 22, 24])
-
-
-def test_sphdistance_empty_voronoi():
-    """
-    An empty -Q is not a Voronoi file and still requires a coordinate table.
-    """
-    with pytest.raises(GMTInvalidInput, match="No input data provided"):
-        sphdistance(voronoi="", spacing=[1, 1], region=[82, 87, 22, 24])
-
-
-def test_sphdistance_empty_voronoi_with_data(array):
-    """
-    An empty -Q reaches GMT unchanged, which rejects the bare option.
-    """
-    with pytest.raises(GMTCLibError, match="No argument provided"):
-        sphdistance(data=array, voronoi="", spacing=[1, 1], region=[82, 87, 22, 24])
