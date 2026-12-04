@@ -84,6 +84,35 @@ def test_histogram_series_nparray(data):
     return fig
 
 
+@pytest.mark.mpl_image_compare(
+    filename="test_histogram_series_min_max_inc_with_region.png"
+)
+@pytest.mark.parametrize("series", [[2, 6, 1], "2/6/1"], ids=["minmax", "string"])
+def test_histogram_series_min_max_inc_with_region(data, series):
+    """
+    Test that the min/max in 'series' are not overridden by 'region'.
+
+    The first panel has no region, so the x-range of the plot is set by 'series'. The
+    second panel uses the values as bin boundaries and the third panel centers the bins
+    on the values (center=True).
+
+    See https://github.com/GenericMappingTools/gmt/issues/9330.
+    """
+    fig = Figure()
+    kwargs = {
+        "projection": "X10c/10c",
+        "series": series,
+        "frame": True,
+        "fill": "green",
+    }
+    fig.histogram(data=data, **kwargs)
+    fig.shift_origin(xshift="w+2c")
+    fig.histogram(data=data, region=[0, 9, 0, 6], **kwargs)
+    fig.shift_origin(xshift="w+2c")
+    fig.histogram(data=data, region=[0, 9, 0, 6], center=True, **kwargs)
+    return fig
+
+
 def test_histogram_baroffset(data):
     """
     Test passing bar_offset requires bar_width.
