@@ -25,3 +25,8 @@ repos:
       - id: ruff-check
         args: ["--fix"]
       - id: ruff-format
+  - repo: https://github.com/owenlamont/ryl-pre-commit
+    rev: v0.30.0
+    hooks:
+      - id: ryl-check
+      - id: ryl-format
