@@ -11,11 +11,7 @@ from pygmt._typing import PathLike
 from pygmt.alias import Alias, AliasSystem
 from pygmt.clib import Session
 from pygmt.exceptions import GMTParameterError
-from pygmt.helpers import (
-    build_arg_list,
-    fmt_docstring,
-    is_given,
-)
+from pygmt.helpers import build_arg_list, fmt_docstring, is_given
 
 __doctest_skip__ = ["grdfill"]
 
@@ -40,9 +36,9 @@ def grdfill(
     Interpolate across holes in a grid.
 
     Read a grid that presumably has unfilled holes that the user wants to fill in some
-    fashion. Holes are identified by NaN values but this criteria can be changed via the
-    ``hole`` parameter. There are several different algorithms that can be used to
-    replace the hole values. If no holes are found the original unchanged grid is
+    fashion. Holes are identified by NaN values, but this criterion can be changed via
+    the ``hole`` parameter. There are several different algorithms that can be used to
+    replace the hole values. If no holes are found, the original unchanged grid is
     returned.
 
     Full GMT docs at :gmt-docs:`grdfill.html`.
@@ -75,7 +71,7 @@ def grdfill(
     neighbor_fill
         Fill the holes with the nearest neighbor. Specify the search radius in pixels.
         If set to ``True``, the default search radius will be used
-        (:math:`r^2 = \sqrt{n^2 + m^2}`, where (*n,m*) are the node dimensions of the
+        (:math:`r = \sqrt{n^2 + m^2}`, where (*n,m*) are the node dimensions of the
         grid).
     spline_fill
         Fill the holes with a bicubic spline. Specify the tension value to use. If set

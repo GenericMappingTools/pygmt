@@ -42,7 +42,7 @@ def fixture_expected_grid():
 
 def test_grdclip_outgrid(grid, expected_grid):
     """
-    Test the below and above parameters for grdclip and creates a test outgrid.
+    Test the below and above parameters for grdclip with an output grid file.
     """
     with GMTTempFile(suffix=".nc") as tmpfile:
         result = grdclip(
@@ -64,7 +64,7 @@ def test_grdclip_outgrid(grid, expected_grid):
 @pytest.mark.benchmark
 def test_grdclip_no_outgrid(grid, expected_grid):
     """
-    Test the below and above parameters for grdclip with no set outgrid.
+    Test the below and above parameters for grdclip without setting outgrid.
     """
     temp_grid = grdclip(
         grid=grid, below=[550, -1000], above=[700, 1000], region=[-53, -49, -19, -16]
