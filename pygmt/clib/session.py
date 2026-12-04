@@ -1292,6 +1292,72 @@ class Session:
             msg = f"Failed to write dataset to {output!r}."
             raise GMTCLibError(msg)
 
+    def set_comment(
+        self, family: str, mode: str, comment: str, data: ctp.c_void_p
+    ) -> None:
+        """
+        Set a text comment on a GMT data container.
+
+        Wraps ``GMT_Set_Comment`` for text strings.
+
+        Parameters
+        ----------
+        family
+            The GMT data family name, such as ``"GMT_IS_DATASET"``.
+        mode
+            The name of a GMT text comment mode. For example, ``"GMT_COMMENT_IS_TEXT"``
+            appends a table header and ``"GMT_COMMENT_IS_RESET"`` replaces the headers.
+        comment
+            UTF-8 encodable text without embedded null characters.
+        data
+            Pointer to a live container of the given family in the current GMT session.
+
+        Raises
+        ------
+        GMTValueError
+            If the family, mode, or comment is invalid.
+        GMTCLibError
+            If the GMT API function returns a non-zero status code.
+        """
+        family_int = self._parse_constant(family, valid=FAMILIES)
+        mode_int = self._parse_constant(
+            mode,
+            valid=(
+                "GMT_COMMENT_IS_TEXT",
+                "GMT_COMMENT_IS_COMMAND",
+                "GMT_COMMENT_IS_REMARK",
+                "GMT_COMMENT_IS_TITLE",
+                "GMT_COMMENT_IS_NAME_X",
+                "GMT_COMMENT_IS_NAME_Y",
+                "GMT_COMMENT_IS_NAME_Z",
+                "GMT_COMMENT_IS_COLNAMES",
+                "GMT_COMMENT_IS_RESET",
+                "GMT_COMMENT_IS_MULTISEG",
+            ),
+        )
+        try:
+            encoded_comment = comment.encode()
+        except UnicodeEncodeError as error:
+            raise GMTValueError(
+                comment, reason="A comment must be encodable as UTF-8."
+            ) from error
+        if b"\0" in encoded_comment:
+            raise GMTValueError(
+                comment, reason="A comment cannot contain a null character."
+            )
+
+        c_set_comment = self.get_libgmt_func(
+            "GMT_Set_Comment",
+            argtypes=[ctp.c_void_p, ctp.c_uint, ctp.c_uint, ctp.c_char_p, ctp.c_void_p],
+            restype=ctp.c_int,
+        )
+        status = c_set_comment(
+            self.session_pointer, family_int, mode_int, encoded_comment, data
+        )
+        if status != 0:
+            msg = f"Failed to set a comment on the {family} container."
+            raise GMTCLibError(msg)
+
     @contextlib.contextmanager
     def open_virtualfile(
         self,
