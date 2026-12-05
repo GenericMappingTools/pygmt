@@ -128,6 +128,8 @@ def vlines(
         #    with auto-coloring enabled. We don't need this feature here, so we need to
         #    replace comma with \054 if the label contains commas.
         _label = label.replace(",", "\\054") if label and i == 0 else None
+        # Activate the panel only when plotting the first line.
+        _panel = panel if i == 0 else False
 
         self.plot(
             x=[_x[i], _x[i]],
@@ -135,7 +137,7 @@ def vlines(
             pen=pen,
             label=_label,
             no_clip=no_clip,
-            panel=panel,
+            panel=_panel,
             perspective=perspective,
             straight_line="y",
         )

@@ -119,3 +119,19 @@ def test_hlines_invalid_input():
         fig.hlines([1, 2], xmin=[2, 3, 4], xmax=3)
     with pytest.raises(GMTValueError):
         fig.hlines([1, 2], xmin=[2, 3], xmax=[4, 5, 6])
+
+
+@pytest.mark.mpl_image_compare
+def test_hlines_panel():
+    """
+    Test that all lines are plotted in the same panel when panel=True.
+    """
+    fig = Figure()
+    with fig.subplot(nrows=1, ncols=3, subsize=("3c", "3c"), margins="0.5c"):
+        for i in range(3):
+            fig.basemap(region=[0, 10, 0, 10], projection="X?", frame=True, panel=i)
+        # Go back to the first panel.
+        fig.basemap(region=[0, 10, 0, 10], projection="X?", frame="none", panel=0)
+        # panel=True in Figure.hlines should be in 2nd panel.
+        fig.hlines([3, 7], xmin=0, xmax=10, pen="1p,red", panel=True)
+    return fig
