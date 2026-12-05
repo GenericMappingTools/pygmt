@@ -1462,6 +1462,30 @@ class Session:
                 raise GMTCLibError(msg)
 
     @contextlib.contextmanager
+    def _virtualfile_from_column(
+        self, column: np.ndarray, header: str
+    ) -> Generator[str, None, None]:
+        """
+        Store a numeric column and its table header in a dataset virtual file.
+        """
+        family, geometry = "GMT_IS_DATASET", "GMT_IS_POINT"
+        dataset = self.create_data(
+            family, geometry, mode="GMT_CONTAINER_AND_DATA", dim=[1, 1, len(column), 1]
+        )
+        table = ctp.cast(dataset, ctp.POINTER(_GMT_DATASET)).contents.table[0].contents
+        values = np.ctypeslib.as_array(
+            table.segment[0].contents.data[0], (len(column),)
+        )
+        values[:] = column
+
+        self.set_comment(family, "GMT_COMMENT_IS_TEXT", header, dataset)
+
+        with self.open_virtualfile(
+            family, geometry, "GMT_IN|GMT_IS_REFERENCE", dataset
+        ) as name:
+            yield name
+
+    @contextlib.contextmanager
     def virtualfile_from_vectors(self, vectors: Sequence) -> Generator[str, None, None]:
         """
         Store a sequence of 1-D vectors as columns of a dataset inside a virtual file.
