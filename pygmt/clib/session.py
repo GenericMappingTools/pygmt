@@ -1478,21 +1478,7 @@ class Session:
         )
         values[:] = column
 
-        c_set_comment = self.get_libgmt_func(
-            "GMT_Set_Comment",
-            argtypes=[ctp.c_void_p, ctp.c_uint, ctp.c_uint, ctp.c_char_p, ctp.c_void_p],
-            restype=ctp.c_int,
-        )
-        status = c_set_comment(
-            self.session_pointer,
-            self[family],
-            self["GMT_COMMENT_IS_TEXT"],
-            header.encode(),
-            dataset,
-        )
-        if status != 0:
-            msg = "Failed to set the GMT data table header."
-            raise GMTCLibError(msg)
+        self.set_comment(family, "GMT_COMMENT_IS_TEXT", header, dataset)
 
         with self.open_virtualfile(
             family, geometry, "GMT_IN|GMT_IS_REFERENCE", dataset
