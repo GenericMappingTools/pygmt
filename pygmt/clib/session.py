@@ -1305,8 +1305,8 @@ class Session:
         family
             The GMT data family name, such as ``"GMT_IS_DATASET"``.
         mode
-            The name of a GMT text comment mode. For example, ``"GMT_COMMENT_IS_TEXT"``
-            appends a table header and ``"GMT_COMMENT_IS_RESET"`` replaces the headers.
+            Use ``"GMT_COMMENT_IS_TEXT"`` to append a table header or
+            ``"GMT_COMMENT_IS_RESET"`` to replace the table headers.
         comment
             UTF-8 encodable text without embedded null characters.
         data
@@ -1321,19 +1321,7 @@ class Session:
         """
         family_int = self._parse_constant(family, valid=FAMILIES)
         mode_int = self._parse_constant(
-            mode,
-            valid=(
-                "GMT_COMMENT_IS_TEXT",
-                "GMT_COMMENT_IS_COMMAND",
-                "GMT_COMMENT_IS_REMARK",
-                "GMT_COMMENT_IS_TITLE",
-                "GMT_COMMENT_IS_NAME_X",
-                "GMT_COMMENT_IS_NAME_Y",
-                "GMT_COMMENT_IS_NAME_Z",
-                "GMT_COMMENT_IS_COLNAMES",
-                "GMT_COMMENT_IS_RESET",
-                "GMT_COMMENT_IS_MULTISEG",
-            ),
+            mode, valid=("GMT_COMMENT_IS_TEXT", "GMT_COMMENT_IS_RESET")
         )
         try:
             encoded_comment = comment.encode()
