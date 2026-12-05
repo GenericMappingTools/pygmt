@@ -63,16 +63,16 @@ def grdclip(
     $grid
     $outgrid
     above
-        Pass a sequence of two values in the form of (*high*, *above*), to set all node
+        Pass a sequence of two values in the form of (*high*, *above*) to set all node
         values greater than *high* to *above*.
     below
         Pass a sequence of two values in the form of (*low*, *below*) to set all node
         values less than *low* to *below*.
     between
         Pass a sequence of three values in the form of (*low*, *high*, *between*) to set
-        all node values between *low* and *high* to *between*. It can also accept a
-        sequence of sequences (e.g., list of lists or 2-D numpy array) to set different
-        values for different ranges.
+        all node values between *low* and *high*, inclusive, to *between*. It can also
+        accept a sequence of sequences (e.g., list of lists or 2-D numpy array) to set
+        different values for different ranges.
     replace
         Pass a sequence of two values in the form of (*old*, *new*) to replace all node
         values equal to *old* with *new*. It can also accept a sequence of sequences
@@ -109,7 +109,15 @@ def grdclip(
     >>> [new_grid.data.min(), new_grid.data.max()]
     [np.float32(0.0), np.float32(10000.0)]
     """
-    if all(v is None for v in (above, below, between, replace)):
+    if all(
+        v is None
+        for v in (
+            kwargs.get("Sa", above),
+            kwargs.get("Sb", below),
+            kwargs.get("Si", between),
+            kwargs.get("Sr", replace),
+        )
+    ):
         raise GMTParameterError(at_least_one=["above", "below", "between", "replace"])
 
     aliasdict = AliasSystem(
