@@ -21,7 +21,7 @@ build:
               examples/ \
               pygmt/ \
               ':!pygmt/tests' \
-              README.md \
+              pyproject.toml \
               ci/requirements/docs.yml \
               .readthedocs.yaml;
         then
@@ -33,16 +33,12 @@ build:
 
 # Build documentation in the doc/ directory with Sphinx
 sphinx:
-   configuration: doc/conf.py
-
-# If using Sphinx, optionally build your docs in additional formats such as PDF
-# formats:
-#   - pdf
+  configuration: doc/conf.py
 
 # Optionally declare the Python requirements required to build your docs
 conda:
   environment: ci/requirements/docs.yml
 python:
-   install:
-   - method: pip
-     path: .
+  install:
+  - method: pip
+    path: .
