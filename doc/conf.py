@@ -33,7 +33,7 @@ version = "dev" if isdev else __version__
 release = __version__
 
 # General configurations.
-needs_sphinx = "6.2"
+needs_sphinx = "7.2"
 extensions = [
     "myst_nb",
     "sphinx.ext.autodoc",
