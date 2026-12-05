@@ -16,7 +16,7 @@ __doctest_skip__ = ["grdproject"]
 
 
 @fmt_docstring
-@use_alias(n="interpolation")
+@use_alias(j="distcalc", n="interpolation")
 def grdproject(
     grid: PathLike | xr.DataArray,
     outgrid: PathLike | None = None,
@@ -95,6 +95,7 @@ def grdproject(
     $projection
     $region
     $verbose
+    $distcalc
     $interpolation
     $registration
 
