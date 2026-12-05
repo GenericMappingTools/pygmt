@@ -11,7 +11,7 @@ from pygmt.exceptions import GMTCLibError, GMTValueError
 
 def test_set_comment_writes_table_headers(tmp_path):
     """
-    Check that GMT appends and replaces table headers and preserves UTF-8 text.
+    Check that set_comment appends and replaces table headers.
     """
     source = tmp_path / "input.txt"
     source.write_text("# Original header\n0\n1\n", encoding="utf-8")
@@ -46,7 +46,7 @@ def test_set_comment_rejects_invalid_mode_or_text(mode, comment):
         lib.set_comment("GMT_IS_DATASET", mode, comment, ctp.c_void_p())
 
 
-def test_set_comment_reports_gmt_error():
+def test_set_comment_empty_container():
     """
     Check that setting a comment to an empty container raises an exception.
     """
