@@ -128,10 +128,11 @@ def test_hlines_panel():
     """
     fig = Figure()
     with fig.subplot(nrows=1, ncols=3, subsize=("3c", "3c"), margins="0.5c"):
-        for i in range(3):
-            fig.basemap(region=[0, 10, 0, 10], projection="X?", frame=True, panel=i)
+        fig.basemap(region=[0, 10, 0, 10], projection="X?", frame=True, panel=0)
+        fig.basemap(region=[0, 20, 0, 20], projection="X?", frame=True, panel=1)
+        fig.basemap(region=[0, 30, 0, 30], projection="X?", frame=True, panel=2)
         # Go back to the first panel.
-        fig.basemap(region=[0, 10, 0, 10], projection="X?", frame="none", panel=0)
+        fig.basemap(frame="none", panel=0)
         # panel=True in Figure.hlines should be in 2nd panel.
-        fig.hlines([3, 7], xmin=0, xmax=10, pen="1p,red", panel=True)
+        fig.hlines([3, 7], pen="1p,red", panel=True)
     return fig

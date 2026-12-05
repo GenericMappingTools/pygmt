@@ -6,7 +6,7 @@ from collections.abc import Sequence
 
 import numpy as np
 from pygmt.exceptions import GMTValueError
-from pygmt.helpers import fmt_docstring
+from pygmt.helpers import fmt_docstring, is_given
 
 __doctest_skip__ = ["hlines"]
 
@@ -89,6 +89,11 @@ def hlines(
     """
     self._activate_figure()
 
+    # Activate the panel once with a basemap call that draws nothing, so that the
+    # default limits are taken from that panel and all lines are plotted in it.
+    if is_given(panel):
+        self.basemap(frame="none", panel=panel)
+
     # Determine the x limits from the current plot region if not specified.
     if xmin is None or xmax is None:
         xlimits = self.region[:2]
@@ -128,8 +133,6 @@ def hlines(
         #    with auto-coloring enabled. We don't need this feature here, so we need to
         #    replace comma with \054 if the label contains commas.
         _label = label.replace(",", "\\054") if label and i == 0 else None
-        # Activate the panel only whne plotting he first line.
-        _panel = panel if i == 0 else False
 
         # By default, points are connected as great circle arcs in geographic coordinate
         # systems and straight lines in Cartesian coordinate systems (including polar
@@ -143,7 +146,6 @@ def hlines(
             pen=pen,
             label=_label,
             no_clip=no_clip,
-            panel=_panel,
             perspective=perspective,
             straight_line="x",
         )
