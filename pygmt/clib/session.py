@@ -2020,7 +2020,9 @@ class Session:
                 "image": ("GMT_IS_IMAGE", "GMT_IS_SURFACE"),
                 "cube": ("GMT_IS_CUBE", "GMT_IS_VOLUME"),
             }[kind]
-            direction = "GMT_OUT|GMT_IS_REFERENCE" if kind == "image" else "GMT_OUT"
+            direction = (
+                "GMT_OUT|GMT_IS_REFERENCE" if kind in {"image", "cube"} else "GMT_OUT"
+            )
             with self.open_virtualfile(family, geometry, direction, None) as vfile:
                 yield vfile
 
