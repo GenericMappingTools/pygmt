@@ -36,6 +36,7 @@ class GMTBackendEntrypoint(BackendEntrypoint):
 
     - ``"grid"``: for reading single-band raster grids
     - ``"image"``: for reading multi-band raster images
+    - ``"cube"``: for reading a stack of 2-D grids
 
     Optionally, you can pass in a ``region`` in the form of a sequence [*xmin*, *xmax*,
     *ymin*, *ymax*] or an ISO country code.
