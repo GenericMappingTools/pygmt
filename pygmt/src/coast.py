@@ -82,7 +82,6 @@ def coast(
     lakes: str | None = None,
     river_lakes: str | None = None,
     area_thresh: float | str | None = None,
-    map_scale: str | None = None,
     box: Box | bool = False,
     projection: str | None = None,
     region: Sequence[float | str] | str | None = None,
@@ -92,6 +91,7 @@ def coast(
     panel: int | Sequence[int] | bool = False,
     perspective: float | Sequence[float] | str | bool = False,
     transparency: float | None = None,
+    map_scale: str | None = None,
     **kwargs,
 ):
     r"""
@@ -186,14 +186,6 @@ def coast(
         - ``rivers=["1/0.5p,blue", "5/0.3p,cyan,dashed"]``: Draw permanent major rivers
           with a 0.5-point blue pen and intermittent major rivers with a 0.3-point
           dashed cyan pen.
-    map_scale
-        Draw a map scale bar on the plot.
-
-        .. deprecated:: 0.19.0
-
-            Use :meth:`pygmt.Figure.scalebar` instead. This parameter is maintained for
-            backward compatibility and accepts raw GMT CLI strings for the ``-L``
-            option.
     box
         Draw a background box behind the map scale or rose. If set to ``True``, a simple
         rectangular box is drawn using :gmt-term:`MAP_FRAME_PEN`. To customize the box
@@ -264,6 +256,17 @@ def coast(
     $panel
     $perspective
     $transparency
+
+    Deprecated Parameters
+    ---------------------
+    map_scale
+        Draw a map scale bar on the plot.
+
+        .. deprecated:: 0.19.0
+
+            Use :meth:`pygmt.Figure.scalebar` instead. This parameter is maintained for
+            backward compatibility and accepts raw GMT CLI strings for the ``-L``
+            option.
 
     See Also
     --------

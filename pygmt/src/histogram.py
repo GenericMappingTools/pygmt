@@ -301,6 +301,7 @@ def histogram(
         The special values require a CPT (either the current CPT or explicitly set by
         ``cmap``).
     $cmap
+
         .. note::
             For GMT <= 6.7.0, directly using the master CPTs provided by GMT is not
             supported. Use :func:`Figure.makecpt` to set up an appropriate CPT and set
