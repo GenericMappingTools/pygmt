@@ -156,7 +156,7 @@ class GMTBackendEntrypoint(BackendEntrypoint):
             :gmt-docs:`reference/features.html#grid-file-format`.
         raster_kind
             Whether to read the file as a "grid" (single-band), "image" (multi-band), or
-            "cube" (stacks of 2-D grids).
+            "cube" (stack of 2-D grids).
         region
             The subregion of the grid or image to load, in the form of a sequence
             [*xmin*, *xmax*, *ymin*, *ymax*] or an ISO country code.
