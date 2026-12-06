@@ -48,9 +48,7 @@ def fixture_expected_xrcube():
     """
     The expected xr.DataArray object for the @cube.nc file.
     """
-    return xr.load_dataarray(
-        which("@cube.nc", download="c"), engine="gmt", raster_kind="cube"
-    )
+    return xr.load_dataarray(which("@cube.nc", download="cache"), engine="netcdf4")
 
 
 def test_clib_read_data_dataset():
