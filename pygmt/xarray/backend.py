@@ -104,6 +104,30 @@ class GMTBackendEntrypoint(BackendEntrypoint):
         actual_range:  [-4968. -4315.]
         long_name:     Topography
         units:         m
+    >>> cube_file = pygmt.which("@cube.nc", download="cache")
+    >>> da_cube = xr.load_dataarray(cube_file, engine="gmt", raster_kind="cube")
+    >>> print(da_cube)
+    <xarray.DataArray 'cube' (z: 4, y: 11, x: 11)> Size: 2kB
+    array([[[  0. ,   0. ,   0. ,   0. ,   0. ,   0. ,   0. ,   0. ,   0. ,
+               0. ,   0. ],
+            [  0. ,   1. ,   2. ,   3. ,   4. ,   5. ,   6. ,   7. ,   8. ,
+               9. ,  10. ],
+    ...
+            [  0. ,  12.6,  25.2,  37.8,  50.4,  63. ,  75.6,  88.2, 100.8,
+             113.4, 126. ],
+            [  0. ,  14. ,  28. ,  42. ,  56. ,  70. ,  84. ,  98. , 112. ,
+             126. , 140. ]]], dtype=float32)
+    Coordinates:
+      * z        (z) float64 32B 1.0 2.0 3.0 5.0
+      * y        (y) float64 88B 0.0 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 10.0
+      * x        (x) float64 88B 0.0 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 10.0
+    Attributes:
+        Conventions:   CF-1.7
+        title:         Produced by grdmath
+        history:       Sat Jul 20 16:59:25 2019: ncecat -u level 1.nc 2.nc 3.nc 4...
+        description:
+        actual_range:  [  0. 140.]
+        long_name:     cube
     """
 
     description = "Open raster (.grd, .nc or .tif) files in xarray via GMT."
