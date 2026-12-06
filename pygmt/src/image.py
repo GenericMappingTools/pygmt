@@ -32,7 +32,6 @@ def image(
     bgcolor: str | None = None,
     fgcolor: str | None = None,
     transparent_color: str | None = None,
-    bitcolor: str | Sequence[str] | None = None,
     projection: str | None = None,
     region: Sequence[float | str] | str | None = None,
     frame: Frame | Axis | Literal["none"] | str | Sequence[str] | bool = False,
@@ -41,6 +40,7 @@ def image(
     panel: int | Sequence[int] | bool = False,
     perspective: float | Sequence[float] | str | bool = False,
     transparency: float | None = None,
+    bitcolor: str | Sequence[str] | None = None,
     **kwargs,
 ):
     r"""
@@ -125,18 +125,6 @@ def image(
         transparent. Cannot be both empty.
     transparent_color
         For color images, set a single color that should be made transparent.
-    bitcolor
-        [*color*][**+b**\|\ **f**\|\ **t**].
-        Change certain pixel values to another color or make them transparent. For 1-bit
-        images you can specify an alternate *color* for the background (**+b**) or the
-        foreground (**+f**) pixels, or give no color to make those pixels transparent.
-        Alternatively, for color images you can select a single *color* that should be
-        made transparent instead (**+t**). Pass a list to specify multiple settings.
-
-        .. deprecated:: 0.20.0
-
-            Use ``bgcolor``, ``fgcolor``, or ``transparent_color`` instead. Will be
-            removed in 0.24.0.
     monochrome
         Convert color image to monochrome grayshades using the (television)
         YIQ-transformation.
@@ -154,6 +142,21 @@ def image(
     $panel
     $perspective
     $transparency
+
+    Deprecated Parameters
+    ---------------------
+    bitcolor
+        [*color*][**+b**\|\ **f**\|\ **t**].
+        Change certain pixel values to another color or make them transparent. For 1-bit
+        images you can specify an alternate *color* for the background (**+b**) or the
+        foreground (**+f**) pixels, or give no color to make those pixels transparent.
+        Alternatively, for color images you can select a single *color* that should be
+        made transparent instead (**+t**). Pass a list to specify multiple settings.
+
+        .. deprecated:: 0.20.0
+
+            Use ``bgcolor``, ``fgcolor``, or ``transparent_color`` instead. Will be
+            removed in 0.24.0.
 
     Examples
     --------
