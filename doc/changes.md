@@ -27,6 +27,7 @@
 * Figure.hlines/Figure.vlines: Add the parameter 'panel' to specify the subplot panel ([#4892](https://github.com/GenericMappingTools/pygmt/pull/4892))
 * Figure.image: Add parameter 'fgcolor'/'bgcolor'/'transparent_color' ([#4872](https://github.com/GenericMappingTools/pygmt/pull/4872))
 * pygmt.blockmean/blockmedian/blockmode: Add alias 'center' for option '-C' ([#4780](https://github.com/GenericMappingTools/pygmt/pull/4780))
+* pygmt.grdproject: Add alias 'distcal' for option '-j' ([#5022](https://github.com/GenericMappingTools/pygmt/pull/5022))
 
 ### Deprecations
 
