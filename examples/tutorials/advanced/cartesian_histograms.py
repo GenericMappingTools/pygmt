@@ -8,7 +8,7 @@ In this tutorial, different histogram related aspects are addressed:
 - General set up: bin width, bar fill
 - Histogram styles: bar orientation, stair-steps
 - Histogram types: count and frequency percent, cumulative values, distribution curve
-- Multi-dataset histograms: grouped bars, stacked bars, overlayed bars
+- Multi-dataset histograms: grouped bars, stacked bars, overlaied bars
 """
 
 # %%
@@ -91,7 +91,7 @@ fig.show()
 # ``"value"`` using the mid-coordinate or the value (count or percent) of the bin,
 # respectively. Both require creating a colormap via :func:`pygmt.makecpt` first and
 # setting ``cmap=True``. It's also possible to pass the filename (with extension) of a
-# CPT to ``cmap`` previsouly created and saved, but it is not supported to directly pass
+# CPT to ``cmap`` previously created and saved, but it is not supported to directly pass
 # a GMT master CPT yet.
 
 fig = pygmt.Figure()
