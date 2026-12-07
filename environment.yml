@@ -37,10 +37,10 @@ dependencies:
     # Dev dependencies (building documentation)
     - myst-nb
     - panel
-    - sphinx>=6.2
+    - sphinx>=7.2
     - sphinx-autodoc-typehints
     - sphinx-copybutton
-    - sphinx-design
+    - sphinx-design>=0.8.0
     - sphinx-gallery>=0.21.0
     - sphinx_rtd_theme
     # Dev dependencies (building PDF documentation)
