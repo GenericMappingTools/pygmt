@@ -36,6 +36,7 @@ class GMTBackendEntrypoint(BackendEntrypoint):
 
     - ``"grid"``: for reading single-band raster grids
     - ``"image"``: for reading multi-band raster images
+    - ``"cube"``: for reading a stack of 2-D grids
 
     Optionally, you can pass in a ``region`` in the form of a sequence [*xmin*, *xmax*,
     *ymin*, *ymax*] or an ISO country code.
@@ -103,6 +104,30 @@ class GMTBackendEntrypoint(BackendEntrypoint):
         actual_range:  [-4968. -4315.]
         long_name:     Topography
         units:         m
+    >>> cube_file = pygmt.which("@cube.nc", download="cache")
+    >>> da_cube = xr.load_dataarray(cube_file, engine="gmt", raster_kind="cube")
+    >>> print(da_cube)
+    <xarray.DataArray 'cube' (z: 4, y: 11, x: 11)> Size: 2kB
+    array([[[  0. ,   0. ,   0. ,   0. ,   0. ,   0. ,   0. ,   0. ,   0. ,
+               0. ,   0. ],
+            [  0. ,   1. ,   2. ,   3. ,   4. ,   5. ,   6. ,   7. ,   8. ,
+               9. ,  10. ],
+    ...
+            [  0. ,  12.6,  25.2,  37.8,  50.4,  63. ,  75.6,  88.2, 100.8,
+             113.4, 126. ],
+            [  0. ,  14. ,  28. ,  42. ,  56. ,  70. ,  84. ,  98. , 112. ,
+             126. , 140. ]]], dtype=float32)
+    Coordinates:
+      * z        (z) float64 32B 1.0 2.0 3.0 5.0
+      * y        (y) float64 88B 0.0 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 10.0
+      * x        (x) float64 88B 0.0 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 10.0
+    Attributes:
+        Conventions:   CF-1.7
+        title:         Produced by grdmath
+        history:       Sat Jul 20 16:59:25 2019: ncecat -u level 1.nc 2.nc 3.nc 4...
+        description:
+        actual_range:  [  0. 140.]
+        long_name:     cube
     """
 
     description = "Open raster (.grd, .nc or .tif) files in xarray via GMT."
@@ -115,7 +140,7 @@ class GMTBackendEntrypoint(BackendEntrypoint):
         filename_or_obj: PathLike,
         *,
         drop_variables=None,  # ruff: ignore[unused-method-argument]
-        raster_kind: Literal["grid", "image"],
+        raster_kind: Literal["grid", "image", "cube"],
         region: Sequence[float] | str | None = None,
         # other backend specific keyword arguments
         # `chunks` and `cache` DO NOT go here, they are handled by xarray
@@ -130,19 +155,25 @@ class GMTBackendEntrypoint(BackendEntrypoint):
             that can be read by GMT via the netCDF or GDAL C libraries. See also
             :gmt-docs:`reference/features.html#grid-file-format`.
         raster_kind
-            Whether to read the file as a "grid" (single-band) or "image" (multi-band).
+            Whether to read the file as a "grid" (single-band), "image" (multi-band), or
+            "cube" (stack of 2-D grids).
         region
             The subregion of the grid or image to load, in the form of a sequence
             [*xmin*, *xmax*, *ymin*, *ymax*] or an ISO country code.
         """
-        if raster_kind not in {"grid", "image"}:
+        if raster_kind not in {"grid", "image", "cube"}:
             raise GMTValueError(
-                raster_kind, description="raster kind", choices=["grid", "image"]
+                raster_kind,
+                description="raster kind",
+                choices=["grid", "image", "cube"],
             )
 
         with Session() as lib:
             with lib.virtualfile_out(kind=raster_kind) as voutfile:
-                kwdict = {"R": region, "T": {"grid": "g", "image": "i"}[raster_kind]}
+                kwdict = {
+                    "R": region,
+                    "T": {"grid": "g", "image": "i", "cube": "u"}[raster_kind],
+                }
                 lib.call_module(
                     module="read",
                     args=[filename_or_obj, voutfile, *build_arg_list(kwdict)],
