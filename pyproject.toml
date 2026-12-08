@@ -245,7 +245,7 @@ empty-lines = "enable"
 hyphens = "enable"
 indentation = "enable"
 key-duplicates = "enable"
-truthy = "enable"
+truthy = {check-keys=false}
 
 [tool.pytest.ini_options]
 minversion = "6.0"
