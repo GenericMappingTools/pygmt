@@ -1,10 +1,10 @@
 name: Feature request
 description: Request the addition of a new feature/functionality
-labels: ["feature request"]
+labels: ['feature request']
 body:
   - type: textarea
     attributes:
-      label: "Description of the desired feature"
+      label: 'Description of the desired feature'
       description: >
         Please be as detailed as you can in your description. If possible, include
         an example of how you would like to use this feature (even better if it's a code example).
@@ -17,8 +17,8 @@ body:
         This takes a lot of effort. If you are willing to be involved in the project and
         help maintain your feature, it will make it easier for us to accept it.
       options:
-        - "No"
-        - "Yes"
-        - "Maybe"
+        - 'No'
+        - 'Yes'
+        - 'Maybe'
     validations:
       required: true

@@ -17,7 +17,7 @@ name: Publish to PyPI
 # Only run for pushes to the main branch and releases.
 on:
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
       - 'pygmt/**'
       - '!pygmt/tests/**'
@@ -29,10 +29,10 @@ on:
   release:
     types:
       - published
-  # Runs for pull requests should be disabled other than for testing purposes
-  #pull_request:
-  #  branches:
-  #    - main
+      # Runs for pull requests should be disabled other than for testing purposes
+      # pull_request:
+      #  branches:
+      #    - main
 
 permissions: {}
 
@@ -42,43 +42,43 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
-    - name: Set up Python
-      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-      with:
-        python-version: '3.15'
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.15'
 
-    - name: Install dependencies
-      run: python -m pip install build python-sbom[validate]
+      - name: Install dependencies
+        run: python -m pip install build python-sbom[validate]
 
-    # This step is only necessary for testing purposes and for TestPyPI
-    - name: Fix up version string for TestPyPI
-      if: ${{ !startsWith(github.ref, 'refs/tags') }}
-      run: |
-        # Change setuptools-scm local_scheme to "no-local-version" so the
-        # local part of the version isn't included, making the version string
-        # compatible with PyPI.
-        sed --in-place "s/node-and-date/no-local-version/g" pyproject.toml
+      # This step is only necessary for testing purposes and for TestPyPI
+      - name: Fix up version string for TestPyPI
+        if: ${{ !startsWith(github.ref, 'refs/tags') }}
+        run: |
+          # Change setuptools-scm local_scheme to "no-local-version" so the
+          # local part of the version isn't included, making the version string
+          # compatible with PyPI.
+          sed --in-place "s/node-and-date/no-local-version/g" pyproject.toml
 
-    - name: Build source and wheel distributions
-      run: |
-        make package
-        echo ""
-        echo "Generated files:"
-        ls -lh dist/
+      - name: Build source and wheel distributions
+        run: |
+          make package
+          echo ""
+          echo "Generated files:"
+          ls -lh dist/
 
-    - name: Validate SBOM
-      run: python-sbom validate dist/
+      - name: Validate SBOM
+        run: python-sbom validate dist/
 
-    - name: Store the distribution packages
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      with:
-        name: python-package-distributions
-        path: dist/
+      - name: Store the distribution packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: python-package-distributions
+          path: dist/
 
   publish-to-testpypi:
     name: Publish Python 🐍 distribution 📦 to TestPyPI
@@ -90,19 +90,19 @@ jobs:
       name: testpypi
       url: https://test.pypi.org/project/pygmt
     permissions:
-      id-token: write # IMPORTANT: mandatory for trusted OIDC publishing
+      id-token: write  # IMPORTANT: mandatory for trusted OIDC publishing
 
     steps:
-    - name: Download all the dists
-      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-      with:
-        name: python-package-distributions
-        path: dist/
+      - name: Download all the dists
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: python-package-distributions
+          path: dist/
 
-    - name: Publish distribution 📦 to TestPyPI
-      uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
-      with:
-        repository-url: https://test.pypi.org/legacy/
+      - name: Publish distribution 📦 to TestPyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
 
   publish-pypi:
     name: Publish Python 🐍 distribution 📦 to PyPI
@@ -114,14 +114,14 @@ jobs:
       name: pypi
       url: https://pypi.org/project/pygmt/
     permissions:
-      id-token: write # IMPORTANT: mandatory for trusted OIDC publishing
+      id-token: write  # IMPORTANT: mandatory for trusted OIDC publishing
 
     steps:
-    - name: Download all the dists
-      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-      with:
-        name: python-package-distributions
-        path: dist/
+      - name: Download all the dists
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: python-package-distributions
+          path: dist/
 
-    - name: Publish distribution 📦 to PyPI
-      uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+      - name: Publish distribution 📦 to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3

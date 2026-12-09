@@ -23,21 +23,21 @@ jobs:
       contents: write
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-        lfs: true
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          lfs: true
 
-    - name: Create the baseline image asset in zip format
-      run: |
-        mkdir baseline-images
-        mv pygmt/tests/baseline/*.png baseline-images/
-        zip -r baseline-images.zip baseline-images
-        shasum -a 256 baseline-images.zip
+      - name: Create the baseline image asset in zip format
+        run: |
+          mkdir baseline-images
+          mv pygmt/tests/baseline/*.png baseline-images/
+          zip -r baseline-images.zip baseline-images
+          shasum -a 256 baseline-images.zip
 
-    - name: Upload baseline image as a release asset
-      run: gh release upload ${REF_NAME} baseline-images.zip
-      env:
-        GH_TOKEN: ${{ github.token }}
-        REF_NAME: ${{ github.ref_name }}
+      - name: Upload baseline image as a release asset
+        run: gh release upload ${REF_NAME} baseline-images.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF_NAME: ${{ github.ref_name }}
