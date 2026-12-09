@@ -4,7 +4,8 @@
 # `.coverage.xml` to https://app.codecov.io/gh/GenericMappingTools/pygmt via the
 # [Codecov GitHub Action](https://github.com/codecov/codecov-action). More codecov
 # related configurations are stored in `.github/codecov.yml`. If any tests fail, it also
-# uploads the diff images as workflow artifacts.
+# uploads the diff images as workflow artifacts. The Ubuntu + Python 3.15 job also saves
+# every test figure for VisualCI, which the 'VisualCI' workflow sends for review.
 #
 # It is run:
 # 1. on every commit to the main branch
@@ -158,9 +159,12 @@ jobs:
       - name: Run tests
         env:
           GMT_DATA_SERVER: https://opentopography.s3.sdsc.edu/gmtdata
+          # Keep the result image of every image test, not just the failing ones, for VisualCI.
+          # They go outside the test directory, which 'make test' removes when the tests pass.
+          VISUALCI_PYTEST_ARGS: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.15' && format('--mpl-results-always --mpl-results-path={0}/visualci-results', github.workspace) || '' }}
         run: |
           log_file="${RUNNER_TEMP}/pytest.log"
-          make test PYTEST_EXTRA="-r P --reruns 2" 2>&1 | tee "${log_file}"
+          make test PYTEST_EXTRA="-r P --reruns 2 ${VISUALCI_PYTEST_ARGS}" 2>&1 | tee "${log_file}"
           exit_code=${PIPESTATUS[0]}
           if [[ "${RUNNER_OS}" == "Windows" && "${exit_code}" -eq 2 ]] && grep -q "make: .* Error 2816" "${log_file}"; then
             echo "Tests exited with make error 2816 (segmentation fault) on Windows; allowing workflow to continue."
@@ -174,7 +178,30 @@ jobs:
         if: failure()
         with:
           name: artifact-${{ matrix.os }}-${{ matrix.python-version }}
-          path: tmp-test-dir-with-unique-name
+          path: |
+            tmp-test-dir-with-unique-name
+            visualci-results
+
+      # Save the test figures for VisualCI, also when a test fails, since a changed figure
+      # is what VisualCI shows. The 'VisualCI' workflow sends them for review.
+      - name: Collect the test figures for VisualCI
+        if: ${{ !cancelled() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.15' && (github.event_name == 'pull_request' || github.event_name == 'push') }}
+        run: |
+          mkdir -p visualci
+          for result in visualci-results/*/result.png; do
+            [[ -e "${result}" ]] || continue
+            name=$(basename "$(dirname "${result}")")
+            cp "${result}" "visualci/${name#pygmt.tests.}.png"
+          done
+          echo "Saved $(find visualci -name "*.png" | wc -l) test figures for VisualCI"
+
+      - name: Upload the test figures for VisualCI
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.15' && (github.event_name == 'pull_request' || github.event_name == 'push') }}
+        with:
+          name: visualci
+          path: visualci
+          if-no-files-found: ignore
 
       # Upload coverage to Codecov
       - name: Upload coverage to Codecov
