@@ -105,3 +105,20 @@ def test_vlines_invalid_input():
         fig.vlines([1, 2], ymin=[2, 3, 4], ymax=3)
     with pytest.raises(GMTValueError):
         fig.vlines([1, 2], ymin=[2, 3], ymax=[4, 5, 6])
+
+
+@pytest.mark.mpl_image_compare
+def test_vlines_panel():
+    """
+    Test that all lines are plotted in the same panel with correct default region.
+    """
+    fig = Figure()
+    with fig.subplot(nrows=1, ncols=3, subsize=("3c", "3c"), margins="0.5c"):
+        fig.basemap(region=[0, 10, 0, 10], projection="X?", frame=True, panel=0)
+        fig.basemap(region=[0, 20, 0, 20], projection="X?", frame=True, panel=1)
+        fig.basemap(region=[0, 30, 0, 30], projection="X?", frame=True, panel=2)
+        # Go back to the first panel.
+        fig.basemap(frame="none", panel=0)
+        # panel=True in Figure.hlines should be in 2nd panel.
+        fig.vlines([3, 7], pen="1p,red", panel=True)
+    return fig
