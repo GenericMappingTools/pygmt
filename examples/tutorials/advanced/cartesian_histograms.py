@@ -84,7 +84,7 @@ fig.show()
 
 # %%
 # Bar fill: ``fill`` and ``cmap`` parameters
-# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #
 # The bars can be filled via the ``fill`` parameter with either a color (or a pattern).
 # Besides a constant color, ``fill`` can take two specific arguments, ``"position"`` and
