@@ -142,8 +142,8 @@ point = geopandas.GeoSeries([Point(126.5, 33.5)])
 circle = point.buffer(0.6)  # 0.6 is the radius
 
 # Create masked grid
-grid = pygmt.datasets.load_earth_relief(region=region, resolution="30s")
-mask = pygmt.grdmask(region=region, data=circle, spacing="30s", outside="NaN")
+grid = pygmt.datasets.load_earth_relief(region=region, resolution="01m")
+mask = pygmt.grdmask(region=region, data=circle, spacing="01m", outside="NaN")
 mask_lonlat = mask.rename(new_name_or_name_dict={"x": "lon", "y": "lat"})
 grid_masked = grid * mask_lonlat
 
