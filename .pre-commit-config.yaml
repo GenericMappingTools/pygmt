@@ -26,7 +26,7 @@ repos:
         args: ["--fix"]
       - id: ruff-format
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: v1.11.4
+    rev: v1.12.0
     hooks:
       - id: tombi-format
       - id: tombi-lint
