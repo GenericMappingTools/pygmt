@@ -82,7 +82,7 @@ fig.basemap(region=region, projection="M10c", frame=True)
 fig.grdimage(grid=grid_masked_outside, cmap=True)
 fig.plot(data=polygon, pen="2p,cyan")
 
-fig.shift_origin(xshift="+w+2c")
+fig.shift_origin(xshift="w+2c")
 
 # Plot the masked elevation grid inside
 fig.basemap(region=region, projection="M10c", frame=True)
@@ -118,7 +118,7 @@ fig.basemap(projection="L-96/35/33/41/12c", region=region, frame=True)
 fig.grdimage(grid=grid, cmap=True)
 fig.plot(data=missouri, pen="1p,cyan")
 
-fig.shift_origin(xshift="+w+1c")
+fig.shift_origin(xshift="w+1c")
 
 # Plot the masked elevation grid
 # fig.basemap(projection="L-96/35/33/41/12c", region=region, frame=True)
@@ -156,7 +156,7 @@ fig.basemap(region=region, projection="M12c", frame=True)
 fig.grdimage(grid=grid, cmap=True)
 fig.plot(data=circle, pen="2p,cyan")
 
-fig.shift_origin(xshift="+w+2c")
+fig.shift_origin(xshift="w+2c")
 
 # Plot the masked elevation grid
 fig.basemap(region=[125.5, 127.5, 32.5, 34.5], projection="M12c", frame=True)
