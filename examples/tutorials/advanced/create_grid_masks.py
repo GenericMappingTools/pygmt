@@ -73,21 +73,21 @@ pygmt.makecpt(cmap="SCM/oleron", series=[-7000, 2000])
 # Plot the elevation grid
 fig.basemap(region=region, projection="M10c", frame=True)
 fig.grdimage(grid=grid, cmap=True)
-fig.plot(data=polygon, pen="2p,cyan")
+fig.plot(data=polygon, pen="2p,darkblue")
 
 fig.shift_origin(xshift="+w+2c")
 
 # Plot the masked elevation grid outside
 fig.basemap(region=region, projection="M10c", frame=True)
 fig.grdimage(grid=grid_masked_outside, cmap=True)
-fig.plot(data=polygon, pen="2p,cyan")
+fig.plot(data=polygon, pen="2p,darkblue")
 
 fig.shift_origin(xshift="w+2c")
 
 # Plot the masked elevation grid inside
 fig.basemap(region=region, projection="M10c", frame=True)
 fig.grdimage(grid=grid_masked_inside, cmap=True)
-fig.plot(data=polygon, pen="2p,cyan")
+fig.plot(data=polygon, pen="2p,darkblue")
 
 fig.show()
 
@@ -116,7 +116,7 @@ pygmt.makecpt(cmap="SCM/oleron", series=[-7000, 2000])
 # Plot the elevation grid
 fig.basemap(projection="L-96/35/33/41/12c", region=region, frame=True)
 fig.grdimage(grid=grid, cmap=True)
-fig.plot(data=missouri, pen="1p,cyan")
+fig.plot(data=missouri, pen="1p,darkblue")
 
 fig.shift_origin(xshift="w+1c")
 
@@ -124,7 +124,7 @@ fig.shift_origin(xshift="w+1c")
 # fig.basemap(projection="L-96/35/33/41/12c", region=region, frame=True)
 fig.basemap(projection="M10c", region=[-96.5, -88.5, 35.8, 41], frame=True)
 fig.grdimage(grid=grid_masked, cmap=True)
-fig.plot(data=missouri, pen="1p,cyan")
+fig.plot(data=missouri, pen="1p,darkblue")
 
 fig.show()
 
@@ -154,14 +154,14 @@ pygmt.makecpt(cmap="SCM/oleron", series=[-7000, 2000])
 # Plot the elevation grid
 fig.basemap(region=region, projection="M12c", frame=True)
 fig.grdimage(grid=grid, cmap=True)
-fig.plot(data=circle, pen="2p,cyan")
+fig.plot(data=circle, pen="2p,darkblue")
 
 fig.shift_origin(xshift="w+2c")
 
 # Plot the masked elevation grid
 fig.basemap(region=[125.5, 127.5, 32.5, 34.5], projection="M12c", frame=True)
 fig.grdimage(grid=grid_masked, cmap=True)
-fig.plot(data=circle, pen="2p,cyan")
+fig.plot(data=circle, pen="2p,darkblue")
 
 fig.show()
 
