@@ -50,6 +50,7 @@
 
 ### Bug Fixes
 
+* Figure.region: Ensure the region property always reflects the current plot ([#5024](https://github.com/GenericMappingTools/pygmt/pull/5024))
 * Figure.directional_rose/Figure.magnetic_rose: Fix compatibility with GMT 6.7.0 ([#4729](https://github.com/GenericMappingTools/pygmt/pull/4729))
 * Figure.grdview: Fix the default z-plane with GMT 6.7.0 ([#4804](https://github.com/GenericMappingTools/pygmt/pull/4804))
 * Figure.solar: Fix the bug that terminator datetime doesn't support fractional timezone offsets ([#4916](https://github.com/GenericMappingTools/pygmt/pull/4916))
