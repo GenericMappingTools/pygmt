@@ -365,22 +365,8 @@ COMMON_PARAMETERS = {
             Select verbosity level [:term:`Full usage <verbose>`].""",
     "wrap": r"""
         wrap : str
-            **y**\|\ **a**\|\ **w**\|\ **d**\|\ **h**\|\ **m**\|\ **s**\|\
-            **c**\ *period*\ [/*phase*][**+c**\ *col*].
-            Convert the input *x*-coordinate to a cyclical coordinate, or a
-            different column if selected via **+c**\ *col*. The following
-            cyclical coordinate transformations are supported:
-
-            - **y**: yearly cycle (normalized)
-            - **a**: annual cycle (monthly)
-            - **w**: weekly cycle (day)
-            - **d**: daily cycle (hour)
-            - **h**: hourly cycle (minute)
-            - **m**: minute cycle (second)
-            - **s**: second cycle (second)
-            - **c**: custom cycle (normalized)
-
-            Full documentation is at :gmt-docs:`gmt.html#w-full`.""",
+            Convert the input *x*-coordinate to a cyclical coordinate
+            [:term:`Full usage <wrap>`].""",
 }
 
 COMMON_DOCSTRINGS = {

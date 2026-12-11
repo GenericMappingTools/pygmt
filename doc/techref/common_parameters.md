@@ -31,4 +31,22 @@
     - ``"info"``: Informational messages (same as ``verbose=True``)
     - ``"compat"``: Compatibility warnings
     - ``"debug"``: Debugging messages
+
+``wrap``
+    Convert the input *x*-coordinate to a cyclical coordinate, or a different column if
+    selected via **+c**_col_.
+
+    **y**|**a**|**w**|**d**|**h**|**m**|**s**|**c**_period_[/_phase_][**+c**_col_].
+    The following cyclical coordinate transformations are supported:
+
+    - **y**: yearly cycle (normalized)
+    - **a**: annual cycle (monthly)
+    - **w**: weekly cycle (day)
+    - **d**: daily cycle (hour)
+    - **h**: hourly cycle (minute)
+    - **m**: minute cycle (second)
+    - **s**: second cycle (second)
+    - **c**: custom cycle (normalized)
+
+    Full documentation is at {gmt-docs}`gmt.html#w-full`.
 ```
