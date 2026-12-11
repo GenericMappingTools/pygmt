@@ -7,6 +7,7 @@ import numpy.testing as npt
 import pytest
 import xarray as xr
 from pygmt.clib.conversion import dataarray_to_matrix
+from pygmt.enums import GridRegistration
 from pygmt.exceptions import GMTValueError
 
 
@@ -69,6 +70,42 @@ def test_dataarray_to_matrix_negative_x_and_y_increment():
     npt.assert_allclose(actual=matrix, desired=np.fliplr(data))
     npt.assert_allclose(actual=region, desired=[x.min(), x.max(), y.min(), y.max()])
     npt.assert_allclose(actual=inc, desired=[abs(x[1] - x[0]), abs(y[1] - y[0])])
+
+
+@pytest.mark.parametrize(
+    ("x", "y", "expected_matrix"),
+    [
+        (
+            np.linspace(start=4, stop=0, num=3),
+            np.linspace(start=5, stop=9, num=3),
+            np.flip(np.diag(v=np.arange(3)), axis=(0, 1)),
+        ),
+        (
+            np.linspace(start=0, stop=4, num=3),
+            np.linspace(start=9, stop=5, num=3),
+            np.diag(v=np.arange(3)),
+        ),
+        (
+            np.linspace(start=4, stop=0, num=3),
+            np.linspace(start=9, stop=5, num=3),
+            np.fliplr(np.diag(v=np.arange(3))),
+        ),
+    ],
+)
+def test_dataarray_to_matrix_pixel_registration_negative_increments(
+    x, y, expected_matrix
+):
+    """
+    Check that pixel-registered grids with negative increments expand region outward.
+    """
+    data = np.diag(v=np.arange(3))
+    grid = xr.DataArray(data, coords=[("y", y), ("x", x)])
+    grid.gmt.registration = GridRegistration.PIXEL
+
+    matrix, region, inc = dataarray_to_matrix(grid)
+    npt.assert_allclose(actual=matrix, desired=expected_matrix)
+    npt.assert_allclose(actual=region, desired=[-1.0, 5.0, 4.0, 10.0])
+    npt.assert_allclose(actual=inc, desired=[2.0, 2.0])
 
 
 def test_dataarray_to_matrix_dims_fails():

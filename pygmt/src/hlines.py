@@ -21,7 +21,7 @@ def hlines(
     label: str | None = None,
     no_clip: bool = False,
     panel: int | Sequence[int] | bool = False,
-    perspective: str | bool | None = None,
+    perspective: float | Sequence[float] | str | bool = False,
 ):
     """
     Plot one or multiple horizontal line(s).
@@ -65,9 +65,7 @@ def hlines(
         Do **not** clip lines outside the plot region. Only makes sense in the Cartesian
         coordinate system. [Default is ``False`` to clip lines at the plot region.]
     $panel
-    perspective
-        Select perspective view and set the azimuth and elevation angle of the
-        viewpoint. Refer to :meth:`pygmt.Figure.plot` for details.
+    $perspective
 
     Examples
     --------

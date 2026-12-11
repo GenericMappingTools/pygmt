@@ -2,6 +2,7 @@
 Test the Session.read_data method.
 """
 
+import importlib.util
 from pathlib import Path
 
 import numpy as np
@@ -20,15 +21,17 @@ try:
 except ImportError:
     _HAS_RIOXARRAY = False
 
+_HAS_NETCDF4 = bool(importlib.util.find_spec("netCDF4"))
+
 
 @pytest.fixture(scope="module", name="expected_xrgrid")
 def fixture_expected_xrgrid():
     """
     The expected xr.DataArray object for the static_earth_relief.nc file.
     """
-    return xr.load_dataarray(
-        "@static_earth_relief.nc", engine="gmt", raster_kind="grid"
-    )
+    if _HAS_NETCDF4:
+        return xr.load_dataarray(which("@static_earth_relief.nc"), engine="netcdf4")
+    return None
 
 
 @pytest.fixture(scope="module", name="expected_xrimage")
@@ -86,9 +89,20 @@ def test_clib_read_data_grid(expected_xrgrid):
     """
     with Session() as lib:
         grid = lib.read_data("@static_earth_relief.nc", kind="grid").contents
-        xrgrid = grid.to_xarray()
-        xr.testing.assert_equal(xrgrid, expected_xrgrid)
         assert grid.header.contents.n_bands == 1  # Explicitly check n_bands
+
+        xrgrid = grid.to_xarray()
+        assert xrgrid.shape == (14, 8)
+        assert xrgrid.coords["lon"].data.min() == -54.5
+        assert xrgrid.coords["lon"].data.max() == -47.5
+        assert xrgrid.coords["lat"].data.min() == -23.5
+        assert xrgrid.coords["lat"].data.max() == -10.5
+        assert xrgrid.data.min() == 190.0
+        assert xrgrid.data.max() == 981.0
+        assert xrgrid.data.dtype == np.float32
+
+        if _HAS_NETCDF4:  # Full check if netCDF4 is installed.
+            xr.testing.assert_equal(xrgrid, expected_xrgrid)
 
 
 def test_clib_read_data_grid_two_steps(expected_xrgrid):
@@ -113,9 +127,18 @@ def test_clib_read_data_grid_two_steps(expected_xrgrid):
         # Read the data
         lib.read_data(infile, kind="grid", mode="GMT_DATA_ONLY", data=data_ptr)
 
-        # Full check
         xrgrid = data_ptr.contents.to_xarray()
-        xr.testing.assert_equal(xrgrid, expected_xrgrid)
+        assert xrgrid.shape == (14, 8)
+        assert xrgrid.coords["lon"].data.min() == -54.5
+        assert xrgrid.coords["lon"].data.max() == -47.5
+        assert xrgrid.coords["lat"].data.min() == -23.5
+        assert xrgrid.coords["lat"].data.max() == -10.5
+        assert xrgrid.data.min() == 190.0
+        assert xrgrid.data.max() == 981.0
+        assert xrgrid.data.dtype == np.float32
+
+        if _HAS_NETCDF4:  # Full check if netCDF4 is installed.
+            xr.testing.assert_equal(xrgrid, expected_xrgrid)
 
 
 def test_clib_read_data_grid_actual_image(expected_xrimage):

@@ -261,11 +261,11 @@ publishing the actual release notes at [](changes.md).
    including a vX.Y.Z documentation link, and minimum required versions of GMT, Python
    and core package dependencies (NumPy, pandas, xarray). Follow
    [SPEC 0](https://scientific-python.org/specs/spec-0000/) for updates.
-9. Refresh citation information. Specifically, the BibTeX in `README.md` and
-   `CITATION.cff` needs to be updated with any metadata changes, including the
-   DOI, release date, and version information. Please also follow
-   guidelines in `AUTHORSHIP.md` for updating the author list in the BibTeX.
-   More information about the `CITATION.cff` specification can be found at
+9. Refresh citation information. Specifically, the BibTeX entry in `doc/citing` and
+   `CITATION.cff` needs to be updated with any metadata changes, including the DOI,
+   release date, and version information. Please also follow the guidelines in
+   `AUTHORSHIP.md` for updating the author list in the BibTeX. More information about
+   the `CITATION.cff` specification can be found at
    <https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md>.
 
 ### Pushing to PyPI and Updating the Documentation
