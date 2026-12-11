@@ -1,35 +1,35 @@
 name: pygmt
 channels:
-    - conda-forge
-    - nodefaults
+  - conda-forge
+  - nodefaults
 dependencies:
-    # Required dependencies
-    - python=3.15
-    - gmt=6.7.0
-    - ghostscript=10.08.0
-    - numpy
-    - pandas
-    - xarray
-    - packaging
-    # Optional dependencies
-    - contextily
-    - geopandas
-    - ipython
-    - pyarrow-core
-    - rioxarray
-    # Development dependencies (general)
-    - make
-    - pip
-    - python-build
-    # Dev dependencies (building documentation)
-    - myst-nb
-    - panel
-    - sphinx>=7.2
-    - sphinx-autodoc-typehints
-    - sphinx-copybutton
-    - sphinx-design>=0.8.0
-    - sphinx-gallery
-    - sphinx_rtd_theme
-    # Dev dependencies (building PDF documentation)
-    # 'sphinxcontrib-svg2pdfconverter' is required since it's added to `extensions`.
-    - sphinxcontrib-svg2pdfconverter
+  # Required dependencies
+  - python=3.15
+  - gmt=6.7.0
+  - ghostscript=10.08.0
+  - numpy
+  - pandas
+  - xarray
+  - packaging
+  # Optional dependencies
+  - contextily
+  - geopandas
+  - ipython
+  - pyarrow-core
+  - rioxarray
+  # Development dependencies (general)
+  - make
+  - pip
+  - python-build
+  # Dev dependencies (building documentation)
+  - myst-nb
+  - panel
+  - sphinx>=7.2
+  - sphinx-autodoc-typehints
+  - sphinx-copybutton
+  - sphinx-design>=0.8.0
+  - sphinx-gallery
+  - sphinx_rtd_theme
+  # Dev dependencies (building PDF documentation)
+  # 'sphinxcontrib-svg2pdfconverter' is required since it's added to `extensions`.
+  - sphinxcontrib-svg2pdfconverter

@@ -5,7 +5,6 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
-      - id: check-yaml
       - id: end-of-file-fixer
       - id: trailing-whitespace
   - repo: https://github.com/Lucas-C/pre-commit-hooks
@@ -25,3 +24,9 @@ repos:
       - id: ruff-check
         args: ["--fix"]
       - id: ruff-format
+  - repo: https://github.com/owenlamont/ryl-pre-commit
+    rev: v0.30.0
+    hooks:
+      - id: ryl-check
+        args: ["--fix"]
+      - id: ryl-format

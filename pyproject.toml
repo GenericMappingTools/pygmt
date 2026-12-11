@@ -226,6 +226,27 @@ convention = "numpy"
 [tool.ruff.lint.pylint]
 max-args=10
 
+[tool.ryl]
+indent-width = 2
+line-length = 88  # To be consistent with Ruff.
+
+[tool.ryl.format]
+quote-style = "double"
+keep-quotes = true
+
+[tool.ryl.lint.rules]
+braces = "enable"
+brackets = "enable"
+colons = "enable"
+commas = "enable"
+comments = "enable"
+comments-indentation = "enable"
+empty-lines = "enable"
+hyphens = "enable"
+indentation = "enable"
+key-duplicates = "enable"
+truthy = {check-keys=false}
+
 [tool.pytest.ini_options]
 minversion = "6.0"
 addopts = "--verbose --color=yes --durations=0 --durations-min=0.2 --doctest-modules --mpl --mpl-results-path=results"

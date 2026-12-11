@@ -8,13 +8,13 @@ name: Benchmarks
 on:
   # Run on pushes to the main branch
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - 'pygmt/**/*.py'
-      - '.github/workflows/benchmarks.yml'
+      - "pygmt/**/*.py"
+      - ".github/workflows/benchmarks.yml"
   # Run in PRs but only if the PR has the 'run/benchmark' label
   pull_request:
-    types: [ opened, reopened, labeled, synchronize ]
+    types: [opened, reopened, labeled, synchronize]
   # 'workflow_dispatch' allows CodSpeed to trigger backtest performance analysis
   # in order to generate initial data.
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
     steps:
       # Checkout current git repository
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
 
@@ -46,7 +46,7 @@ jobs:
 
       # Install Micromamba with conda-forge dependencies
       - name: Setup Micromamba
-        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
         with:
           environment-name: pygmt
           cache-environment: true
@@ -75,7 +75,7 @@ jobs:
 
       # Run the benchmark tests
       - name: Run benchmarks
-        uses: CodSpeedHQ/action@ca909ca8b60401c041f627a1d9117aa90dce9524 # v5.8.1
+        uses: CodSpeedHQ/action@ca909ca8b60401c041f627a1d9117aa90dce9524  # v5.8.1
         env:
           GMT_DATA_SERVER: https://opentopography.s3.sdsc.edu/gmtdata
         with:
