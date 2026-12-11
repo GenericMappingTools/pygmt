@@ -158,12 +158,22 @@ class Figure:
     @property
     def region(self) -> np.ndarray:
         """
-        The geographic WESN bounding box for the current figure.
+        The WSEN bounding box of the current plot in the figure.
+
+        Examples
+        --------
+        >>> import pygmt
+        >>> fig = pygmt.Figure()
+        >>> fig.basemap(region=[0, 10, 0, 10], projection="X4c", frame=True)
+        >>> fig.region
+        array([ 0., 10.,  0., 10.])
         """
         self._activate_figure()
+        # Run "basemap -B+n" which draws nothing but takes -R from the history, then
+        # read the -R setting from the same session.
         with Session() as lib:
-            wesn = lib.extract_region()
-        return wesn
+            lib.call_module(module="basemap", args=["-B+n"])
+            return lib.get_common("R")
 
     def savefig(
         self,

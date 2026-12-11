@@ -3,7 +3,6 @@ PROJECT=pygmt
 TESTDIR=tmp-test-dir-with-unique-name
 PYTEST_COV_ARGS=--cov=$(PROJECT) --cov-config=../pyproject.toml \
 			--cov-report=term-missing --cov-report=xml --cov-report=html
-FORMAT_FILES=$(PROJECT) doc/conf.py examples
 
 help:
 	@echo "Commands:"
@@ -14,8 +13,7 @@ help:
 	@echo "  fulltest       run the test suite (including all doctests)"
 	@echo "  doctest        run the doctests only"
 	@echo "  test_no_images run the test suite (including all doctests) but skip image comparisons"
-	@echo "  format         run Ruff to automatically format the code"
-	@echo "  check          run Ruff to check code style and quality"
+	@echo "  format         run pre-commit hooks to format and check the code"
 	@echo "  spellcheck     run codespell and typos to check common misspellings"
 	@echo "  typecheck      run mypy for static type check"
 	@echo "  clean          clean up build and generated files"
@@ -59,13 +57,7 @@ test_no_images: PYTEST_ARGS=-o addopts="--verbose --color=yes --durations=0 --du
 test_no_images: _runtest
 
 format:
-	ruff check --fix --exit-zero $(FORMAT_FILES)
-	ruff format $(FORMAT_FILES)
 	prek run --all-files
-
-check:
-	ruff check $(FORMAT_FILES)
-	ruff format --check $(FORMAT_FILES)
 
 spellcheck:
 	@status=0; \
