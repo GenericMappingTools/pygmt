@@ -18,12 +18,12 @@ on:
   pull_request:
     # Make any changes to the following files to refresh the cache in PRs
     paths:
-      - 'pygmt/helpers/caching.py'
-      - '.github/workflows/cache_data.yaml'
+      - "pygmt/helpers/caching.py"
+      - ".github/workflows/cache_data.yaml"
   workflow_dispatch:
   # Schedule runs on 12 noon every Sunday
   schedule:
-    - cron: '0 12 * * 0'
+    - cron: "0 12 * * 0"
 
 permissions: {}
 

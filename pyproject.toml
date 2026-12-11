@@ -231,7 +231,7 @@ indent-width = 2
 line-length = 88  # To be consistent with Ruff.
 
 [tool.ryl.format]
-quote-style = "single"
+quote-style = "double"
 keep-quotes = true
 
 [tool.ryl.lint.rules]

@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
   # Schedule weekly tests on Sunday
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

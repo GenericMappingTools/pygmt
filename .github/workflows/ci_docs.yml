@@ -18,21 +18,21 @@ on:
   push:
     branches: [main]
     paths:
-      - 'pygmt/**/*.py'
-      - '!pygmt/tests/**'
-      - 'doc/**'
-      - 'examples/**'
-      - 'README.md'
-      - '.github/workflows/ci_docs.yml'
+      - "pygmt/**/*.py"
+      - "!pygmt/tests/**"
+      - "doc/**"
+      - "examples/**"
+      - "README.md"
+      - ".github/workflows/ci_docs.yml"
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
     paths:
-      - 'pygmt/**/*.py'
-      - '!pygmt/tests/**'
-      - 'doc/**'
-      - 'examples/**'
-      - 'README.md'
-      - '.github/workflows/ci_docs.yml'
+      - "pygmt/**/*.py"
+      - "!pygmt/tests/**"
+      - "doc/**"
+      - "examples/**"
+      - "README.md"
+      - ".github/workflows/ci_docs.yml"
   workflow_dispatch:
   release:
     types:

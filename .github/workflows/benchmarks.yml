@@ -10,8 +10,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'pygmt/**/*.py'
-      - '.github/workflows/benchmarks.yml'
+      - "pygmt/**/*.py"
+      - ".github/workflows/benchmarks.yml"
   # Run in PRs but only if the PR has the 'run/benchmark' label
   pull_request:
     types: [opened, reopened, labeled, synchronize]
@@ -79,7 +79,7 @@ jobs:
         env:
           GMT_DATA_SERVER: https://opentopography.s3.sdsc.edu/gmtdata
         with:
-          mode: 'instrumentation'
+          mode: "instrumentation"
           # 'bash -el -c' is needed to use the custom shell.
           # See https://github.com/CodSpeedHQ/action/issues/65.
           run: bash -el -c "python -c \"import pygmt; pygmt.show_versions()\"; PYGMT_USE_EXTERNAL_DISPLAY=false python -m pytest -r P --pyargs pygmt --codspeed --override-ini addopts='--verbose'"
