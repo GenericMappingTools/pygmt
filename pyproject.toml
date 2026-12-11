@@ -1,114 +1,86 @@
-[build-system]
-requires = [
-    "python-sbom[setuptools]>=0.3",
-    "setuptools>=80",
-    "setuptools-scm>=10.0.4"
-]
-build-backend = "setuptools.build_meta"
-
 [project]
 name = "pygmt"
 description = "A Python interface for the Generic Mapping Tools"
 readme = "README.md"
 requires-python = ">=3.12"
-authors = [{name = "The PyGMT Developers", email = "pygmt.team@gmail.com"}]
 license = "BSD-3-Clause"
 license-files = ["LICENSE.txt"]
+authors = [{ name = "The PyGMT Developers", email = "pygmt.team@gmail.com" }]
 keywords = [
-    "cartography",
-    "geodesy",
-    "geology",
-    "geophysics",
-    "geospatial",
-    "oceanography",
-    "seismology",
+  "cartography",
+  "geodesy",
+  "geology",
+  "geophysics",
+  "geospatial",
+  "oceanography",
+  "seismology",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Intended Audience :: Science/Research",
-    "Intended Audience :: Developers",
-    "Intended Audience :: Education",
-    "Topic :: Scientific/Engineering",
-    "Topic :: Software Development :: Libraries",
-    "Operating System :: MacOS",
-    "Operating System :: Microsoft :: Windows",
-    "Operating System :: POSIX",
-    "Operating System :: Unix",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
-    "Programming Language :: Python :: 3.15",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX",
+  "Operating System :: Unix",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Software Development :: Libraries",
 ]
 dependencies = [
-    "numpy>=2.2",
-    "pandas>=2.3",
-    "xarray>=2024.10",
-    "packaging>=24.2",
+  "numpy>=2.2",
+  "packaging>=24.2",
+  "pandas>=2.3",
+  "xarray>=2024.10",
 ]
 dynamic = ["version"]
 
-[project.optional-dependencies]
-all = [
-    "contextily>=1.5",
-    "geopandas>=1.0",
-    "IPython",  # 'ipython' is not the correct module name.
-    "pyarrow>=16",
-    "rioxarray",
-]
+[project.urls]
+"Changelog" = "https://www.pygmt.org/latest/changes.html"
+"Documentation" = "https://www.pygmt.org"
+"Homepage" = "https://www.pygmt.org"
+"Issue Tracker" = "https://github.com/GenericMappingTools/pygmt/issues"
+"Source Code" = "https://github.com/GenericMappingTools/pygmt"
 
 [project.entry-points."xarray.backends"]
 gmt = "pygmt.xarray:GMTBackendEntrypoint"
 
-[project.urls]
-"Homepage" = "https://www.pygmt.org"
-"Documentation" = "https://www.pygmt.org"
-"Source Code" = "https://github.com/GenericMappingTools/pygmt"
-"Changelog" = "https://www.pygmt.org/latest/changes.html"
-"Issue Tracker" = "https://github.com/GenericMappingTools/pygmt/issues"
+[project.optional-dependencies]
+all = [
+  "contextily>=1.5",
+  "geopandas>=1.0",
+  "IPython",  # 'ipython' is not the correct module name.
+  "pyarrow>=16",
+  "rioxarray",
+]
 
 [dependency-groups]
 style = ["prek"]
-test=[
-    "netCDF4",
-    "pytest>=6.0",
-    "pytest-cov",
-    "pytest-doctestplus",
-    "pytest-mpl",
-    "pytest-rerunfailures",
-    "sphinx-gallery"
+test = [
+  "netCDF4",
+  "pytest>=6.0",
+  "pytest-cov",
+  "pytest-doctestplus",
+  "pytest-mpl",
+  "pytest-rerunfailures",
+  "sphinx-gallery",
 ]
 typing = ["mypy", "pandas-stubs", "pyarrow-stubs"]
 
-[tool.setuptools.packages.find]
-include = ["pygmt*"]
-exclude = ["doc"]
-
-[tool.setuptools_scm]
-version_scheme = "release-branch-semver"
-local_scheme = "node-and-date"
-fallback_version = "999.999.999+unknown"
-
-[tool.setuptools_scm.scm.git]
-pre_parse = "fetch_on_shallow"
+[build-system]
+requires = [
+  "python-sbom[setuptools]>=0.3",
+  "setuptools>=80",
+  "setuptools-scm>=10.0.4",
+]
+build-backend = "setuptools.build_meta"
 
 [tool.codespell]
 ignore-words-list = "astroid,te,tripel,trough"
-
-[tool.typos.default]
-extend-ignore-re = [
-    # Ignore lines that end with `# codespell:ignore`
-    # TODO: Refactor the re if codespell support is dropped in the future.
-    "(?Rm)^.*(#|//)\\s*codespell:ignore$",
-]
-extend-ignore-words-re = [
-    "astroid",
-    "fo",  # codespell:ignore
-    "OCE", # codespell:ignore
-    "[tT]ripel",
-]
-extend-ignore-identifiers-re = [
-    "pn",
-]
 
 [tool.coverage.run]
 omit = ["*/tests/*", "*pygmt/__init__.py"]
@@ -116,6 +88,13 @@ omit = ["*/tests/*", "*pygmt/__init__.py"]
 [tool.mypy]
 exclude = ["pygmt/tests/"]
 ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "--verbose --color=yes --durations=0 --durations-min=0.2 --doctest-modules --mpl --mpl-results-path=results"
+markers = [
+  "benchmark: mark a test with custom benchmark settings.",
+]
+minversion = "6.0"
 
 [tool.python-sbom]
 supplier = { name = "The PyGMT Developers", url = ["https://pygmt.org"] }
@@ -132,70 +111,70 @@ docstring-code-line-length = "dynamic"
 
 [tool.ruff.lint]
 select = [
-    "A",    # flake8-builtins
-    "ARG",  # flake8-unused-arguments
-    "B",    # flake8-bugbear
-    "BLE",  # flake8-blind-except
-    "C4",   # flake8-comprehensions
-    "COM",  # flake8-commas
-    "D",    # pydocstyle
-    "E",    # pycodestyle
-    "EM",   # flake8-errmsg
-    "EXE",  # flake8-executable
-    "F",    # pyflakes
-    "FA",   # flake8-future-annotations
-    "FLY",  # flynt
-    "FURB", # refurb
-    "I",    # isort
-    "ICN",  # flake8-import-conventions
-    "ISC",  # flake8-implicit-str-concat
-    "N",    # pep8-naming
-    "NPY",  # numpy
-    "PD",   # pandas-vet
-    "PERF", # perflint
-    "PGH",  # pygrep-hooks
-    "PIE",  # flake8-pie
-    "PL",   # pylint
-    "PT",   # flake8-pytest-style
-    "PTH",  # flake8-use-pathlib
-    "RET",  # flake8-return
-    "RSE",  # flake8-raise
-    "RUF",  # Ruff-specific
-    "S",    # flake8-bandit
-    "SIM",  # flake8-simplify
-    "T20",  # flake8-print
-    "TC",   # flake8-type-checking
-    "TD",   # flake8-todos
-    "TID",  # flake8-tidy-imports
-    "TRY",  # tryceratops
-    "UP",   # pyupgrade
-    "W",    # pycodestyle warnings
-    "YTT",  # flake8-2020
+  "A",  # flake8-builtins
+  "ARG",  # flake8-unused-arguments
+  "B",  # flake8-bugbear
+  "BLE",  # flake8-blind-except
+  "C4",  # flake8-comprehensions
+  "COM",  # flake8-commas
+  "D",  # pydocstyle
+  "E",  # pycodestyle
+  "EM",  # flake8-errmsg
+  "EXE",  # flake8-executable
+  "F",  # pyflakes
+  "FA",  # flake8-future-annotations
+  "FLY",  # flynt
+  "FURB",  # refurb
+  "I",  # isort
+  "ICN",  # flake8-import-conventions
+  "ISC",  # flake8-implicit-str-concat
+  "N",  # pep8-naming
+  "NPY",  # numpy
+  "PD",  # pandas-vet
+  "PERF",  # perflint
+  "PGH",  # pygrep-hooks
+  "PIE",  # flake8-pie
+  "PL",  # pylint
+  "PT",  # flake8-pytest-style
+  "PTH",  # flake8-use-pathlib
+  "RET",  # flake8-return
+  "RSE",  # flake8-raise
+  "RUF",  # Ruff-specific
+  "S",  # flake8-bandit
+  "SIM",  # flake8-simplify
+  "T20",  # flake8-print
+  "TC",  # flake8-type-checking
+  "TD",  # flake8-todos
+  "TID",  # flake8-tidy-imports
+  "TRY",  # tryceratops
+  "UP",  # pyupgrade
+  "W",  # pycodestyle warnings
+  "YTT",  # flake8-2020
 ]
 extend-select = [
-    "D213",     # Summary lines should be positioned on the second physical line of the docstring.
-    "D410",     # A blank line after section headings.
-    "PLR6201",  # Use a set literal when testing for membership
-    "PLW1514",  # {function_name} in text mode without explicit encoding argument
-    "RUF027",   # Possible f-string without an f prefix
-    "RUF105",   # Use `# ruff: ignore` rather than `# noqa`
-    "RUF106",   # Rule code used instead of name in suppression comment
+  "D213",  # Summary lines should be positioned on the second physical line of the docstring.
+  "D410",  # A blank line after section headings.
+  "PLR6201",  # Use a set literal when testing for membership
+  "PLW1514",  # {function_name} in text mode without explicit encoding argument
+  "RUF027",  # Possible f-string without an f prefix
+  "RUF105",  # Use `# ruff: ignore` rather than `# noqa`
+  "RUF106",  # Rule code used instead of name in suppression comment
 ]
 ignore = [
-    "COM812",   # Do not always add the trailing commas
-    "D200",     # One-line docstring should fit on one line
-    "D202",     # No blank lines allowed after function docstring
-    "D205",     # 1 blank line required between summary line and description
-    "D400",     # First line should end with a period
-    "D401",     # First line of docstring should be in imperative mood
-    "D412",     # No blank lines allowed between a section header and its content
-    "E501",     # Avoid enforcing line-length violations
-    "ISC001",   # Single-line-implicit-string-concatenation, conflict with formatter
-    "PLR2004",  # Allow any magic values
-    "RET504",   # Allow variable assignment and return immediately for readability
-    "S603",     # Allow method calls that initiate a subprocess without a shell
-    "SIM117",   # Allow nested `with` statements
-    "TD003",    # Allow TODO comments without associated issue link
+  "COM812",  # Do not always add the trailing commas
+  "D200",  # One-line docstring should fit on one line
+  "D202",  # No blank lines allowed after function docstring
+  "D205",  # 1 blank line required between summary line and description
+  "D400",  # First line should end with a period
+  "D401",  # First line of docstring should be in imperative mood
+  "D412",  # No blank lines allowed between a section header and its content
+  "E501",  # Avoid enforcing line-length violations
+  "ISC001",  # Single-line-implicit-string-concatenation, conflict with formatter
+  "PLR2004",  # Allow any magic values
+  "RET504",  # Allow variable assignment and return immediately for readability
+  "S603",  # Allow method calls that initiate a subprocess without a shell
+  "SIM117",  # Allow nested `with` statements
+  "TD003",  # Allow TODO comments without associated issue link
 ]
 preview = true
 explicit-preview-rules = true
@@ -206,13 +185,13 @@ known-third-party = ["pygmt"]
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]  # Ignore `F401` (unused-import) in all `__init__.py` files
 "*/src/*.py" = [
-    "PLR0913", # Ignore `PLR0913` (too many arguments) in all `src` files
-    "PLR0917", # Ignore `PLR0917` (too many positional arguments) in all `src` files
+  "PLR0913",  # Ignore `PLR0913` (too many arguments) in all `src` files
+  "PLR0917",  # Ignore `PLR0917` (too many positional arguments) in all `src` files
 ]
 "*/tests/test_*.py" = ["S101"]  # Ignore `S101` (use of assert) in all tests files
-"examples/**/*.py" = [ # Ignore rules in examples
-    "B018",  # Allow useless expressions in Jupyter Notebooks
-    "T201",  # Allow `print` statements
+"examples/**/*.py" = [  # Ignore rules in examples
+  "B018",  # Allow useless expressions in Jupyter Notebooks
+  "T201",  # Allow `print` statements
 ]
 
 [tool.ruff.lint.pycodestyle]
@@ -224,11 +203,32 @@ max-doc-length = 88
 convention = "numpy"
 
 [tool.ruff.lint.pylint]
-max-args=10
+max-args = 10
 
-[tool.pytest.ini_options]
-minversion = "6.0"
-addopts = "--verbose --color=yes --durations=0 --durations-min=0.2 --doctest-modules --mpl --mpl-results-path=results"
-markers = [
-    "benchmark: mark a test with custom benchmark settings.",
+[tool.setuptools.packages.find]
+include = ["pygmt*"]
+exclude = ["doc"]
+
+[tool.setuptools_scm]
+version_scheme = "release-branch-semver"
+local_scheme = "node-and-date"
+fallback_version = "999.999.999+unknown"
+
+[tool.setuptools_scm.scm.git]
+pre_parse = "fetch_on_shallow"
+
+[tool.typos.default]
+extend-ignore-re = [
+  # Ignore lines that end with `# codespell:ignore`
+  # TODO: Refactor the re if codespell support is dropped in the future.
+  "(?Rm)^.*(#|//)\\s*codespell:ignore$",
+]
+extend-ignore-words-re = [
+  "astroid",
+  "fo",  # codespell:ignore
+  "OCE",  # codespell:ignore
+  "[tT]ripel",
+]
+extend-ignore-identifiers-re = [
+  "pn",
 ]
