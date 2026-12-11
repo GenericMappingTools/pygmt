@@ -51,15 +51,15 @@ polygon = np.array(
 )
 
 # Download elevation grid
-grid = pygmt.datasets.load_earth_relief(region=region, resolution="10m")
+grid = pygmt.datasets.load_earth_relief(region=region, resolution="03m")
 
 # Create a grid mask based on the two polygons defined above
 # Set all grid nodes outside the polygons to NaN
-mask_outside = pygmt.grdmask(region=region, data=polygon, spacing="10m", outside="NaN")
+mask_outside = pygmt.grdmask(region=region, data=polygon, spacing="03m", outside="NaN")
 # Set all grid nodes inside the polygons to NaN
 # Set the outside parameter to a value larger 0 to keep the nodes outside unchanged
 mask_inside = pygmt.grdmask(
-    region=region, data=polygon, spacing="10m", inside="NaN", outside=1
+    region=region, data=polygon, spacing="03m", inside="NaN", outside=1
 )
 
 # Apply the grid mask to the downloaded elevation grid by multiplying the two grids
