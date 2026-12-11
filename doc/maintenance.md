@@ -254,16 +254,18 @@ publishing the actual release notes at [](changes.md).
 7. Edit the list of people who contributed to the release, linking to their GitHub
    accounts. Sort their names by the number of contributions (including commits and PR
    reviews) made since the last release (e.g., use
-   `git shortlog vX.Y.Z..HEAD -sne --group=author --group=trailer:co-authored-by`).
+   `git shortlog vX.Y.Z..HEAD -sne --group=author --group=trailer:co-authored-by`). Keep
+   the contributors as a comma-separated list (one name per line with a trailing comma),
+   rather than a bulleted list, to save vertical space.
 8. Update `doc/minversions.md` with new information on the new release version,
    including a vX.Y.Z documentation link, and minimum required versions of GMT, Python
    and core package dependencies (NumPy, pandas, xarray). Follow
    [SPEC 0](https://scientific-python.org/specs/spec-0000/) for updates.
-9. Refresh citation information. Specifically, the BibTeX in `README.md` and
-   `CITATION.cff` needs to be updated with any metadata changes, including the
-   DOI, release date, and version information. Please also follow
-   guidelines in `AUTHORSHIP.md` for updating the author list in the BibTeX.
-   More information about the `CITATION.cff` specification can be found at
+9. Refresh citation information. Specifically, the BibTeX entry in `doc/citing` and
+   `CITATION.cff` needs to be updated with any metadata changes, including the DOI,
+   release date, and version information. Please also follow the guidelines in
+   `AUTHORSHIP.md` for updating the author list in the BibTeX. More information about
+   the `CITATION.cff` specification can be found at
    <https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md>.
 
 ### Pushing to PyPI and Updating the Documentation

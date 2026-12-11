@@ -24,8 +24,8 @@ def _alias_option_C(lakes=None, river_lakes=None):  # ruff: ignore[invalid-funct
     """
     Helper function to create the alias list for the -C option.
 
-    Example
-    -------
+    Examples
+    --------
     >>> def parse(**kwargs):
     ...     return AliasSystem(C=_alias_option_C(**kwargs)).get("C")
     >>> parse()
@@ -82,7 +82,6 @@ def coast(
     lakes: str | None = None,
     river_lakes: str | None = None,
     area_thresh: float | str | None = None,
-    map_scale: str | None = None,
     box: Box | bool = False,
     projection: str | None = None,
     region: Sequence[float | str] | str | None = None,
@@ -92,6 +91,7 @@ def coast(
     panel: int | Sequence[int] | bool = False,
     perspective: float | Sequence[float] | str | bool = False,
     transparency: float | None = None,
+    map_scale: str | None = None,
     **kwargs,
 ):
     r"""
@@ -186,14 +186,6 @@ def coast(
         - ``rivers=["1/0.5p,blue", "5/0.3p,cyan,dashed"]``: Draw permanent major rivers
           with a 0.5-point blue pen and intermittent major rivers with a 0.3-point
           dashed cyan pen.
-    map_scale
-        Draw a map scale bar on the plot.
-
-        .. deprecated:: 0.19.0
-
-            Use :meth:`pygmt.Figure.scalebar` instead. This parameter is maintained for
-            backward compatibility and accepts raw GMT CLI strings for the ``-L``
-            option.
     box
         Draw a background box behind the map scale or rose. If set to ``True``, a simple
         rectangular box is drawn using :gmt-term:`MAP_FRAME_PEN`. To customize the box
@@ -265,6 +257,17 @@ def coast(
     $perspective
     $transparency
 
+    Deprecated Parameters
+    ---------------------
+    map_scale
+        Draw a map scale bar on the plot.
+
+        .. deprecated:: 0.19.0
+
+            Use :meth:`pygmt.Figure.scalebar` instead. This parameter is maintained for
+            backward compatibility and accepts raw GMT CLI strings for the ``-L``
+            option.
+
     See Also
     --------
     pygmt.Figure.directional_rose
@@ -274,28 +277,21 @@ def coast(
     pygmt.Figure.scalebar
         Add a scale bar.
 
-    Example
-    -------
+    Examples
+    --------
+    Plot a map with coastlines, land, water, and other features.
+
     >>> import pygmt
     >>> from pygmt.params import Axis
-    >>> # Create a new plot with pygmt.Figure()
     >>> fig = pygmt.Figure()
-    >>> # Call the coast method for the plot
     >>> fig.coast(
-    ...     # Set the projection to Mercator, and the plot width to 10 centimeters
-    ...     projection="M10c",
-    ...     # Set the region of the plot
-    ...     region=[-10, 30, 30, 60],
-    ...     # Set the frame of the plot, here annotations and major ticks
+    ...     projection="M10c",  # Set the Mercator projection and width to 10 cm
+    ...     region=[-10, 30, 30, 60],  # Set the map region
     ...     frame=Axis(annot=True),
-    ...     # Set the color of the land to "darkgreen"
-    ...     land="darkgreen",
-    ...     # Set the color of the water to "lightblue"
-    ...     water="lightblue",
-    ...     # Draw national borders with a 1-point black line
-    ...     borders="1/1p,black",
+    ...     land="darkgreen",  # Set the color of the land area
+    ...     water="lightblue",  # Set the color of the water area
+    ...     borders="1/1p,black",  # Draw national borders with a 1-point black line
     ... )
-    >>> # Show the plot
     >>> fig.show()
     """
     if (

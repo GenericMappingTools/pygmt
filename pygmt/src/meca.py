@@ -17,8 +17,10 @@ from pygmt.helpers import (
     fmt_docstring,
     use_alias,
 )
-from pygmt.params import Axis, Frame
+from pygmt.params import Axis, Frame, Pattern
 from pygmt.src._common import _FocalMechanismConvention
+
+__doctest_skip__ = ["meca"]
 
 
 def _get_focal_convention(spec, convention, component) -> _FocalMechanismConvention:
@@ -115,7 +117,7 @@ def _auto_offset(spec) -> bool:
 
 
 @fmt_docstring
-@use_alias(A="offset", Fr="label_box", L="outline", T="nodal")
+@use_alias(A="offset", Fr="label_box", T="nodal")
 def meca(
     self,
     spec: PathLike | TableLike,
@@ -129,9 +131,10 @@ def meca(
     plot_latitude: float | Sequence[float] | None = None,
     event_name: str | Sequence[str] | None = None,
     cmap: str | None = None,
-    extension_fill: str | None = None,
-    compression_fill: str | None = None,
+    extension_fill: str | Pattern | None = None,
+    compression_fill: str | Pattern | None = None,
     pen: str | None = None,
+    outline: str | bool = False,
     no_clip: bool = False,
     projection: str | None = None,
     frame: Frame | Axis | Literal["none"] | str | Sequence[str] | bool = False,
@@ -200,6 +203,7 @@ def meca(
        - E = extension_fill
        - G = compression_fill
        - J = projection
+       - L = outline
        - N = no_clip
        - R = region
        - S = scale/convention/component
@@ -313,10 +317,9 @@ def meca(
         ``"0.25p,black,solid"``]. This setting applies to ``outline``, ``nodal``, and
         ``offset``, unless overruled by arguments passed to those parameters. Draws the
         circumference of the beachball.
-    outline : bool or str
-        [*pen*].
-        Draw circumference and nodal planes of the beachball. Use *pen* to set  the pen
-        attributes for this feature [Default is set via ``pen``].
+    outline
+        Draw circumference and nodal planes of the beachball. Use ``True`` for the pen
+        set via ``pen``, or pass a string to set the pen attributes for this feature.
     nodal : bool, int, or str
         [*nplane*][/*pen*].
         Plot the nodal planes and outline the bubble which is transparent. If *nplane*
@@ -337,6 +340,13 @@ def meca(
         automatically. The color of the compressive quadrants is determined by the
         z-value (i.e., event depth or the third column for an input file). This setting
         also applies to the fill of the circle defined via ``offset``.
+
+        .. note::
+           For GMT 6.7.0, a colormap set up via ``pygmt.makecpt`` and applied as
+           ``cmap=True`` is ignored. For details, please see the upstream GMT
+           `issue 9176 <https://github.com/GenericMappingTools/gmt/issues/9176>`_ and
+           `PR 9177 <https://github.com/GenericMappingTools/gmt/pull/9177>`_.
+
     no_clip
         Do **not** skip symbols that fall outside the frame boundaries [Default is
         ``False``, i.e., plot symbols inside the frame boundaries only].
@@ -347,6 +357,23 @@ def meca(
     $panel
     $perspective
     $transparency
+
+    Examples
+    --------
+    Plot a single focal mechanism using the Aki and Richards convention:
+
+    >>> import pygmt
+    >>> fig = pygmt.Figure()
+    >>> fig.basemap(region=[-124, -122, 47, 49], projection="M10c", frame=True)
+    >>> fig.coast(land="gray80", water="lightblue", shorelines="0.5p,gray30")
+    >>> fig.meca(
+    ...     spec={"strike": 330, "dip": 30, "rake": 90, "magnitude": 3},
+    ...     scale="1c",
+    ...     longitude=-124.3,
+    ...     latitude=48.1,
+    ...     depth=12.0,
+    ... )
+    >>> fig.show()
     """
     # Determine the focal mechanism convention from the input data or parameters.
     _convention = _get_focal_convention(spec, convention, component)
@@ -373,6 +400,7 @@ def meca(
         C=Alias(cmap, name="cmap"),
         E=Alias(extension_fill, name="extension_fill"),
         G=Alias(compression_fill, name="compression_fill"),
+        L=Alias(outline, name="outline"),
         N=Alias(no_clip, name="no_clip"),
         W=Alias(pen, name="pen"),
     ).add_common(

@@ -14,6 +14,8 @@ from pygmt.helpers import build_arg_list, fmt_docstring
 from pygmt.params import Axis, Box, Frame, Position
 from pygmt.src._common import _parse_position
 
+__doctest_skip__ = ["image"]
+
 
 @fmt_docstring
 def image(
@@ -30,7 +32,6 @@ def image(
     bgcolor: str | None = None,
     fgcolor: str | None = None,
     transparent_color: str | None = None,
-    bitcolor: str | Sequence[str] | None = None,
     projection: str | None = None,
     region: Sequence[float | str] | str | None = None,
     frame: Frame | Axis | Literal["none"] | str | Sequence[str] | bool = False,
@@ -39,6 +40,7 @@ def image(
     panel: int | Sequence[int] | bool = False,
     perspective: float | Sequence[float] | str | bool = False,
     transparency: float | None = None,
+    bitcolor: str | Sequence[str] | None = None,
     **kwargs,
 ):
     r"""
@@ -59,8 +61,8 @@ def image(
 
     Full GMT docs at :gmt-docs:`image.html`.
 
-    **Aliases:**
-
+    Aliases
+    -------
     .. hlist::
        :columns: 3
 
@@ -123,18 +125,6 @@ def image(
         transparent. Cannot be both empty.
     transparent_color
         For color images, set a single color that should be made transparent.
-    bitcolor
-        [*color*][**+b**\|\ **f**\|\ **t**].
-        Change certain pixel values to another color or make them transparent. For 1-bit
-        images you can specify an alternate *color* for the background (**+b**) or the
-        foreground (**+f**) pixels, or give no color to make those pixels transparent.
-        Alternatively, for color images you can select a single *color* that should be
-        made transparent instead (**+t**). Pass a list to specify multiple settings.
-
-        .. deprecated:: 0.20.0
-
-            Use ``bgcolor``, ``fgcolor``, or ``transparent_color`` instead. Will be
-            removed in 0.24.0.
     monochrome
         Convert color image to monochrome grayshades using the (television)
         YIQ-transformation.
@@ -152,6 +142,40 @@ def image(
     $panel
     $perspective
     $transparency
+
+    Deprecated Parameters
+    ---------------------
+    bitcolor
+        [*color*][**+b**\|\ **f**\|\ **t**].
+        Change certain pixel values to another color or make them transparent. For 1-bit
+        images you can specify an alternate *color* for the background (**+b**) or the
+        foreground (**+f**) pixels, or give no color to make those pixels transparent.
+        Alternatively, for color images you can select a single *color* that should be
+        made transparent instead (**+t**). Pass a list to specify multiple settings.
+
+        .. deprecated:: 0.20.0
+
+            Use ``bgcolor``, ``fgcolor``, or ``transparent_color`` instead. Will be
+            removed in 0.24.0.
+
+    Examples
+    --------
+    >>> import pygmt
+    >>> from pygmt.params import Box
+
+    Plot a raster image at its original size (based on the default dpi):
+
+    >>> fig = pygmt.Figure()
+    >>> fig.image("@circuit.png")
+    >>> fig.show()
+
+    Place the image at the Top Right corner of an existing basemap, scale it to a width
+    of 3 centimeters, and draw a box around it:
+
+    >>> fig = pygmt.Figure()
+    >>> fig.basemap(region=[0, 10, 0, 10], projection="X10c", frame=True)
+    >>> fig.image("@circuit.png", position="TR", width="3c", box=Box(pen="thin,blue"))
+    >>> fig.show()
     """
     position = _parse_position(
         position,
