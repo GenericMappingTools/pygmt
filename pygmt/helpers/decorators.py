@@ -365,8 +365,8 @@ COMMON_PARAMETERS = {
             Select verbosity level [:term:`Full usage <verbose>`].""",
     "wrap": r"""
         wrap : str
-            Convert the input *x*-coordinate to a cyclical coordinate
-            [:term:`Full usage <wrap>`].""",
+            Convert the input *x*-coordinate or a selected column to a cyclical
+            coordinate [:term:`Full usage <wrap>`].""",
 }
 
 COMMON_DOCSTRINGS = {
