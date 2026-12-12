@@ -91,6 +91,7 @@ def test_makecpt_output_cpt_file():
 @pytest.mark.parametrize(
     ("series", "gmt_series"),
     [
+        pytest.param(False, None, id="disabled-series"),
         pytest.param([0, 0.25, 0.9, 2], "0,0.25,0.9,2", id="explicit-list"),
         pytest.param((0, 0.25, 0.9, 2), "0,0.25,0.9,2", id="explicit-tuple"),
         pytest.param(np.array([0, 0.25, 0.9, 2]), "0,0.25,0.9,2", id="explicit-array"),

@@ -237,7 +237,7 @@ def makecpt(
         # sequence_join keeps the one-dimensional check and the ISO format for
         # datetime values, which _parse_series does not.
         series = sequence_join(tuple(series), sep="/", ndim=1)
-    else:
+    elif not isinstance(series, bool):  # Keep boolean flags for build_arg_list.
         series = _parse_series(series)
         if is_nonstr_iter(series):
             if not hasattr(series, "__len__"):
