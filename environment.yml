@@ -26,7 +26,6 @@ dependencies:
     # Dev dependencies (style checks)
     - codespell
     - prek
-    - ruff>=0.15.22
     - typos
     # Dev dependencies (unit testing)
     - matplotlib-base
@@ -38,10 +37,10 @@ dependencies:
     # Dev dependencies (building documentation)
     - myst-nb
     - panel
-    - sphinx>=6.2
+    - sphinx>=7.2
     - sphinx-autodoc-typehints
     - sphinx-copybutton
-    - sphinx-design
+    - sphinx-design>=0.8.0
     - sphinx-gallery>=0.21.0
     - sphinx_rtd_theme
     # Dev dependencies (building PDF documentation)

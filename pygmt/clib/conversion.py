@@ -122,8 +122,8 @@ def dataarray_to_matrix(
             )
         region.extend(
             [
-                coord.min() - coord_inc / 2 * grid.gmt.registration,
-                coord.max() + coord_inc / 2 * grid.gmt.registration,
+                coord.min() - abs(coord_inc) / 2 * grid.gmt.registration,
+                coord.max() + abs(coord_inc) / 2 * grid.gmt.registration,
             ]
         )
         inc.append(coord_inc)

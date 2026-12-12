@@ -31,7 +31,7 @@ def test_figure_region():
     npt.assert_allclose(fig.region, np.array(region))
 
 
-def test_figure_region_multiple():
+def test_figure_region_multiple_figures():
     """
     Make sure the region argument is for the current figure.
     """
@@ -58,6 +58,32 @@ def test_figure_region_country_codes():
     fig = Figure()
     fig.basemap(region="g", projection="X3id/3id", frame=True)
     npt.assert_allclose(fig.region, np.array([0.0, 360.0, -90.0, 90.0]))
+
+
+def test_figure_region_current_plot():
+    """
+    Make sure the region is for the current plot, not the first plot of the figure.
+    """
+    fig = Figure()
+    fig.basemap(region=[0, 10, 0, 10], projection="X4c", frame=True)
+    fig.shift_origin(xshift="w+1c")
+    # Ensure region is for the 2nd plot.
+    fig.basemap(region=[0, 100, 0, 50], projection="X4c", frame=True)
+    npt.assert_allclose(fig.region, [0, 100, 0, 50])
+    # Ensure region is for the plot in the inset.
+    with fig.inset(position="TR", width="2c", height="2c"):
+        fig.basemap(region=[50, 60, 50, 60], projection="M?", frame=True)
+        npt.assert_allclose(fig.region, [50, 60, 50, 60])
+    npt.assert_allclose(fig.region, [0, 100, 0, 50])
+
+    # Ensure region is correct in subplots.
+    with fig.subplot(nrows=1, ncols=2, subsize=("4c", "4c"), frame="af"):
+        fig.basemap(region=[0, 10, 0, 10], projection="X?", frame=True, panel=0)
+        npt.assert_allclose(fig.region, [0, 10, 0, 10])
+        fig.basemap(region=[0, 100, 0, 50], projection="X?", frame=True, panel=1)
+        npt.assert_allclose(fig.region, [0, 100, 0, 50])
+        with fig.set_panel(panel=0):
+            npt.assert_allclose(fig.region, [0, 10, 0, 10])
 
 
 @pytest.mark.benchmark
