@@ -54,6 +54,7 @@
 * Figure.directional_rose/Figure.magnetic_rose: Fix compatibility with GMT 6.7.0 ([#4729](https://github.com/GenericMappingTools/pygmt/pull/4729))
 * Figure.grdview: Fix the default z-plane with GMT 6.7.0 ([#4804](https://github.com/GenericMappingTools/pygmt/pull/4804))
 * Figure.solar: Fix the bug that terminator datetime doesn't support fractional timezone offsets ([#4916](https://github.com/GenericMappingTools/pygmt/pull/4916))
+* Figure.subplot: Figure.hlines/Figure.vlines: Ensure multiple lines are plotted in the correct panel ([#5031](https://github.com/GenericMappingTools/pygmt/pull/5031))
 * Figure.tilemap/pygmt.datasets.tile_map: Set User-Agent to avoid blocked access to OSM tile server ([#4816](https://github.com/GenericMappingTools/pygmt/pull/4816))
 * Fix sequence_join treating any string with a space as a datetime ([#4961](https://github.com/GenericMappingTools/pygmt/pull/4961))
 * pygmt.project: Fix the bug that passing x/y/z is not allowed ([#4866](https://github.com/GenericMappingTools/pygmt/pull/4866))
