@@ -110,7 +110,8 @@ def test_vlines_invalid_input():
 @pytest.mark.mpl_image_compare
 def test_vlines_panel():
     """
-    Test that all vertical lines are plotted in the same panel with correct default region.
+    Test that all vertical lines are plotted in the same panel with correct default
+    region.
     """
     fig = Figure()
     with fig.subplot(nrows=1, ncols=3, subsize=("3c", "3c"), margins="0.5c"):
