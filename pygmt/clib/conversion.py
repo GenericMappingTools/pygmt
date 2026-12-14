@@ -55,7 +55,7 @@ def dataarray_to_matrix(
     --------
 
     >>> from pygmt.datasets import load_earth_relief
-    >>> # Use the global Earth relief grid with 1 degree spacing
+    >>> # Use global Earth's relief grid with 1 degree spacing
     >>> grid = load_earth_relief(resolution="01d", registration="pixel")
     >>> matrix, region, inc = dataarray_to_matrix(grid)
     >>> print(region)
@@ -122,8 +122,8 @@ def dataarray_to_matrix(
             )
         region.extend(
             [
-                coord.min() - coord_inc / 2 * grid.gmt.registration,
-                coord.max() + coord_inc / 2 * grid.gmt.registration,
+                coord.min() - abs(coord_inc) / 2 * grid.gmt.registration,
+                coord.max() + abs(coord_inc) / 2 * grid.gmt.registration,
             ]
         )
         inc.append(coord_inc)

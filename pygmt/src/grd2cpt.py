@@ -67,7 +67,7 @@ def grd2cpt(
     highest *z*-value, and the NaN color (N) painted wherever values are
     undefined. For color tables beyond the standard GMT offerings, visit
     `cpt-city <https://phillips.shef.ac.uk/pub/cpt-city/>`_ and
-    `Scientific Colour-Maps <https://www.fabiocrameri.ch/colourmaps.php>`_.
+    `Scientific Colour-Maps <https://www.fabiocrameri.ch/colourmaps/>`_.
 
     If the master CPT includes B, F, and N entries, these will be copied into
     the new master file. If not, the parameters :gmt-term:`COLOR_BACKGROUND`,
@@ -186,8 +186,8 @@ def grd2cpt(
     $region
     $verbose
 
-    Example
-    -------
+    Examples
+    --------
     >>> import pygmt
     >>> # load the 30 arc-minutes grid with "gridline" registration
     >>> grid = pygmt.datasets.load_earth_relief("30m", registration="gridline")

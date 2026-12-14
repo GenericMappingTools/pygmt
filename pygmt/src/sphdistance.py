@@ -57,9 +57,9 @@ def sphdistance(
     data
         Pass in (x, y) or (longitude, latitude) values by
         providing a file name to an ASCII data table, a 2-D
-        $table_classes.
+        $table_classes. Must not be combined with ``voronoi``.
     x/y : 1-D arrays
-        Arrays of x and y coordinates.
+        Arrays of x and y coordinates. Must not be combined with ``voronoi``.
     $outgrid
     $spacing
     single_form : bool
@@ -88,15 +88,18 @@ def sphdistance(
         Specify the unit used for distance calculations. Valid values are **d**, **e**,
         **f**, **k**, **M**, **n**, and **u**. See :ref:`distance-units` for meanings of
         the units.
-    node_table : str
+    node_table : str or pathlib.Path
         Read the information pertaining to each Voronoi
         polygon (the unique node lon, lat and polygon area) from a separate
         file [Default acquires this information from the ASCII segment
         headers of the output file]. Required if binary input via `voronoi`
         is used.
-    voronoi : str
-        Append the name of a file with pre-calculated Voronoi polygons
-        [Default performs the Voronoi construction on input data].
+    voronoi : str or pathlib.Path
+        File with precomputed Voronoi polygons, such as the output of
+        :gmt-docs:`sphtriangulate.html` with ``-Qv``. By default, Voronoi polygons
+        are constructed from the input coordinates. Must not be combined with
+        ``data``, ``x``, or ``y``, because input data is ignored when this parameter
+        is set.
     $region
     $verbose
 
@@ -109,8 +112,8 @@ def sphdistance(
         - None if ``outgrid`` is set (grid output will be stored in file set by
           ``outgrid``)
 
-    Example
-    -------
+    Examples
+    --------
     >>> import numpy as np
     >>> import pygmt
     >>> # Create an array of longitude/latitude coordinates
@@ -133,9 +136,22 @@ def sphdistance(
     )
     aliasdict.merge(kwargs)
 
+    # GMT ignores the input table when Voronoi polygons are given.
+    if aliasdict.get("Q") and (data is not None or x is not None or y is not None):
+        raise GMTParameterError(
+            conflicts_with=("voronoi", ["data", "x", "y"]),
+            reason="Input data is ignored when Voronoi polygons are given.",
+        )
+
     with Session() as lib:
         with (
-            lib.virtualfile_in(check_kind="vector", data=data, x=x, y=y) as vintbl,
+            lib.virtualfile_in(
+                check_kind="vector",
+                data=data,
+                x=x,
+                y=y,
+                required=not aliasdict.get("Q"),
+            ) as vintbl,
             lib.virtualfile_out(kind="grid", fname=outgrid) as voutgrd,
         ):
             aliasdict["G"] = voutgrd

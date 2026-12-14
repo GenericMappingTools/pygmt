@@ -21,6 +21,8 @@ from pygmt.helpers import (
 from pygmt.params import Axis, Box, Frame, Position
 from pygmt.src._common import _parse_position
 
+__doctest_skip__ = ["subplot"]
+
 
 def _alias_option_A(  # ruff: ignore[invalid-function-name]
     tag: str | bool = False,
@@ -141,7 +143,6 @@ def subplot(
     tag_orientation: Literal["horizontal", "vertical"] | None = None,
     tag_number_style: Literal["arabic", "roman", "Roman"] | None = None,
     tag_font: str | None = None,
-    autolabel: str | bool = False,
     margins: float | str | Sequence[float | str] | None = None,
     title: str | None = None,
     projection: str | None = None,
@@ -149,6 +150,7 @@ def subplot(
     region: Sequence[float | str] | str | None = None,
     verbose: Literal["quiet", "error", "warning", "timing", "info", "compat", "debug"]
     | bool = False,
+    autolabel: str | bool = False,
     **kwargs,
 ):
     r"""
@@ -228,13 +230,6 @@ def subplot(
         - ``"vertical"``: Increase tag numbers vertically down columns.
     tag_font
         Font for the subplot tag [Default to ``"20p,Helvetica,black"``].
-    autolabel
-        Specify automatic tag of each subplot.
-
-        .. deprecated:: 0.19.0
-
-           Use the parameters ``tag``, ``tag_position``, ``tag_box``,
-           ``tag_number_style``, ``tag_orientation``, and ``tag_font`` instead.
     clearance : str or list
         [*side*]\ *clearance*.
         Reserve a space of dimension *clearance* between the margin and the
@@ -297,6 +292,52 @@ def subplot(
     $region
     $frame
     $verbose
+
+    Deprecated Parameters
+    ---------------------
+    autolabel
+        Specify automatic tag of each subplot.
+
+        .. deprecated:: 0.19.0
+
+            Use the parameters ``tag``, ``tag_position``, ``tag_box``,
+            ``tag_number_style``, ``tag_orientation``, and ``tag_font`` instead.
+
+    Examples
+    --------
+    Create a figure with two subplots in one row, showing regional maps of Japan and New
+    Zealand in the Mercator projection. The subplots are tagged as "a)" and "b)" at the
+    Top Left corner outside each map frame. The ``"?"`` in ``projection`` means the
+    width of each map is automatically determined from the subplot dimensions:
+
+    >>> import pygmt
+    >>> from pygmt.params import Position
+    >>> fig = pygmt.Figure()
+    >>> with fig.subplot(
+    ...     nrows=1,
+    ...     ncols=2,
+    ...     figsize=("15c", "6c"),
+    ...     tag=True,
+    ...     tag_position=Position("TL", cstype="outside"),
+    ...     margins="0.5c",
+    ... ):
+    ...     fig.coast(
+    ...         region=[128, 146, 30, 46],
+    ...         projection="M?",
+    ...         land="gray",
+    ...         water="lightblue",
+    ...         frame=True,
+    ...         panel=0,
+    ...     )
+    ...     fig.coast(
+    ...         region=[165, 180, -48, -34],
+    ...         projection="M?",
+    ...         land="gray",
+    ...         water="lightblue",
+    ...         frame=True,
+    ...         panel=1,
+    ...     )
+    >>> fig.show()
     """
     if nrows < 1 or ncols < 1:
         _value = f"{nrows=}, {ncols=}"

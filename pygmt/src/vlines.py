@@ -6,10 +6,12 @@ from collections.abc import Sequence
 
 import numpy as np
 from pygmt.exceptions import GMTValueError
+from pygmt.helpers import fmt_docstring, is_given
 
 __doctest_skip__ = ["vlines"]
 
 
+@fmt_docstring
 def vlines(
     self,
     x: float | Sequence[float],
@@ -18,7 +20,8 @@ def vlines(
     pen: str | None = None,
     label: str | None = None,
     no_clip: bool = False,
-    perspective: str | bool | None = None,
+    panel: int | Sequence[int] | bool = False,
+    perspective: float | Sequence[float] | str | bool = False,
 ):
     """
     Plot one or multiple vertical line(s).
@@ -61,12 +64,14 @@ def vlines(
     no_clip
         Do **not** clip lines outside the plot region. Only makes sense in the Cartesian
         coordinate system. [Default is ``False`` to clip lines at the plot region.]
-    perspective
-        Select perspective view and set the azimuth and elevation angle of the
-        viewpoint. Refer to :meth:`pygmt.Figure.plot` for details.
+    $panel
+    $perspective
 
     Examples
     --------
+    Plot several vertical lines at different x-coordinates with varying y-limits and
+    pen styles. Lines are labeled and a legend is displayed.
+
     >>> import pygmt
     >>> fig = pygmt.Figure()
     >>> fig.basemap(region=[0, 10, 0, 10], projection="X10c/10c", frame=True)
@@ -81,6 +86,11 @@ def vlines(
     >>> fig.show()
     """
     self._activate_figure()
+
+    # Activate the panel once with a basemap call that draws nothing, so that the
+    # default limits are taken from that panel and all lines are plotted in it.
+    if is_given(panel):
+        self.basemap(frame="none", panel=panel)
 
     # Determine the y limits from the current plot region if not specified.
     if ymin is None or ymax is None:
