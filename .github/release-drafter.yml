@@ -1,72 +1,72 @@
 name-template: "v$RESOLVED_VERSION"
 tag-template: "v$RESOLVED_VERSION"
 categories:
-- type: "pre-exclude"
-  when:
+  - type: "pre-exclude"
+    when:
       label: "skip-changelog"
-- title: "New Features"
-  semver-increment: "minor"
-  when:
+  - title: "New Features"
+    semver-increment: "minor"
+    when:
       label: "feature"
-- title: "Enhancements"
-  semver-increment: "minor"
-  when:
+  - title: "Enhancements"
+    semver-increment: "minor"
+    when:
       label: "enhancement"
-- title: "Deprecations"
-  semver-increment: "minor"
-  when:
+  - title: "Deprecations"
+    semver-increment: "minor"
+    when:
       label: "deprecation"
-- title: "Bug Fixes"
-  when:
+  - title: "Bug Fixes"
+    when:
       label: "bug"
-- title: "Documentation"
-  when:
+  - title: "Documentation"
+    when:
       label: "documentation"
-- title: "Maintenance"
-  when:
+  - title: "Maintenance"
+    when:
       label: "maintenance"
 exclude-contributors:
-- "actions-bot"
-- "Copilot"
-- "copilot-swe-agent[bot]"
-- "dependabot"
-- "dependabot[bot]"
+  - "actions-bot"
+  - "Copilot"
+  - "copilot-swe-agent[bot]"
+  - "dependabot"
+  - "dependabot[bot]"
 category-template: "### $TITLE"
 change-template: "* $TITLE ([#$NUMBER]($URL))"
 sort-by: "title"
 sort-direction: "ascending"
 replacers:
-- search: "/@([\\w-]+)/g"
-  replace: "[@$1](https://github.com/$1)"
-- search: "@Chuan1937"
-  replace: "Xingchen He"
-- search: "@maxrjones"
-  replace: "Max Jones"
-- search: "@michaelgrund"
-  replace: "Michael Grund"
-- search: "@seisman"
-  replace: "Dongdong Tian"
-- search: "@weiji14"
-  replace: "Wei Ji Leong"
-- search: "@willschlitzer"
-  replace: "Will Schlitzer"
-- search: "@yvonnefroehlich"
-  replace: "Yvonne Fröhlich"
+  - search: "/@([\\w-]+)/g"
+    replace: "[@$1](https://github.com/$1)"
+  - search: "@Chuan1937"
+    replace: "Xingchen He"
+  - search: "@maxrjones"
+    replace: "Max Jones"
+  - search: "@michaelgrund"
+    replace: "Michael Grund"
+  - search: "@seisman"
+    replace: "Dongdong Tian"
+  - search: "@weiji14"
+    replace: "Wei Ji Leong"
+  - search: "@willschlitzer"
+    replace: "Will Schlitzer"
+  - search: "@yvonnefroehlich"
+    replace: "Yvonne Fröhlich"
 template: |
-    ## Release v$RESOLVED_VERSION (20YY/MM/DD)
+  ## Release v$RESOLVED_VERSION (20YY/MM/DD)
 
-    [![Digital Object Identifier for PyGMT v$RESOLVED_VERSION](https://img.shields.io/badge/DOI-10.5281/zenodo.3781524-blue)](https://doi.org/10.5281/zenodo.3781524)
+  [![Digital Object Identifier for PyGMT v$RESOLVED_VERSION](https://img.shields.io/badge/DOI-10.5281/zenodo.3781524-blue)](https://doi.org/10.5281/zenodo.3781524)
 
-    ### Highlights
+  ### Highlights
 
-    *
+  *
 
-    $CHANGES
+  $CHANGES
 
-    **Full Changelog**: <https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION>
+  **Full Changelog**: <https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION>
 
-    **Contributors**:
-    $CONTRIBUTORS
+  **Contributors**:
+  $CONTRIBUTORS
 
-    **New Contributors**:
-    $NEW_CONTRIBUTORS
+  **New Contributors**:
+  $NEW_CONTRIBUTORS

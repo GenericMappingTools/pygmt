@@ -9,83 +9,83 @@
 name: GMT Legacy Tests
 
 on:
-    # push:
-    #   branches: [ main ]
-    # Uncomment the 'pull_request' line below to trigger the workflow in PR
-    # pull_request:
-    #   types: [ready_for_review]
-    #   paths:
-    #    - 'pygmt/**'
-    #    - '.github/workflows/ci_tests_legacy.yaml'
-    workflow_dispatch:
-    # Schedule tests on Tuesday
-    schedule:
+  # push:
+  #   branches: [ main ]
+  # Uncomment the 'pull_request' line below to trigger the workflow in PR
+  # pull_request:
+  #   types: [ready_for_review]
+  #   paths:
+  #    - 'pygmt/**'
+  #    - '.github/workflows/ci_tests_legacy.yaml'
+  workflow_dispatch:
+  # Schedule tests on Tuesday
+  schedule:
     - cron: "0 0 * * 2"
 
 concurrency:
-    group: ${{ github.workflow }}-${{ github.ref }}
-    cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions: {}
 
 jobs:
-    test:
-        name: ${{ matrix.os }} - GMT ${{ matrix.gmt_version }}
-        runs-on: ${{ matrix.os }}
-        if: github.repository == 'GenericMappingTools/pygmt'
-        strategy:
-            fail-fast: false
-            matrix:
-                os: [ubuntu-22.04, ubuntu-22.04-arm, macos-15, windows-2022]
-                gmt_version: ["6.5", "6.6"]
-        timeout-minutes: 30
-        defaults:
-            run:
-                shell: bash -l {0}
+  test:
+    name: ${{ matrix.os }} - GMT ${{ matrix.gmt_version }}
+    runs-on: ${{ matrix.os }}
+    if: github.repository == 'GenericMappingTools/pygmt'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-22.04-arm, macos-15, windows-2022]
+        gmt_version: ["6.5", "6.6"]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -l {0}
 
-        steps:
-        # Checkout current git repository
-        - name: Checkout
-          uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-          with:
-              persist-credentials: false
+    steps:
+      # Checkout current git repository
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
-        # Install Micromamba with conda-forge dependencies
-        - name: Setup Micromamba
-          uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
-          with:
-              environment-name: pygmt
-              create-args: >-
-                  python=3.12
-                  gmt=${{ matrix.gmt_version }}
-                  ghostscript
-                  numpy=2.2
-                  pandas=2.3
-                  xarray=2024.10
-                  packaging=24.2
-                  contextily=1.5
-                  geopandas=1.0
-                  ipython
-                  pyarrow-core=16
-                  rioxarray
-                  sphinx-gallery
-                  make
-                  pip
-                  python-build
-                  pytest
-                  pytest-doctestplus
-                  pytest-mpl
+      # Install Micromamba with conda-forge dependencies
+      - name: Setup Micromamba
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
+        with:
+          environment-name: pygmt
+          create-args: >-
+            python=3.12
+            gmt=${{ matrix.gmt_version }}
+            ghostscript
+            numpy=2.2
+            pandas=2.3
+            xarray=2024.10
+            packaging=24.2
+            contextily=1.5
+            geopandas=1.0
+            ipython
+            pyarrow-core=16
+            rioxarray
+            sphinx-gallery
+            make
+            pip
+            python-build
+            pytest
+            pytest-doctestplus
+            pytest-mpl
 
-        # Download cached remote files (artifacts) from GitHub
-        - name: Download remote data from GitHub
-          uses: $/.github/actions/download-gmt-cache
+      # Download cached remote files (artifacts) from GitHub
+      - name: Download remote data from GitHub
+        uses: $/.github/actions/download-gmt-cache
 
-        # Install the package that we want to test
-        - name: Install the package
-          run: make install
+      # Install the package that we want to test
+      - name: Install the package
+        run: make install
 
-        # Run the tests but skip images
-        - name: Run tests
-          env:
-              GMT_DATA_SERVER: https://opentopography.s3.sdsc.edu/gmtdata
-          run: make test_no_images PYTEST_EXTRA="-r P"
+      # Run the tests but skip images
+      - name: Run tests
+        env:
+          GMT_DATA_SERVER: https://opentopography.s3.sdsc.edu/gmtdata
+        run: make test_no_images PYTEST_EXTRA="-r P"
