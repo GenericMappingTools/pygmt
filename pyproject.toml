@@ -212,6 +212,7 @@ line-length = 88  # To be consistent with Ruff.
 [tool.ryl.format]
 quote-style = "double"
 keep-quotes = true
+indent-sequences = false
 
 [tool.ryl.lint.rules]
 braces = "enable"
@@ -222,7 +223,7 @@ comments = "enable"
 comments-indentation = "enable"
 empty-lines = "enable"
 hyphens = "enable"
-indentation = "enable"
+indentation = { indent-sequences = false }
 key-duplicates = "enable"
 truthy = { check-keys = false }
 
