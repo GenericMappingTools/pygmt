@@ -51,7 +51,9 @@ def fixture_expected_xrcube():
     """
     The expected xr.DataArray object for the @cube.nc file.
     """
-    return xr.load_dataarray(which("@cube.nc", download="cache"), engine="netcdf4")
+    if _HAS_NETCDF4:
+        return xr.load_dataarray(which("@cube.nc", download="cache"), engine="netcdf4")
+    return None
 
 
 def test_clib_read_data_dataset():
