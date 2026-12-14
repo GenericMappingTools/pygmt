@@ -6,7 +6,7 @@ from collections.abc import Sequence
 
 import numpy as np
 from pygmt.exceptions import GMTValueError
-from pygmt.helpers import fmt_docstring
+from pygmt.helpers import fmt_docstring, is_given
 
 __doctest_skip__ = ["hlines"]
 
@@ -21,7 +21,7 @@ def hlines(
     label: str | None = None,
     no_clip: bool = False,
     panel: int | Sequence[int] | bool = False,
-    perspective: str | bool | None = None,
+    perspective: float | Sequence[float] | str | bool = False,
 ):
     """
     Plot one or multiple horizontal line(s).
@@ -65,9 +65,7 @@ def hlines(
         Do **not** clip lines outside the plot region. Only makes sense in the Cartesian
         coordinate system. [Default is ``False`` to clip lines at the plot region.]
     $panel
-    perspective
-        Select perspective view and set the azimuth and elevation angle of the
-        viewpoint. Refer to :meth:`pygmt.Figure.plot` for details.
+    $perspective
 
     Examples
     --------
@@ -88,6 +86,11 @@ def hlines(
     >>> fig.show()
     """
     self._activate_figure()
+
+    # Activate the panel once with a basemap call that draws nothing, so that the
+    # default limits are taken from that panel and all lines are plotted in it.
+    if is_given(panel):
+        self.basemap(frame="none", panel=panel)
 
     # Determine the x limits from the current plot region if not specified.
     if xmin is None or xmax is None:
@@ -141,7 +144,6 @@ def hlines(
             pen=pen,
             label=_label,
             no_clip=no_clip,
-            panel=panel,
             perspective=perspective,
             straight_line="x",
         )

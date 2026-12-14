@@ -10,12 +10,7 @@ from pygmt._typing import PathLike
 from pygmt.alias import Alias, AliasSystem
 from pygmt.clib import Session
 from pygmt.exceptions import GMTParameterError
-from pygmt.helpers import (
-    build_arg_list,
-    deprecate_parameter,
-    fmt_docstring,
-    use_alias,
-)
+from pygmt.helpers import build_arg_list, deprecate_parameter, fmt_docstring, use_alias
 
 __doctest_skip__ = ["grdsample"]
 
@@ -78,8 +73,8 @@ def grdsample(
     toggle
         Toggle between grid and pixel registration; if the input is grid-registered, the
         output will be pixel-registered and vice-versa. This is a *destructive* grid
-        change; see :gmt-docs:`reference/options.html#switch-registrations`.
-        *Note**: ``toggle`` and ``registration`` are mutually exclusive.
+        change; see :gmt-docs:`reference/options.html#switch-registrations`. **Note**:
+        ``toggle`` and ``registration`` are mutually exclusive.
     $region
     $verbose
     $coltypes
@@ -99,13 +94,12 @@ def grdsample(
     Examples
     --------
     >>> import pygmt
-    >>> # Load a grid of @earth_relief_30m data, with a longitude range of
-    >>> # 10° E to 30° E, and a latitude range of 15° N to 25° N
+    >>> # Load the Earth's relief grid of a specific region.
     >>> grid = pygmt.datasets.load_earth_relief(
     ...     resolution="30m", region=[10, 30, 15, 25]
     ... )
-    >>> # Create a new grid from an input grid, change the registration,
-    >>> # and set both x- and y-spacings to 0.5 arc-degrees
+    >>> # Create a new grid from an input grid, change the registration, and set both
+    >>> # x- and y-spacings to 0.5 arc-degrees
     >>> new_grid = pygmt.grdsample(grid=grid, toggle=True, spacing=[0.5, 0.5])
     """
     if kwargs.get("T", toggle) and kwargs.get("r", registration):

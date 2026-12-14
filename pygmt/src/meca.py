@@ -117,7 +117,7 @@ def _auto_offset(spec) -> bool:
 
 
 @fmt_docstring
-@use_alias(A="offset", Fr="label_box", L="outline", T="nodal")
+@use_alias(A="offset", Fr="label_box", T="nodal")
 def meca(
     self,
     spec: PathLike | TableLike,
@@ -134,6 +134,7 @@ def meca(
     extension_fill: str | Pattern | None = None,
     compression_fill: str | Pattern | None = None,
     pen: str | None = None,
+    outline: str | bool = False,
     no_clip: bool = False,
     projection: str | None = None,
     frame: Frame | Axis | Literal["none"] | str | Sequence[str] | bool = False,
@@ -202,6 +203,7 @@ def meca(
        - E = extension_fill
        - G = compression_fill
        - J = projection
+       - L = outline
        - N = no_clip
        - R = region
        - S = scale/convention/component
@@ -315,10 +317,9 @@ def meca(
         ``"0.25p,black,solid"``]. This setting applies to ``outline``, ``nodal``, and
         ``offset``, unless overruled by arguments passed to those parameters. Draws the
         circumference of the beachball.
-    outline : bool or str
-        [*pen*].
-        Draw circumference and nodal planes of the beachball. Use *pen* to set  the pen
-        attributes for this feature [Default is set via ``pen``].
+    outline
+        Draw circumference and nodal planes of the beachball. Use ``True`` for the pen
+        set via ``pen``, or pass a string to set the pen attributes for this feature.
     nodal : bool, int, or str
         [*nplane*][/*pen*].
         Plot the nodal planes and outline the bubble which is transparent. If *nplane*
@@ -399,6 +400,7 @@ def meca(
         C=Alias(cmap, name="cmap"),
         E=Alias(extension_fill, name="extension_fill"),
         G=Alias(compression_fill, name="compression_fill"),
+        L=Alias(outline, name="outline"),
         N=Alias(no_clip, name="no_clip"),
         W=Alias(pen, name="pen"),
     ).add_common(

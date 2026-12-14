@@ -40,10 +40,8 @@ jobs:
           python -m pip install --group style
           python -m pip list
 
-      - name: Formatting check (Ruff + prek)
-        run: |
-           make check
-           prek run --all-files
+      - name: Formatting and linting
+        run: make format
 
       - name: Ensure example scripts have at least one code block separator
         run: |

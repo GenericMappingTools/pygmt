@@ -25,6 +25,8 @@ runs:
         key: git-lfs-${{ hashFiles('.lfs-assets-id') }}
         # Fall back to the most recent cache so Git LFS only fetches missing objects.
         restore-keys: git-lfs-
+        # Git LFS objects are OS-independent, so share one cache across all runners.
+        enableCrossOsArchive: true
 
     - name: Checkout the Git LFS objects
       shell: bash

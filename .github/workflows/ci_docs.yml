@@ -109,10 +109,10 @@ jobs:
             python-build
             myst-nb
             panel
-            sphinx>=6.2
+            sphinx>=7.2
             sphinx-autodoc-typehints
             sphinx-copybutton
-            sphinx-design
+            sphinx-design>=0.8.0
             sphinx-gallery
             sphinx_rtd_theme
             cairosvg

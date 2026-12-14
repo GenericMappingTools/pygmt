@@ -28,8 +28,7 @@ program widely used across the Earth, Ocean, and Planetary sciences and beyond.
 
 ::::{grid-item-card}
 :margin: 0 3 0 0
-{octicon}`rocket;2.5em;sd-text-info` **Getting Started**
-^^^
+:header: {octicon}`rocket;2.5em;sd-text-info` **Getting Started**
 :::{button-ref} install
 :color: secondary
 :outline:
@@ -44,8 +43,7 @@ program widely used across the Earth, Ocean, and Planetary sciences and beyond.
 
 ::::{grid-item-card}
 :margin: 0 3 0 0
-{octicon}`globe;2.5em;sd-text-info` **Project Overview**
-^^^
+:header: {octicon}`globe;2.5em;sd-text-info` **Project Overview**
 :::{button-ref} overview
 :color: secondary
 :outline:
@@ -70,8 +68,7 @@ program widely used across the Earth, Ocean, and Planetary sciences and beyond.
 
 ::::{grid-item-card}
 :margin: 0 3 0 0
-{octicon}`mortar-board;2.5em;sd-text-info` **User Guide**
-^^^
+:header: {octicon}`mortar-board;2.5em;sd-text-info` **User Guide**
 :::{button-ref} tutorials/index
 :color: secondary
 :outline:
@@ -96,8 +93,7 @@ program widely used across the Earth, Ocean, and Planetary sciences and beyond.
 
 ::::{grid-item-card}
 :margin: 0 3 0 0
-{octicon}`book;2.5em;sd-text-info` **Reference Guide**
-^^^
+:header: {octicon}`book;2.5em;sd-text-info` **Reference Guide**
 :::{button-ref} api/index
 :color: secondary
 :outline:
@@ -122,8 +118,7 @@ program widely used across the Earth, Ocean, and Planetary sciences and beyond.
 
 ::::{grid-item-card}
 :margin: 0 3 0 0
-{octicon}`terminal;2.5em;sd-text-info` **Development**
-^^^
+:header: {octicon}`terminal;2.5em;sd-text-info` **Development**
 :::{button-ref} contributing
 :color: secondary
 :outline:
@@ -143,8 +138,7 @@ program widely used across the Earth, Ocean, and Planetary sciences and beyond.
 
 ::::{grid-item-card}
 :margin: 0 3 0 0
-{octicon}`light-bulb;2.5em;sd-text-info` **Getting Help**
-^^^
+:header: {octicon}`light-bulb;2.5em;sd-text-info` **Getting Help**
 :::{button-link} https://forum.generic-mapping-tools.org
 :color: secondary
 :outline:

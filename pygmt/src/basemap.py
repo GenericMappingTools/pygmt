@@ -16,20 +16,20 @@ from pygmt.params import Axis, Box, Frame
 def basemap(
     self,
     projection: str | None = None,
-    zscale: float | str | None = None,
-    zsize: float | str | None = None,
     region: Sequence[float | str] | str | None = None,
     frame: Frame | Axis | Literal["none"] | str | Sequence[str] | bool = False,
-    map_scale: str | None = None,
-    compass: str | None = None,
-    rose: str | None = None,
-    box: Box | str | bool = False,
+    zscale: float | str | None = None,
+    zsize: float | str | None = None,
     verbose: Literal["quiet", "error", "warning", "timing", "info", "compat", "debug"]
     | bool = False,
     panel: int | Sequence[int] | bool = False,
     coltypes: str | None = None,
     perspective: float | Sequence[float] | str | bool = False,
     transparency: float | None = None,
+    map_scale: str | None = None,
+    compass: str | None = None,
+    rose: str | None = None,
+    box: Box | str | bool = False,
     **kwargs,
 ):
     """
@@ -39,22 +39,8 @@ def basemap(
     are available, and separate tick-mark intervals for axis annotation, ticks, and
     gridlines can be specified.
 
-    If not in subplot mode (see :meth:`pygmt.Figure.subplot`), at least one of the
-    parameters ``frame``, ``map_scale``, ``rose``, or ``compass`` must be specified.
-
-    .. note::
-
-        Parameters ``map_scale``, ``rose``, and ``compass`` are deprecated since 0.19.0
-        in favor of the dedicated higher-level methods:
-
-        - :meth:`pygmt.Figure.scalebar`: Add a scale bar on the plot.
-        - :meth:`pygmt.Figure.directional_rose`: Add a directional rose on the plot.
-        - :meth:`pygmt.Figure.magnetic_rose`: Add a magnetic rose on the plot.
-
-        These methods provide more comprehensive and flexible APIs for their respective
-        plot elements. The ``box`` parameter in :meth:`pygmt.Figure.basemap` is retained
-        only as a compatibility parameter for these legacy parameters. For new code,
-        prefer the ``box`` parameter on the dedicated methods instead.
+    If not in subplot mode (see :meth:`pygmt.Figure.subplot`), the ``frame`` parameter
+    must be specified.
 
     Full GMT docs at :gmt-docs:`basemap.html`.
 
@@ -81,48 +67,12 @@ def basemap(
     Parameters
     ----------
     $projection
+        *Required if this is the first plot command.*
     $region
         *Required if this is the first plot command.*
     $frame
-    zscale
-    zsize
+    zscale, zsize
         Set z-axis scaling or z-axis size.
-    map_scale
-        Draw a map scale bar on the plot.
-
-        .. deprecated:: 0.19.0
-
-            Use :meth:`pygmt.Figure.scalebar` instead. This parameter is maintained
-            for backward compatibility and accepts raw GMT CLI strings for the ``-L``
-            option.
-    compass
-        Draw a map magnetic rose on the map.
-
-        .. deprecated:: 0.19.0
-
-            Use :meth:`pygmt.Figure.magnetic_rose` instead. This parameter is maintained
-            for backward compatibility and accepts raw GMT CLI strings for the ``-Tm``
-            option.
-    rose
-        Draw a map directional rose on the map.
-
-        .. deprecated:: 0.19.0
-
-            Use :meth:`pygmt.Figure.directional_rose` instead. This parameter is
-            maintained for backward compatibility and accepts raw GMT CLI strings for
-            the ``-Td`` option.
-    box
-        Draw a background box behind the scalebar, directional rose, or magnetic rose.
-
-        .. deprecated:: 0.19.0
-
-            Use the ``box`` parameter in :meth:`pygmt.Figure.scalebar`,
-            :meth:`pygmt.Figure.directional_rose`, or :meth:`pygmt.Figure.magnetic_rose`
-            instead. This parameter is maintained for backward compatibility and accepts
-            either a :class:`pygmt.params.Box` object, a raw GMT CLI string, or ``True``
-            for the ``-F`` option. On :meth:`pygmt.Figure.basemap`, it only applies when
-            used together with the legacy ``map_scale``, ``rose``, or ``compass``
-            parameters.
     $verbose
     $panel
     coltypes
@@ -130,6 +80,44 @@ def basemap(
         :gmt-docs:`gmt.html#f-full` for details.
     $perspective
     $transparency
+
+    Deprecated Parameters
+    ---------------------
+    map_scale
+        Draw a map scale bar on the plot.
+
+        .. deprecated:: 0.19.0
+
+            Use :meth:`pygmt.Figure.scalebar` instead. This parameter is maintained for
+            backward compatibility and accepts raw GMT CLI strings for the ``-L``
+            option.
+    compass
+        Draw a magnetic rose on the map.
+
+        .. deprecated:: 0.19.0
+
+            Use :meth:`pygmt.Figure.magnetic_rose` instead. This parameter is maintained
+            for backward compatibility and accepts raw GMT CLI strings for the ``-Tm``
+            option.
+    rose
+        Draw a directional rose on the map.
+
+        .. deprecated:: 0.19.0
+
+            Use :meth:`pygmt.Figure.directional_rose` instead. This parameter is
+            maintained for backward compatibility and accepts raw GMT CLI strings for
+            the ``-Td`` option.
+    box
+        Draw a background box behind the scale bar, directional rose, or magnetic rose.
+
+        .. deprecated:: 0.19.0
+
+            Use the ``box`` parameter in :meth:`pygmt.Figure.scalebar`,
+            :meth:`pygmt.Figure.directional_rose`, or :meth:`pygmt.Figure.magnetic_rose`
+            instead. This parameter is maintained for backward compatibility and accepts
+            either a :class:`pygmt.params.Box` object, a raw GMT CLI string, or ``True``
+            for the ``-F`` option. It can only be used together with the deprecated
+            ``map_scale``, ``rose``, or ``compass`` parameters.
 
     See Also
     --------

@@ -143,7 +143,6 @@ def subplot(
     tag_orientation: Literal["horizontal", "vertical"] | None = None,
     tag_number_style: Literal["arabic", "roman", "Roman"] | None = None,
     tag_font: str | None = None,
-    autolabel: str | bool = False,
     margins: float | str | Sequence[float | str] | None = None,
     title: str | None = None,
     projection: str | None = None,
@@ -151,6 +150,7 @@ def subplot(
     region: Sequence[float | str] | str | None = None,
     verbose: Literal["quiet", "error", "warning", "timing", "info", "compat", "debug"]
     | bool = False,
+    autolabel: str | bool = False,
     **kwargs,
 ):
     r"""
@@ -230,13 +230,6 @@ def subplot(
         - ``"vertical"``: Increase tag numbers vertically down columns.
     tag_font
         Font for the subplot tag [Default to ``"20p,Helvetica,black"``].
-    autolabel
-        Specify automatic tag of each subplot.
-
-        .. deprecated:: 0.19.0
-
-           Use the parameters ``tag``, ``tag_position``, ``tag_box``,
-           ``tag_number_style``, ``tag_orientation``, and ``tag_font`` instead.
     clearance : str or list
         [*side*]\ *clearance*.
         Reserve a space of dimension *clearance* between the margin and the
@@ -299,6 +292,16 @@ def subplot(
     $region
     $frame
     $verbose
+
+    Deprecated Parameters
+    ---------------------
+    autolabel
+        Specify automatic tag of each subplot.
+
+        .. deprecated:: 0.19.0
+
+            Use the parameters ``tag``, ``tag_position``, ``tag_box``,
+            ``tag_number_style``, ``tag_orientation``, and ``tag_font`` instead.
 
     Examples
     --------
