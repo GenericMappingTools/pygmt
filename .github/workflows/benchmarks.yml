@@ -6,80 +6,80 @@
 name: Benchmarks
 
 on:
-  # Run on pushes to the main branch
-  push:
-    branches: [main]
-    paths:
-      - "pygmt/**/*.py"
-      - ".github/workflows/benchmarks.yml"
-  # Run in PRs but only if the PR has the 'run/benchmark' label
-  pull_request:
-    types: [opened, reopened, labeled, synchronize]
-  # 'workflow_dispatch' allows CodSpeed to trigger backtest performance analysis
-  # in order to generate initial data.
-  workflow_dispatch:
+    # Run on pushes to the main branch
+    push:
+        branches: [main]
+        paths:
+            - "pygmt/**/*.py"
+            - ".github/workflows/benchmarks.yml"
+    # Run in PRs but only if the PR has the 'run/benchmark' label
+    pull_request:
+        types: [opened, reopened, labeled, synchronize]
+    # 'workflow_dispatch' allows CodSpeed to trigger backtest performance analysis
+    # in order to generate initial data.
+    workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions: {}
 
 jobs:
-  benchmarks:
-    runs-on: ubuntu-latest
-    if: github.repository == 'GenericMappingTools/pygmt' && (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'run/benchmark'))
-    defaults:
-      run:
-        shell: bash -l {0}
+    benchmarks:
+        runs-on: ubuntu-latest
+        if: github.repository == 'GenericMappingTools/pygmt' && (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'run/benchmark'))
+        defaults:
+            run:
+                shell: bash -l {0}
 
-    steps:
-      # Checkout current git repository
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          persist-credentials: false
+        steps:
+            # Checkout current git repository
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+              with:
+                  persist-credentials: false
 
-      - name: Get current week number of year
-        id: date
-        run: echo "date=$(date +%Y-W%W)" >> $GITHUB_OUTPUT  # e.g., 2024-W19
+            - name: Get current week number of year
+              id: date
+              run: echo "date=$(date +%Y-W%W)" >> $GITHUB_OUTPUT  # e.g., 2024-W19
 
-      # Install Micromamba with conda-forge dependencies
-      - name: Setup Micromamba
-        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
-        with:
-          environment-name: pygmt
-          cache-environment: true
-          # environment cache is persistent for one week.
-          cache-environment-key: micromamba-environment-${{ steps.date.outputs.date }}
-          create-args: >-
-            gmt=6.7.0
-            python=3.15
-            numpy
-            pandas
-            xarray
-            packaging
-            geopandas
-            pyarrow-core
-            pytest
-            pytest-codspeed
-            pytest-mpl
+            # Install Micromamba with conda-forge dependencies
+            - name: Setup Micromamba
+              uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
+              with:
+                  environment-name: pygmt
+                  cache-environment: true
+                  # environment cache is persistent for one week.
+                  cache-environment-key: micromamba-environment-${{ steps.date.outputs.date }}
+                  create-args: >-
+                      gmt=6.7.0
+                      python=3.15
+                      numpy
+                      pandas
+                      xarray
+                      packaging
+                      geopandas
+                      pyarrow-core
+                      pytest
+                      pytest-codspeed
+                      pytest-mpl
 
-      # Download cached remote files (artifacts) from GitHub
-      - name: Download remote data from GitHub
-        uses: $/.github/actions/download-gmt-cache
+            # Download cached remote files (artifacts) from GitHub
+            - name: Download remote data from GitHub
+              uses: $/.github/actions/download-gmt-cache
 
-      # Install the package that we want to test
-      - name: Install the package
-        run: make install
+            # Install the package that we want to test
+            - name: Install the package
+              run: make install
 
-      # Run the benchmark tests
-      - name: Run benchmarks
-        uses: CodSpeedHQ/action@ca909ca8b60401c041f627a1d9117aa90dce9524  # v5.8.1
-        env:
-          GMT_DATA_SERVER: https://opentopography.s3.sdsc.edu/gmtdata
-        with:
-          mode: "instrumentation"
-          # 'bash -el -c' is needed to use the custom shell.
-          # See https://github.com/CodSpeedHQ/action/issues/65.
-          run: bash -el -c "python -c \"import pygmt; pygmt.show_versions()\"; PYGMT_USE_EXTERNAL_DISPLAY=false python -m pytest -r P --pyargs pygmt --codspeed --override-ini addopts='--verbose'"
+            # Run the benchmark tests
+            - name: Run benchmarks
+              uses: CodSpeedHQ/action@ca909ca8b60401c041f627a1d9117aa90dce9524  # v5.8.1
+              env:
+                  GMT_DATA_SERVER: https://opentopography.s3.sdsc.edu/gmtdata
+              with:
+                  mode: "instrumentation"
+                  # 'bash -el -c' is needed to use the custom shell.
+                  # See https://github.com/CodSpeedHQ/action/issues/65.
+                  run: bash -el -c "python -c \"import pygmt; pygmt.show_versions()\"; PYGMT_USE_EXTERNAL_DISPLAY=false python -m pytest -r P --pyargs pygmt --codspeed --override-ini addopts='--verbose'"

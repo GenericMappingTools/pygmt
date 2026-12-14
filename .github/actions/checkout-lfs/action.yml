@@ -12,22 +12,22 @@ name: Checkout Git LFS objects
 description: Check out the Git LFS objects, restoring them from the GitHub Actions cache
 
 runs:
-  using: composite
-  steps:
-    - name: Get the list of Git LFS objects
-      shell: bash
-      run: git lfs ls-files --long | cut -d ' ' -f1 | sort > .lfs-assets-id
+    using: composite
+    steps:
+        - name: Get the list of Git LFS objects
+          shell: bash
+          run: git lfs ls-files --long | cut -d ' ' -f1 | sort > .lfs-assets-id
 
-    - name: Cache the Git LFS objects
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0 # zizmor: ignore[cache-poisoning]
-      with:
-        path: .git/lfs
-        key: git-lfs-${{ hashFiles('.lfs-assets-id') }}
-        # Fall back to the most recent cache so Git LFS only fetches missing objects.
-        restore-keys: git-lfs-
-        # Git LFS objects are OS-independent, so share one cache across all runners.
-        enableCrossOsArchive: true
+        - name: Cache the Git LFS objects
+          uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0 # zizmor: ignore[cache-poisoning]
+          with:
+              path: .git/lfs
+              key: git-lfs-${{ hashFiles('.lfs-assets-id') }}
+              # Fall back to the most recent cache so Git LFS only fetches missing objects.
+              restore-keys: git-lfs-
+              # Git LFS objects are OS-independent, so share one cache across all runners.
+              enableCrossOsArchive: true
 
-    - name: Checkout the Git LFS objects
-      shell: bash
-      run: git lfs pull
+        - name: Checkout the Git LFS objects
+          shell: bash
+          run: git lfs pull

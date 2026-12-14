@@ -227,7 +227,7 @@ convention = "numpy"
 max-args=10
 
 [tool.ryl]
-indent-width = 2
+indent-width = 4
 line-length = 88  # To be consistent with Ruff.
 
 [tool.ryl.format]
