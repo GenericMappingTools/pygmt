@@ -130,7 +130,9 @@ def grdinfo(
     aliasdict.merge(kwargs)
 
     # Workaround for upstream bug https://github.com/GenericMappingTools/gmt/issues/8525
-    grid_as_matrix = Version(__gmt_version__) <= Version("6.5.0") and bool(
+    # Fixed in GMT 6.5.0.
+    # TODO (GMT>=6.6.0): Remove the workaround for GMT 6.5.0.
+    grid_as_matrix = Version(__gmt_version__) == Version("6.5.0") and bool(
         kwargs.get("L")
     )
 
