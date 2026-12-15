@@ -73,7 +73,7 @@ clean:
 	find . -name "*~" -exec rm -v {} +
 	find . -type d -name  "__pycache__" -exec rm -rv {} +
 	rm -rvf build dist .eggs MANIFEST .coverage htmlcov coverage.xml
-	rm -rvf .benchmarks .cache .mypy_cache .pytest_cache .ruff_cache
+	rm -rvf .benchmarks .cache .mypy_cache .pytest_cache .ruff_cache .ryl_cache
 	rm -rvf $(TESTDIR)
 	rm -rvf baseline result_images results
 

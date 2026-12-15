@@ -18,12 +18,12 @@ on:
   pull_request:
     # Make any changes to the following files to refresh the cache in PRs
     paths:
-      - 'pygmt/helpers/caching.py'
-      - '.github/workflows/cache_data.yaml'
+      - "pygmt/helpers/caching.py"
+      - ".github/workflows/cache_data.yaml"
   workflow_dispatch:
   # Schedule runs on 12 noon every Sunday
   schedule:
-    - cron: '0 12 * * 0'
+    - cron: "0 12 * * 0"
 
 permissions: {}
 
@@ -42,13 +42,13 @@ jobs:
     steps:
       # Checkout current git repository
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
 
       # Install Micromamba with conda-forge dependencies
       - name: Setup Micromamba
-        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
         with:
           environment-name: pygmt
           create-args: >-
@@ -78,7 +78,7 @@ jobs:
 
       # Upload the downloaded files as artifacts to GitHub
       - name: Upload artifacts to GitHub
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: gmt-cache
           include-hidden-files: true

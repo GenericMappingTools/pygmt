@@ -1,57 +1,57 @@
-name-template: 'v$RESOLVED_VERSION'
-tag-template: 'v$RESOLVED_VERSION'
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
 categories:
-  - type: 'pre-exclude'
+  - type: "pre-exclude"
     when:
-      label: 'skip-changelog'
-  - title: 'New Features'
-    semver-increment: 'minor'
+      label: "skip-changelog"
+  - title: "New Features"
+    semver-increment: "minor"
     when:
-      label: 'feature'
-  - title: 'Enhancements'
-    semver-increment: 'minor'
+      label: "feature"
+  - title: "Enhancements"
+    semver-increment: "minor"
     when:
-      label: 'enhancement'
-  - title: 'Deprecations'
-    semver-increment: 'minor'
+      label: "enhancement"
+  - title: "Deprecations"
+    semver-increment: "minor"
     when:
-      label: 'deprecation'
-  - title: 'Bug Fixes'
+      label: "deprecation"
+  - title: "Bug Fixes"
     when:
-      label: 'bug'
-  - title: 'Documentation'
+      label: "bug"
+  - title: "Documentation"
     when:
-      label: 'documentation'
-  - title: 'Maintenance'
+      label: "documentation"
+  - title: "Maintenance"
     when:
-      label: 'maintenance'
+      label: "maintenance"
 exclude-contributors:
-  - 'actions-bot'
-  - 'Copilot'
-  - 'copilot-swe-agent[bot]'
-  - 'dependabot'
-  - 'dependabot[bot]'
-category-template: '### $TITLE'
-change-template: '* $TITLE ([#$NUMBER]($URL))'
-sort-by: 'title'
-sort-direction: 'ascending'
+  - "actions-bot"
+  - "Copilot"
+  - "copilot-swe-agent[bot]"
+  - "dependabot"
+  - "dependabot[bot]"
+category-template: "### $TITLE"
+change-template: "* $TITLE ([#$NUMBER]($URL))"
+sort-by: "title"
+sort-direction: "ascending"
 replacers:
-  - search: '/@([\w-]+)/g'
-    replace: '[@$1](https://github.com/$1)'
-  - search: '@Chuan1937'
-    replace: 'Xingchen He'
-  - search: '@maxrjones'
-    replace: 'Max Jones'
-  - search: '@michaelgrund'
-    replace: 'Michael Grund'
-  - search: '@seisman'
-    replace: 'Dongdong Tian'
-  - search: '@weiji14'
-    replace: 'Wei Ji Leong'
-  - search: '@willschlitzer'
-    replace: 'Will Schlitzer'
-  - search: '@yvonnefroehlich'
-    replace: 'Yvonne Fröhlich'
+  - search: "/@([\\w-]+)/g"
+    replace: "[@$1](https://github.com/$1)"
+  - search: "@Chuan1937"
+    replace: "Xingchen He"
+  - search: "@maxrjones"
+    replace: "Max Jones"
+  - search: "@michaelgrund"
+    replace: "Michael Grund"
+  - search: "@seisman"
+    replace: "Dongdong Tian"
+  - search: "@weiji14"
+    replace: "Wei Ji Leong"
+  - search: "@willschlitzer"
+    replace: "Will Schlitzer"
+  - search: "@yvonnefroehlich"
+    replace: "Yvonne Fröhlich"
 template: |
   ## Release v$RESOLVED_VERSION (20YY/MM/DD)
 
