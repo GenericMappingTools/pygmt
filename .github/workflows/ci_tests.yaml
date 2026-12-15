@@ -26,24 +26,24 @@ name: Tests
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - 'pygmt/**'
-      - '.github/actions/checkout-lfs/action.yml'
-      - '.github/workflows/ci_tests.yaml'
+      - "pygmt/**"
+      - ".github/actions/checkout-lfs/action.yml"
+      - ".github/workflows/ci_tests.yaml"
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
     paths:
-      - 'pygmt/**'
-      - '.github/actions/checkout-lfs/action.yml'
-      - '.github/workflows/ci_tests.yaml'
+      - "pygmt/**"
+      - ".github/actions/checkout-lfs/action.yml"
+      - ".github/workflows/ci_tests.yaml"
   workflow_dispatch:
   release:
     types:
       - published
   # Schedule daily tests
   schedule:
-    - cron: '0 0 * * *'
+    - cron: "0 0 * * *"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -61,7 +61,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.12', '3.15']
+        python-version: ["3.12", "3.15"]
         os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
         # Is it a draft Pull Request (true or false)?
         isDraft:
@@ -76,24 +76,24 @@ jobs:
             isDraft: true
         include:
           # Python 3.12 + core packages (minimum supported versions) + optional packages (minimum supported versions if any)
-          - python-version: '3.12'
-            numpy-version: '2.2'
-            pandas-version: '=2.3'
-            xarray-version: '=2024.10'
-            optional-packages: ' contextily geopandas ipython pyarrow-core rioxarray netCDF4 sphinx-gallery'
+          - python-version: "3.12"
+            numpy-version: "2.2"
+            pandas-version: "=2.3"
+            xarray-version: "=2024.10"
+            optional-packages: " contextily geopandas ipython pyarrow-core rioxarray netCDF4 sphinx-gallery"
           # Python 3.15 + core packages (latest versions) + optional packages
-          - python-version: '3.15'
-            numpy-version: '2.5'
-            pandas-version: ''
-            xarray-version: ''
-            optional-packages: ' contextily geopandas ipython pyarrow-core rioxarray netCDF4 sphinx-gallery'
+          - python-version: "3.15"
+            numpy-version: "2.5"
+            pandas-version: ""
+            xarray-version: ""
+            optional-packages: " contextily geopandas ipython pyarrow-core rioxarray netCDF4 sphinx-gallery"
           # Python 3.13 + core packages (Linux only)
-          - os: 'ubuntu-latest'
-            python-version: '3.13'
-            numpy-version: ''
-            pandas-version: ''
-            xarray-version: ''
-            optional-packages: ''
+          - os: "ubuntu-latest"
+            python-version: "3.13"
+            numpy-version: ""
+            pandas-version: ""
+            xarray-version: ""
+            optional-packages: ""
 
     timeout-minutes: 30
     defaults:
@@ -109,7 +109,7 @@ jobs:
     steps:
       # Checkout current git repository
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
           lfs: false
@@ -120,7 +120,7 @@ jobs:
 
       # Install Micromamba with conda-forge dependencies
       - name: Setup Micromamba
-        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
         with:
           environment-name: pygmt
           cache-environment: true
@@ -170,7 +170,7 @@ jobs:
 
       # Upload diff images on test failure
       - name: Upload diff images if any test fails
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: failure()
         with:
           name: artifact-${{ matrix.os }}-${{ matrix.python-version }}
@@ -178,10 +178,10 @@ jobs:
 
       # Upload coverage to Codecov
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
         if: success() || failure()
         with:
           use_oidc: true
-          files: ./coverage.xml # optional
+          files: ./coverage.xml  # optional
           env_vars: OS,PYTHON,NUMPY
           fail_ci_if_error: false
