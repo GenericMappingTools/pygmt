@@ -91,6 +91,7 @@
 * PEP770: Package SBOM in CycloneDX format into wheels ([#4975](https://github.com/GenericMappingTools/pygmt/pull/4975))
 * Ruff: Enable RUF105 (noqa-comments) and RUF106 (rule-codes-in-suppression-comments) and bump to Ruff>=0.15.22 ([#4761](https://github.com/GenericMappingTools/pygmt/pull/4761), [#4772](https://github.com/GenericMappingTools/pygmt/pull/4772))
 * SPEC 0: Bump minimum supported version to NumPy 2.2 and xarray 2024.10 ([#4883](https://github.com/GenericMappingTools/pygmt/pull/4883))
+* Add the tombi and ryl pre-commit hooks to format/lint TOML and YAML files ([#5003](https://github.com/GenericMappingTools/pygmt/pull/5003), [#5039](https://github.com/GenericMappingTools/pygmt/pull/5039))
 
 **Full Changelog**: <https://github.com/GenericMappingTools/pygmt/compare/v0.19.0...v0.20.0>
 
