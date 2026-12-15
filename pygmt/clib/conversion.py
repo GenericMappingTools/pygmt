@@ -120,12 +120,9 @@ def dataarray_to_matrix(
                 description="grid increment",
                 reason=f"Grid has a zero increment in the {dim!r} dimension.",
             )
-        region.extend(
-            [
-                coord.min() - abs(coord_inc) / 2 * grid.gmt.registration,
-                coord.max() + abs(coord_inc) / 2 * grid.gmt.registration,
-            ]
-        )
+        # Pixel-registered grids extend half an increment beyond the outermost nodes.
+        half_inc = abs(coord_inc) / 2 * grid.gmt.registration
+        region.extend([coord.min() - half_inc, coord.max() + half_inc])
         inc.append(coord_inc)
 
     if any(i < 0 for i in inc):  # Sort grid when there are negative increments
