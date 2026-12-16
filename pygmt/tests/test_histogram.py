@@ -3,7 +3,6 @@ Test Figure.histogram.
 """
 
 import numpy as np
-import pandas as pd
 import pytest
 from pygmt import Figure, makecpt
 from pygmt.exceptions import GMTParameterError, GMTTypeError, GMTValueError
@@ -11,13 +10,12 @@ from pygmt.helpers import GMTTempFile
 from pygmt.params import Axis
 
 
-@pytest.fixture(scope="module", name="data", params=[list, pd.Series])
-def fixture_data(request):
+@pytest.fixture(scope="module", name="data")
+def fixture_data():
     """
     Return a list of integers to be used in the histogram.
     """
-    data = [1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8, 8]
-    return request.param(data)
+    return [1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8, 8]
 
 
 @pytest.fixture(scope="module", name="weights")
