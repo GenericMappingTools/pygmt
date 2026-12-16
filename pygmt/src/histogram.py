@@ -497,9 +497,7 @@ def histogram(
         # TODO(GMT>6.7.0): Remove this workaround for the upstream histogram bug.
         # For GMT<=6.7.0, the min/max in -T<min>/<max>/<inc> are ignored when -R is set
         # (https://github.com/GenericMappingTools/gmt/issues/9330). The workaround is
-        # generating the bin boundaries by gmtmath and passing them as a file. As -F
-        # doesn't work for bin boundaries given as a file, the bins are also centered
-        # here.
+        # generating the bin boundaries by gmtmath and passing them as a file.
         _series = _parse_series(series)
         if (
             Version(__gmt_version__) <= Version("6.7.0")
