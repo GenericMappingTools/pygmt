@@ -54,6 +54,7 @@ Plotting tabular data
     Figure.meca
     Figure.plot
     Figure.plot3d
+    Figure.polar
     Figure.rose
     Figure.ternary
     Figure.velo

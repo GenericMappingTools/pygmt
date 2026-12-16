@@ -30,6 +30,7 @@ from pygmt.src.meca import meca as _meca
 from pygmt.src.paragraph import paragraph as _paragraph
 from pygmt.src.plot import plot as _plot
 from pygmt.src.plot3d import plot3d as _plot3d
+from pygmt.src.polar import polar as _polar
 from pygmt.src.psconvert import psconvert as _psconvert
 from pygmt.src.pygmtlogo import pygmtlogo as _pygmtlogo
 from pygmt.src.rose import rose as _rose
@@ -476,6 +477,7 @@ class Figure:
     paragraph = _paragraph
     plot = _plot
     plot3d = _plot3d
+    polar = _polar
     psconvert = _psconvert
     pygmtlogo = _pygmtlogo
     rose = _rose
