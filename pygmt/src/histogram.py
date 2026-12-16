@@ -5,7 +5,6 @@ Histogram - Calculate and plot histograms.
 from collections.abc import Sequence
 from typing import Literal
 
-import numpy as np
 from packaging.version import Version
 from pygmt._typing import PathLike, TableLike
 from pygmt.alias import Alias, AliasSystem, _to_string
@@ -514,9 +513,6 @@ def histogram(
                 _series = lib.virtualfile_to_dataset(
                     vfname=vouttbl, output_type="numpy"
                 )[:, 0]
-            if aliasdict.get("F", None) is not None:  # Shift bin centers to boundaries.
-                inc = _series[1] - _series[0]
-                _series = np.append(_series - inc / 2, _series[-1] + inc / 2)
 
         vfargs = {"x": data, "y": weights} if _weight_is_array else {"data": data}
         with (
