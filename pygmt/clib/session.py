@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 from pygmt.clib.conversion import (
-    _as_native_array,
+    _as_native_contiguous_array,
     dataarray_to_matrix,
     sequence_to_ctypes_array,
     strings_to_ctypes_array,
@@ -1629,7 +1629,7 @@ class Session:
         # the C API. Otherwise, the array would be garbage collected and the memory
         # freed. Creating it in this context manager guarantees that the copy will be
         # around until the virtual file is closed.
-        matrix = _as_native_array(matrix)
+        matrix = _as_native_contiguous_array(matrix)
         rows, columns = matrix.shape
         layers = 1
 

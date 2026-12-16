@@ -15,7 +15,9 @@ from numpy.typing import DTypeLike
 from pygmt.exceptions import GMTValueError
 
 
-def _as_native_array(data: Any, dtype: DTypeLike | None = None) -> np.ndarray:
+def _as_native_contiguous_array(
+    data: Any, dtype: DTypeLike | None = None
+) -> np.ndarray:
     """
     Return a C-contiguous array in native byte order for GMT.
     """
@@ -140,7 +142,7 @@ def dataarray_to_matrix(
         inc = [abs(i) for i in inc]
         grid = grid.sortby(variables=list(grid.dims), ascending=True)
 
-    matrix = _as_native_array(grid[::-1].to_numpy())
+    matrix = _as_native_contiguous_array(grid[::-1].to_numpy())
     region = [float(i) for i in region]
     inc = [float(i) for i in inc]
     return matrix, region, inc
@@ -190,7 +192,7 @@ def _to_numpy(data: Any) -> np.ndarray:
         # pd.ArrowDtype[pa.Timestamp]
         numpy_dtype = getattr(dtype, "numpy_dtype", None)
 
-    array = _as_native_array(data, dtype=numpy_dtype)
+    array = _as_native_contiguous_array(data, dtype=numpy_dtype)
 
     # Check if a np.object_ array can be converted to np.datetime64 or np.str_.
     # Try np.datetime64 first then np.str_, because datetime-like objects usually have
