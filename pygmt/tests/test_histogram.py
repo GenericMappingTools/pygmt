@@ -3,6 +3,7 @@ Test Figure.histogram.
 """
 
 import numpy as np
+import pandas as pd
 import pytest
 from pygmt import Figure, makecpt
 from pygmt.exceptions import GMTParameterError, GMTTypeError, GMTValueError
@@ -49,13 +50,14 @@ def fixture_weights():
 
 @pytest.mark.benchmark
 @pytest.mark.mpl_image_compare(filename="test_histogram.png")
-def test_histogram(data):
+@pytest.mark.parametrize("func", [list, np.array, pd.Series])
+def test_histogram(data, func):
     """
     Test plotting a histogram using a sequence of integers from a table.
     """
     fig = Figure()
     fig.histogram(
-        data=data,
+        data=func(data),
         projection="X10c/10c",
         region=[0, 9, 0, 6],
         series=1,
