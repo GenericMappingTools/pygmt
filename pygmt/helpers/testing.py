@@ -6,8 +6,10 @@ import importlib
 import inspect
 import string
 from pathlib import Path
+from typing import Literal
 
 import xarray as xr
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTImageComparisonFailure
 
 
@@ -201,3 +203,44 @@ def skip_if_no(package):
     except ImportError:
         has_package = False
     return pytest.mark.skipif(not has_package, reason=f"Could not import {package!r}")
+
+
+def assert_grid_allclose(
+    actual: xr.DataArray,
+    expected: xr.DataArray,
+    *,
+    rtol: float = 1e-05,
+    atol: float = 1e-08,
+    gtype: Literal["Cartesian", "geographic"] | None = None,
+    registration: Literal["gridline", "pixel"] | None = None,
+):
+    """
+    Assert a grid is equal to another grid within a tolerance and check its properties.
+
+    Parameters
+    ----------
+    actual
+        The actual grid.
+    expected
+        The expected grid.
+    rtol
+        Relative tolerance.
+    atol
+        Absolute tolerance parameter.
+    gtype
+        Expected grid type, either ``"Cartesian"`` or ``"geographic"``, or None to skip
+        this check.
+    registration
+        Expected grid registration, either ``"gridline"`` or ``"pixel"``, or None to
+        skip this check.
+    """
+    # Check object type, dimension name and order, coordinate name and values, data
+    # shape and values.
+    xr.testing.assert_allclose(actual, expected, rtol=rtol, atol=atol)
+    # Check GMT-specific grid gtype and registration.
+    # ruff: disable[assert]
+    if gtype is not None:
+        assert actual.gmt.gtype is GridType[gtype.upper()]
+    if registration is not None:
+        assert actual.gmt.registration is GridRegistration[registration.upper()]
+    # ruff: enable[assert]
