@@ -98,7 +98,7 @@ def test_histogram_series_min_max_inc_with_region(data, series):
     kwargs = {"projection": "X5c/5c", "series": series, "frame": True, "fill": "green"}
     fig.histogram(data=data, **kwargs)
     fig.shift_origin(xshift="w+2c")
-    fig.histogram(data=data, region=[0, 9, 0, 0], **kwargs)
+    fig.histogram(data=data, region=[0, 8, 0, 0], **kwargs)
     return fig
 
 
