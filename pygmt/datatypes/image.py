@@ -16,7 +16,7 @@ __doctest_skip__ = (
 )
 
 
-class _GMT_IMAGE(ctp.Structure):  # ruff: ignore[invalid-class-name]
+class _GMT_IMAGE(ctp.Structure):  # ruff: ignore[non-camel-case-class-name]
     """
     GMT image data structure.
 

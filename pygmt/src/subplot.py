@@ -24,7 +24,7 @@ from pygmt.src._common import _parse_position
 __doctest_skip__ = ["subplot"]
 
 
-def _alias_option_A(  # ruff: ignore[invalid-function-name]
+def _alias_option_A(  # ruff: ignore[non-lowercase-function-name]
     tag: str | bool = False,
     tag_position: AnchorCode | Position | None = None,
     tag_box: Box | None = None,

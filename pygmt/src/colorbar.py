@@ -94,7 +94,7 @@ def _build_frame(
     return Frame(xaxis=xaxis, yaxis=yaxis)
 
 
-def _alias_option_D(  # ruff: ignore[invalid-function-name]
+def _alias_option_D(  # ruff: ignore[non-lowercase-function-name]
     position=None,
     length=None,
     width=None,
@@ -222,7 +222,7 @@ def _alias_option_D(  # ruff: ignore[invalid-function-name]
     ]
 
 
-def _alias_option_N(dpi=None):  # ruff: ignore[invalid-function-name]
+def _alias_option_N(dpi=None):  # ruff: ignore[non-lowercase-function-name]
     """
     Return an Alias object for the colorbar encoding setting.
 

@@ -462,7 +462,7 @@ def fmt_docstring(module_func):
        - J = projection
        - R = region
     <BLANKLINE>
-    """  # ruff: ignore[no-blank-line-after-section, no-blank-line-before-section]
+    """  # ruff: ignore[missing-blank-line-after-docstring-section, missing-blank-line-before-docstring-section]
     filler_text = {}
 
     if hasattr(module_func, "aliases"):
