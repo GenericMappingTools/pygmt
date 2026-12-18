@@ -5,16 +5,15 @@ Test Figure.solar.
 import datetime as dt
 
 import pytest
-from packaging.version import Version
 from pygmt import Figure
-from pygmt.clib import __gmt_version__
+from pygmt.clib import _gmt_version_is
 from pygmt.exceptions import GMTParameterError, GMTValueError
 from pygmt.params import Axis
 
 
 # TODO(GMT>6.6.0): Remove the xfail marker.
 @pytest.mark.xfail(
-    condition=Version(__gmt_version__) <= Version("6.6.0"),
+    condition=_gmt_version_is("<=6.6.0"),
     reason="Upstream bug fixed in https://github.com/GenericMappingTools/gmt/pull/8938",
 )
 @pytest.mark.mpl_image_compare
