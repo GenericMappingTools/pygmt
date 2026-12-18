@@ -5,9 +5,10 @@ Histogram - Calculate and plot histograms.
 from collections.abc import Sequence
 from typing import Literal
 
+from packaging.version import Version
 from pygmt._typing import PathLike, TableLike
 from pygmt.alias import Alias, AliasSystem, _to_string
-from pygmt.clib import Session
+from pygmt.clib import Session, __gmt_version__
 from pygmt.exceptions import GMTParameterError, GMTTypeError
 from pygmt.helpers import (
     build_arg_list,
@@ -493,13 +494,29 @@ def histogram(
 
     self._activate_figure()
     with Session() as lib:
+        # TODO(GMT>6.7.0): Remove this workaround for the upstream histogram bug.
+        # For GMT<=6.7.0, the min/max in -T<min>/<max>/<inc> are ignored when -R is set
+        # (https://github.com/GenericMappingTools/gmt/issues/9330). The workaround is
+        # generating the bin boundaries by gmtmath and passing them as a file.
+        _series = _parse_series(series)
+        if (
+            Version(__gmt_version__) <= Version("6.7.0")
+            and isinstance(_series, str)
+            and _series.count("/") == 2
+        ):
+            with lib.virtualfile_out(kind="dataset") as vouttbl:
+                lib.call_module(
+                    module="math", args=[f"-T{_series}", "-o0", "T", "=", vouttbl]
+                )
+                _series = lib.virtualfile_to_dataset(
+                    vfname=vouttbl, output_type="numpy"
+                )[:, 0]
+
         vfargs = {"x": data, "y": weights} if _weight_is_array else {"data": data}
         with (
             lib.virtualfile_in(check_kind="vector", **vfargs) as vintbl,
             lib.virtualfile_in(
-                check_kind="vector",
-                data=_parse_series(series),
-                required=False,
+                check_kind="vector", data=_series, required=False
             ) as vseries,
         ):
             aliasdict["T"] = vseries
