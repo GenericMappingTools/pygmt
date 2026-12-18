@@ -24,7 +24,7 @@ from pygmt.src._common import _parse_series
 __doctest_skip__ = ["histogram"]
 
 
-def _alias_option_D(  # ruff: ignore[invalid-function-name]
+def _alias_option_D(  # ruff: ignore[non-lowercase-function-name]
     annot: bool = False,
     annot_position: Literal["start", "end"] = "end",
     annot_font: str | None = None,
@@ -73,7 +73,7 @@ def _alias_option_D(  # ruff: ignore[invalid-function-name]
     ]
 
 
-def _alias_option_N(  # ruff: ignore[invalid-function-name]
+def _alias_option_N(  # ruff: ignore[non-lowercase-function-name]
     distribution=None, distribution_pen=None
 ):
     """
