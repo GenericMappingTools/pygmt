@@ -5,9 +5,8 @@ Test Figure.grdimage.
 import numpy as np
 import pytest
 import xarray as xr
-from packaging.version import Version
 from pygmt import Figure
-from pygmt.clib import __gmt_version__
+from pygmt.clib import _gmt_version_is
 from pygmt.datasets import load_earth_relief
 from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTTypeError
@@ -262,7 +261,7 @@ def test_grdimage_imgout_fails(grid):
 
 # TODO(GMT>6.5.0): Remove the xfail marker for GMT<=6.5.0.
 @pytest.mark.xfail(
-    condition=Version(__gmt_version__) <= Version("6.5.0"),
+    condition=_gmt_version_is("<=6.5.0"),
     reason="Upstream bug fixed in https://github.com/GenericMappingTools/gmt/pull/8554",
 )
 @pytest.mark.mpl_image_compare

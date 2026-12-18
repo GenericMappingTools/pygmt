@@ -5,8 +5,7 @@ Test basic functionality for loading Earth's relief datasets.
 import numpy as np
 import numpy.testing as npt
 import pytest
-from packaging.version import Version
-from pygmt.clib import __gmt_version__
+from pygmt.clib import _gmt_version_is
 from pygmt.datasets import load_earth_relief
 from pygmt.enums import GridRegistration
 from pygmt.exceptions import GMTValueError
@@ -206,7 +205,7 @@ def test_earth_relief_15s_default_registration():
 
 # TODO(GMT X.Y.Z): Upstream bug which is not fixed yet.
 @pytest.mark.xfail(
-    condition=Version(__gmt_version__) >= Version("6.5.0"),
+    condition=_gmt_version_is(">=6.5.0"),
     reason="Upstream bug tracked in https://github.com/GenericMappingTools/pygmt/issues/2511",
 )
 def test_earth_relief_03s_default_registration():
