@@ -41,7 +41,7 @@ def _gmt_version_is(specifier: str) -> bool:
 
 
 # Check if the GMT version is older than the required version.
-if not _gmt_version_is(f">={required_gmt_version}"):
+if _gmt_version_is(f"<{required_gmt_version}"):
     msg = (
         f"Using an incompatible GMT version {__gmt_version__}. "
         f"Must be equal or newer than {required_gmt_version}."
