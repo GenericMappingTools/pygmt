@@ -9,7 +9,7 @@ from typing import ClassVar
 from pygmt.clib import Session
 
 
-class config:  # ruff: ignore[invalid-class-name]
+class config:  # ruff: ignore[non-camel-case-class-name]
     """
     Change GMT default settings globally or locally.
 

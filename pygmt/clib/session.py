@@ -378,7 +378,7 @@ class Session:
         self._error_log: list[str] = []
 
         @ctp.CFUNCTYPE(ctp.c_int, ctp.c_void_p, ctp.c_char_p)
-        def print_func(file_pointer, message):  # ruff: ignore[unused-function-argument]
+        def print_func(file_pointer, message):  # ruff: ignore[unused-function-parameter]
             """
             Callback function that the GMT C API will use to print log and error
             messages.

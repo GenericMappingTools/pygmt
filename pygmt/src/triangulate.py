@@ -20,7 +20,7 @@ from pygmt.helpers import (
 )
 
 
-class triangulate:  # ruff: ignore[invalid-class-name]
+class triangulate:  # ruff: ignore[non-camel-case-class-name]
     """
     Delaunay triangulation or Voronoi partitioning and gridding of Cartesian data.
 

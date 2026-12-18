@@ -18,7 +18,7 @@ try:
     _HAS_PYARROW = True
 except ImportError:
 
-    class pa:  # ruff: ignore[invalid-class-name]
+    class pa:  # ruff: ignore[non-camel-case-class-name]
         """
         A dummy class to mimic pyarrow.
         """
