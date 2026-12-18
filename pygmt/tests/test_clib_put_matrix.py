@@ -8,7 +8,7 @@ import pytest
 import xarray as xr
 from pygmt import clib
 from pygmt.clib.session import DTYPES_NUMERIC
-from pygmt.exceptions import GMTCLibError
+from pygmt.exceptions import GMTCLibError, GMTValueError
 from pygmt.helpers import GMTTempFile
 from pygmt.tests.test_clib import mock
 
@@ -52,6 +52,22 @@ def test_put_matrix(dtypes):
                 # Load the data and check that it's correct
                 newdata = tmp_file.loadtxt(dtype=dtype)
                 npt.assert_allclose(newdata, data)
+
+
+def test_put_matrix_non_native_byte_order():
+    """
+    Reject a numeric buffer that GMT would interpret in the wrong byte order.
+    """
+    data = np.array([[1, 2], [3, 4]], dtype=np.dtype(np.float64).newbyteorder())
+    with clib.Session() as lib:
+        dataset = lib.create_data(
+            family="GMT_IS_DATASET|GMT_VIA_MATRIX",
+            geometry="GMT_IS_POINT",
+            mode="GMT_CONTAINER_ONLY",
+            dim=[2, 2, 1, 0],
+        )
+        with pytest.raises(GMTValueError, match="native byte order"):
+            lib.put_matrix(dataset, matrix=data)
 
 
 def test_put_matrix_fails():

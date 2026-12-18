@@ -169,6 +169,17 @@ def test_info_2d_array():
     assert output == expected_output
 
 
+@pytest.mark.parametrize("dtype", [np.int32, np.float64])
+@pytest.mark.parametrize("kind", ["matrix", "vectors"])
+def test_info_non_native_byte_order(dtype, kind):
+    """
+    Read the same bounds from a non-native matrix and its column vectors.
+    """
+    data = np.array([[1, 8], [3, 5], [6, 2]], dtype=np.dtype(dtype).newbyteorder())
+    table = data if kind == "matrix" else {"x": data[:, 0], "y": data[:, 1]}
+    npt.assert_array_equal(info(table, per_column=True), [1, 6, 2, 8])
+
+
 def test_info_1d_array():
     """
     Make sure info works on 1-D numpy.ndarray inputs.
