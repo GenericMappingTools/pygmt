@@ -62,7 +62,7 @@ fig.histogram(
     pen="0.5p,gray30",
 )
 
-# Shift plot origin by the previous plot's width ("+w") plus 2 centimeters to the right
+# Shift plot origin by the previous plot's width ("w") plus 2 centimeters to the right
 fig.shift_origin(xshift="w+2c")
 
 fig.histogram(
