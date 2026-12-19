@@ -117,6 +117,23 @@ def test_virtualfile_from_vectors_two_string_or_object_columns(dtype):
         assert output == expected
 
 
+@pytest.mark.parametrize("dtype", [np.float64, np.int32])
+def test_virtualfile_from_vectors_table_header(dtype):
+    """
+    A GMT module can read the header and data from the virtual file.
+    """
+    data = np.array([1, 2, 3], dtype=dtype)
+    with (
+        clib.Session() as lib,
+        lib.virtualfile_from_vectors((data,), header="Crête") as vfile,
+    ):
+        dataset = lib.read_data(vfile, kind="dataset", geometry="GMT_IS_POINT")
+        table = dataset.contents.table[0].contents
+        assert table.n_headers == 1
+        assert table.header[0] == "Crête".encode()
+        np.testing.assert_array_equal(table.segment[0].contents.data[0][:3], data)
+
+
 def test_virtualfile_from_vectors_transpose(dtypes):
     """
     Test transforming matrix columns to virtual file dataset.

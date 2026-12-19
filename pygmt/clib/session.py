@@ -1462,7 +1462,9 @@ class Session:
                 raise GMTCLibError(msg)
 
     @contextlib.contextmanager
-    def virtualfile_from_vectors(self, vectors: Sequence) -> Generator[str, None, None]:
+    def virtualfile_from_vectors(
+        self, vectors: Sequence, *, header: str | None = None
+    ) -> Generator[str, None, None]:
         """
         Store a sequence of 1-D vectors as columns of a dataset inside a virtual file.
 
@@ -1485,6 +1487,8 @@ class Session:
         vectors
             A sequence of vectors that will be stored in the dataset. All must be of the
             same size.
+        header
+            Optional table header as UTF-8 encodable text without null characters.
 
         Yields
         ------
@@ -1532,7 +1536,7 @@ class Session:
         family = "GMT_IS_DATASET|GMT_VIA_VECTOR"
         geometry = "GMT_IS_POINT"
 
-        dataset = self.create_data(
+        vector = self.create_data(
             family,
             geometry,
             mode="GMT_CONTAINER_ONLY",
@@ -1541,7 +1545,7 @@ class Session:
 
         # Use put_vector for columns with numerical type data
         for col, array in enumerate(arrays[:columns]):
-            self.put_vector(dataset, column=col, vector=array)
+            self.put_vector(vector, column=col, vector=array)
 
         # Use put_strings for last column(s) with string type data.
         # Have to use modifier "GMT_IS_DUPLICATE" to duplicate the strings.
@@ -1555,13 +1559,23 @@ class Session:
                     dtype=np.str_,
                 )
             self.put_strings(
-                dataset, family="GMT_IS_VECTOR|GMT_IS_DUPLICATE", strings=strings
+                vector, family="GMT_IS_VECTOR|GMT_IS_DUPLICATE", strings=strings
             )
 
-        with self.open_virtualfile(
-            family, geometry, "GMT_IN|GMT_IS_REFERENCE", dataset
-        ) as vfile:
-            yield vfile
+        direction = "GMT_IN|GMT_IS_REFERENCE"
+        with self.open_virtualfile(family, geometry, direction, vector) as vfile:
+            if header is None:
+                yield vfile
+                return
+
+            # GMT accepts table headers on datasets. Import the vector first so the
+            # module consuming the virtual file can read the header.
+            dataset = self.read_data(vfile, kind="dataset", geometry=geometry)
+            self.set_comment("GMT_IS_DATASET", "GMT_COMMENT_IS_TEXT", header, dataset)
+            with self.open_virtualfile(
+                "GMT_IS_DATASET", geometry, direction, dataset
+            ) as dataset_file:
+                yield dataset_file
 
     @contextlib.contextmanager
     def virtualfile_from_matrix(self, matrix: np.ndarray) -> Generator[str, None, None]:
