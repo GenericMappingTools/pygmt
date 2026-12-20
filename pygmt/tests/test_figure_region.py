@@ -1,9 +1,10 @@
 """
 Test the region property of the Figure class.
 """
-from pygmt import Figure
+
 import numpy as np
 import numpy.testing as npt
+from pygmt import Figure
 
 
 def test_figure_region():
@@ -14,6 +15,14 @@ def test_figure_region():
     fig = Figure()
     fig.basemap(region=region, projection="X1id/1id", frame=True)
     npt.assert_allclose(fig.region, np.array(region))
+
+
+def test_figure_region_not_set():
+    """
+    Make sure the region property is None if not set.
+    """
+    fig = Figure()
+    assert fig.region is None
 
 
 def test_figure_region_multiple_figures():
@@ -69,4 +78,3 @@ def test_figure_region_current_plot():
         npt.assert_allclose(fig.region, [0, 100, 0, 50])
         with fig.set_panel(panel=0):
             npt.assert_allclose(fig.region, [0, 10, 0, 10])
-
