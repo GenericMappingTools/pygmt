@@ -516,7 +516,7 @@ def histogram(  # ruff: ignore[too-many-branches]
         if _auto_region:
             if is_nonstr_iter(_series):
                 aliasdict["R"] = f"{min(_series)}/{max(_series)}/0/0"
-            elif Path(_series).is_file():
+            elif Path(_series).is_file():  # type: ignore[arg-type]
                 _xmin, _xmax = info(_series, per_column=True, incols=0)
                 aliasdict["R"] = f"{_xmin}/{_xmax}/0/0"
 
