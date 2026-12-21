@@ -55,7 +55,7 @@ except ImportError:
 
 import numpy as np
 from pygmt.clib import Session
-from pygmt.exceptions import GMTValueError
+from pygmt.exceptions import GMTCLibError, GMTValueError
 from pygmt.helpers import launch_external_viewer, unique_name
 
 
@@ -156,7 +156,7 @@ class Figure:
             lib.call_module(module="figure", args=[self._name, fmt])
 
     @property
-    def region(self) -> np.ndarray:
+    def region(self) -> np.ndarray | None:
         """
         The WSEN bounding box of the current plot in the figure.
 
@@ -172,8 +172,11 @@ class Figure:
         # Run "basemap -B+n" which draws nothing but takes -R from the history, then
         # read the -R setting from the same session.
         with Session() as lib:
-            lib.call_module(module="basemap", args=["-B+n"])
-            return lib.get_common("R")
+            try:
+                lib.call_module(module="basemap", args=["-B+n", "-Vq"])
+                return lib.get_common("R")
+            except GMTCLibError:
+                return None
 
     def savefig(
         self,
