@@ -192,7 +192,7 @@ def _alias_option_N(  # ruff: ignore[non-lowercase-function-name]
 @deprecate_parameter("extreme", "out_range", "0.20.0", remove_version="0.22.0")
 @deprecate_parameter("annotate", "annot", "0.20.0", remove_version="0.22.0")
 @use_alias(b="binary", d="nodata", e="find", h="header", l="label", w="wrap")
-def histogram(
+def histogram(  # ruff: ignore[too-many-branches]
     self,
     data: PathLike | TableLike,
     weights: bool | Sequence[float] = False,
@@ -510,7 +510,7 @@ def histogram(
                 _series = lib.virtualfile_to_dataset(
                     vfname=vouttbl, output_type="numpy"
                 )[:, 0]
-        # Workaround for upstream bug that x-limits are incorrectly determined from the 
+        # Workaround for upstream bug that x-limits are incorrectly determined from the
         # input data when -T<file> is given and -R is/was not set.
         # PyGMT uses virtual files for a series of values, so it's also affected.
         if _auto_region:

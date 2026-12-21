@@ -84,16 +84,22 @@ def test_histogram_series_nparray(data):
     return fig
 
 
-@pytest.mark.mpl_image_compare(
-    filename="test_histogram_series_min_max_inc_with_region.png"
+@pytest.mark.mpl_image_compare(filename="test_histogram_series_region.png")
+@pytest.mark.parametrize(
+    "series",
+    [[2, 6, 1], "2/6/1", (2, 3, 4, 5, 6), "series.txt"],
+    ids=["minmax", "string", "tuple", "file"],
 )
-@pytest.mark.parametrize("series", [[2, 6, 1], "2/6/1"], ids=["minmax", "string"])
-def test_histogram_series_min_max_inc_with_region(data, series):
+def test_histogram_series_region(data, series, tmp_path):
     """
-    Test that the min/max in 'series' are not overridden by 'region'.
+    Test that the x-limits are correct when "region" is set or not.
 
     See https://github.com/GenericMappingTools/gmt/issues/9330.
     """
+    if series == "series.txt":  # series is given via a file.
+        series = tmp_path / "series.txt"
+        series.write_text("2\n3\n4\n5\n6\n")
+
     fig = Figure()
     kwargs = {"projection": "X5c/5c", "series": series, "frame": True, "fill": "green"}
     fig.histogram(data=data, **kwargs)
