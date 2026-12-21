@@ -13,16 +13,9 @@ def test_figure_region():
     """
     region = [0, 1, 2, 3]
     fig = Figure()
+    assert fig.region is None  # Figure.region is None if not set previously.
     fig.basemap(region=region, projection="X1id/1id", frame=True)
     npt.assert_allclose(fig.region, np.array(region))
-
-
-def test_figure_region_not_set():
-    """
-    Make sure the region property is None if not set.
-    """
-    fig = Figure()
-    assert fig.region is None
 
 
 def test_figure_region_multiple_figures():
