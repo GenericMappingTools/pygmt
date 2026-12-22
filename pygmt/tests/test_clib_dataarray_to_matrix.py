@@ -27,6 +27,17 @@ def test_dataarray_to_matrix_works():
     npt.assert_allclose(actual=inc, desired=[x[1] - x[0], y[1] - y[0]])
 
 
+def test_dataarray_to_matrix_non_native_byte_order():
+    """
+    Return grid values in native byte order for GMT.
+    """
+    data = np.array([[1, 2], [3, 4]], dtype=np.dtype(np.float32).newbyteorder())
+    grid = xr.DataArray(data, coords=[("y", [0, 1]), ("x", [0, 1])])
+    matrix, _, _ = dataarray_to_matrix(grid)
+    assert matrix.dtype.isnative
+    npt.assert_array_equal(matrix, [[3, 4], [1, 2]])
+
+
 def test_dataarray_to_matrix_negative_x_increment():
     """
     Check if dataarray_to_matrix returns correct output with flipped x.

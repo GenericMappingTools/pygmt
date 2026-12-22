@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 from pygmt.clib.conversion import (
+    _as_native_contiguous_array,
     dataarray_to_matrix,
     sequence_to_ctypes_array,
     strings_to_ctypes_array,
@@ -926,7 +927,7 @@ class Session:
         Raises
         ------
         GMTValueError
-            If the array has the wrong number of dimensions.
+            If the number of dimensions or the numeric byte order is invalid.
         GMTTypeError
             If the array is an unsupported data type.
 
@@ -956,6 +957,10 @@ class Session:
         valid_dtypes = DTYPES if ndim == 1 else DTYPES_NUMERIC
         if (dtype := array.dtype.type) not in valid_dtypes:
             raise GMTTypeError(dtype)
+        if dtype in DTYPES_NUMERIC and not array.dtype.isnative:
+            raise GMTValueError(
+                array.dtype, reason="Numeric arrays must use native byte order."
+            )
         return self[DTYPES[dtype]]
 
     def put_vector(
@@ -975,9 +980,9 @@ class Session:
         and timedelta64.
 
         .. warning::
-            The numpy array must be C contiguous in memory. Use
-            :func:`numpy.ascontiguousarray` to make sure your vector is contiguous (it
-            won't copy if it already is).
+            Numeric arrays must be C contiguous and use native byte order. Use
+            ``np.ascontiguousarray(vector, dtype=vector.dtype.newbyteorder("="))``
+            and keep the resulting array alive while GMT uses it.
 
         Parameters
         ----------
@@ -992,8 +997,10 @@ class Session:
 
         Raises
         ------
+        GMTValueError
+            If the vector has the wrong dimensions or non-native numeric byte order.
         GMTCLibError
-            If given invalid input or ``GMT_Put_Vector`` exits with a non-zero status.
+            If ``GMT_Put_Vector`` exits with a non-zero status.
         """
         c_put_vector = self.get_libgmt_func(
             "GMT_Put_Vector",
@@ -1091,9 +1098,9 @@ class Session:
         uint8, uint16, uint32, uint64, ulonglong, float32, and float64.
 
         .. warning::
-            The numpy array must be C contiguous in memory. Use
-            :func:`numpy.ascontiguousarray` to make sure your matrix is contiguous (it
-            won't copy if it already is).
+            Numeric arrays must be C contiguous and use native byte order. Use
+            ``np.ascontiguousarray(matrix, dtype=matrix.dtype.newbyteorder("="))``
+            and keep the resulting array alive while GMT uses it.
 
         Parameters
         ----------
@@ -1109,8 +1116,10 @@ class Session:
 
         Raises
         ------
+        GMTValueError
+            If the matrix has the wrong dimensions or non-native numeric byte order.
         GMTCLibError
-            If given invalid input or ``GMT_Put_Matrix`` exits with a non-zero status.
+            If ``GMT_Put_Matrix`` exits with a non-zero status.
         """
         c_put_matrix = self.get_libgmt_func(
             "GMT_Put_Matrix",
@@ -1353,7 +1362,7 @@ class Session:
         geometry: str,
         direction: str,
         data: ctp.c_void_p | None,
-    ) -> Generator[str, None, None]:
+    ) -> Generator[str]:
         """
         Open a GMT virtual file associated with a data object for reading or writing.
 
@@ -1462,7 +1471,7 @@ class Session:
                 raise GMTCLibError(msg)
 
     @contextlib.contextmanager
-    def virtualfile_from_vectors(self, vectors: Sequence) -> Generator[str, None, None]:
+    def virtualfile_from_vectors(self, vectors: Sequence) -> Generator[str]:
         """
         Store a sequence of 1-D vectors as columns of a dataset inside a virtual file.
 
@@ -1476,9 +1485,8 @@ class Session:
         :meth:`pygmt.clib.Session.create_data`, :meth:`pygmt.clib.Session.put_vector`,
         and :meth:`pygmt.clib.Session.open_virtualfile`.
 
-        If the arrays are C contiguous blocks of memory, they will be passed without
-        copying to GMT. If they are not (e.g., they are columns of a 2-D array), they
-        will need to be copied to a contiguous block.
+        If numeric arrays are C contiguous and use native byte order, they are passed
+        to GMT without copying. Other layouts or byte orders require a copy.
 
         Parameters
         ----------
@@ -1564,7 +1572,7 @@ class Session:
             yield vfile
 
     @contextlib.contextmanager
-    def virtualfile_from_matrix(self, matrix: np.ndarray) -> Generator[str, None, None]:
+    def virtualfile_from_matrix(self, matrix: np.ndarray) -> Generator[str]:
         """
         Store a 2-D numpy array as a matrix inside a virtual file.
 
@@ -1585,8 +1593,7 @@ class Session:
         :meth:`pygmt.clib.Session.create_data`, :meth:`pygmt.clib.Session.put_matrix`,
         and :meth:`pygmt.clib.Session.open_virtualfile`.
 
-        The matrix must be C contiguous in memory. If it is not (e.g., it is a slice of
-        a larger array), the array will be copied to make sure it is.
+        The matrix is copied if needed to make it C contiguous in native byte order.
 
         Parameters
         ----------
@@ -1622,7 +1629,7 @@ class Session:
         # the C API. Otherwise, the array would be garbage collected and the memory
         # freed. Creating it in this context manager guarantees that the copy will be
         # around until the virtual file is closed.
-        matrix = np.ascontiguousarray(matrix)
+        matrix = _as_native_contiguous_array(matrix)
         rows, columns = matrix.shape
         layers = 1
 
@@ -1641,7 +1648,7 @@ class Session:
             yield vfile
 
     @contextlib.contextmanager
-    def virtualfile_from_grid(self, grid: xr.DataArray) -> Generator[str, None, None]:
+    def virtualfile_from_grid(self, grid: xr.DataArray) -> Generator[str]:
         """
         Store a grid in a virtual file.
 
@@ -1659,8 +1666,8 @@ class Session:
         :meth:`pygmt.clib.Session.create_data`, :meth:`pygmt.clib.Session.put_matrix`,
         and :meth:`pygmt.clib.Session.open_virtualfile`.
 
-        The grid data matrix must be C contiguous in memory. If it is not (e.g., it is a
-        slice of a larger array), the array will be copied to make sure it is.
+        GMT needs a C-contiguous grid matrix in native byte order. A copy is made
+        only when necessary.
 
         Parameters
         ----------
@@ -1725,9 +1732,7 @@ class Session:
             yield vfile
 
     @contextlib.contextmanager
-    def virtualfile_from_stringio(
-        self, stringio: io.StringIO
-    ) -> Generator[str, None, None]:
+    def virtualfile_from_stringio(self, stringio: io.StringIO) -> Generator[str]:
         r"""
         Store a :class:`io.StringIO` object in a virtual file.
 
@@ -1960,7 +1965,7 @@ class Session:
         self,
         kind: Literal["dataset", "grid", "image"] = "dataset",
         fname: str | None = None,
-    ) -> Generator[str, None, None]:
+    ) -> Generator[str]:
         r"""
         Create a virtual file or an actual file for storing output data.
 
