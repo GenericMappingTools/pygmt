@@ -39,7 +39,7 @@ def test_xarray_backend_load_dataarray():
         dataarray.to_netcdf(tmpfile.name)
 
 
-def test_xarray_backend_load_datarray_pathlib():
+def test_xarray_backend_load_dataarray_pathlib():
     """
     Ensure that xarray.load_dataarray can read a Path object.
     """
