@@ -32,6 +32,7 @@
 
 ### Deprecations
 
+* SPEC 0: Bump minimum support version to Python 3.13, NumPy 2.3, and xarray 2025.1 ([#5057](https://github.com/GenericMappingTools/pygmt/pull/5057), [#5058](https://github.com/GenericMappingTools/pygmt/pull/5058))
 * Figure.grdview: Remove deprecated parameters '*pen'/'drapegrid' [Deprecated since v0.18.0] ([#4830](https://github.com/GenericMappingTools/pygmt/pull/4830))
 * Figure.grdcontour: Remove deprecated 'interval' parameter [Deprecated since v0.12.0] ([#4764](https://github.com/GenericMappingTools/pygmt/pull/4764))
 * Figure.histogram: Deprecate parameters 'extreme' and 'annotate' [Will be removed in v0.22.0] ([#4882](https://github.com/GenericMappingTools/pygmt/pull/4882), [#4895](https://github.com/GenericMappingTools/pygmt/pull/4895))
