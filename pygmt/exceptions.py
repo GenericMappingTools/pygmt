@@ -38,7 +38,7 @@ class GMTCLibNoSessionError(GMTCLibError):
     """
 
 
-class GMTInvalidInput(GMTError):  # ruff: ignore[error-suffix-on-exception-name]
+class GMTInvalidInput(GMTError):  # ruff: ignore[exception-class-without-error-suffix]
     """
     Raised when the input of a function/method is invalid.
     """
@@ -50,7 +50,7 @@ class GMTVersionError(GMTError):
     """
 
 
-class GMTImageComparisonFailure(AssertionError):  # ruff: ignore[error-suffix-on-exception-name]
+class GMTImageComparisonFailure(AssertionError):  # ruff: ignore[exception-class-without-error-suffix]
     """
     Raised when a comparison between two images fails.
     """

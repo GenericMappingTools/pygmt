@@ -66,7 +66,7 @@ def _parse_nameunits(nameunits: str) -> tuple[str, str | None]:
     return long_name, units
 
 
-class _GMT_GRID_HEADER(ctp.Structure):  # ruff: ignore[invalid-class-name]
+class _GMT_GRID_HEADER(ctp.Structure):  # ruff: ignore[non-camel-case-class-name]
     """
     GMT grid header structure for metadata about the grid.
 
