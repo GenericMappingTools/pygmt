@@ -9,7 +9,7 @@ dependencies:
   - ghostscript=10.08.0
   - numpy>=2.2
   - pandas>=2.3
-  - xarray>=2024.10
+  - xarray>=2025.1
   - packaging>=24.2
   # Optional dependencies
   - contextily>=1.5
