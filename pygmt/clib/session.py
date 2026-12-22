@@ -1353,7 +1353,7 @@ class Session:
         geometry: str,
         direction: str,
         data: ctp.c_void_p | None,
-    ) -> Generator[str, None, None]:
+    ) -> Generator[str]:
         """
         Open a GMT virtual file associated with a data object for reading or writing.
 
@@ -1462,7 +1462,7 @@ class Session:
                 raise GMTCLibError(msg)
 
     @contextlib.contextmanager
-    def virtualfile_from_vectors(self, vectors: Sequence) -> Generator[str, None, None]:
+    def virtualfile_from_vectors(self, vectors: Sequence) -> Generator[str]:
         """
         Store a sequence of 1-D vectors as columns of a dataset inside a virtual file.
 
@@ -1564,7 +1564,7 @@ class Session:
             yield vfile
 
     @contextlib.contextmanager
-    def virtualfile_from_matrix(self, matrix: np.ndarray) -> Generator[str, None, None]:
+    def virtualfile_from_matrix(self, matrix: np.ndarray) -> Generator[str]:
         """
         Store a 2-D numpy array as a matrix inside a virtual file.
 
@@ -1641,7 +1641,7 @@ class Session:
             yield vfile
 
     @contextlib.contextmanager
-    def virtualfile_from_grid(self, grid: xr.DataArray) -> Generator[str, None, None]:
+    def virtualfile_from_grid(self, grid: xr.DataArray) -> Generator[str]:
         """
         Store a grid in a virtual file.
 
@@ -1725,9 +1725,7 @@ class Session:
             yield vfile
 
     @contextlib.contextmanager
-    def virtualfile_from_stringio(
-        self, stringio: io.StringIO
-    ) -> Generator[str, None, None]:
+    def virtualfile_from_stringio(self, stringio: io.StringIO) -> Generator[str]:
         r"""
         Store a :class:`io.StringIO` object in a virtual file.
 
@@ -1960,7 +1958,7 @@ class Session:
         self,
         kind: Literal["dataset", "grid", "image"] = "dataset",
         fname: str | None = None,
-    ) -> Generator[str, None, None]:
+    ) -> Generator[str]:
         r"""
         Create a virtual file or an actual file for storing output data.
 
