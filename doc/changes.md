@@ -14,6 +14,7 @@
 
 ### Enhancements
 
+* Support for NumPy arrays with non-native byte order ([#5045](https://github.com/GenericMappingTools/pygmt/pull/5045))
 * BREAKING: Figure.coast: Add parameter 'river_lakes' for setting fills of river-lakes separately ([#4376](https://github.com/GenericMappingTools/pygmt/pull/4376))
 * Figure.colorbar: Add alias 'no_font_scaling' for option '-H' ([#4783](https://github.com/GenericMappingTools/pygmt/pull/4783))
 * Figure.directional_rose: Add parameter 'upright_labels' to force readable labels for rotated projections ([#4867](https://github.com/GenericMappingTools/pygmt/pull/4867))
