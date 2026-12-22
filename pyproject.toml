@@ -32,7 +32,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries",
 ]
 dependencies = [
-    "numpy>=2.2",
+    "numpy>=2.3",
     "packaging>=24.2",
     "pandas>=2.3",
     "xarray>=2025.1",

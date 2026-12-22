@@ -7,7 +7,7 @@ dependencies:
   # Required dependencies
   - gmt=6.7.0
   - ghostscript=10.08.0
-  - numpy>=2.2
+  - numpy>=2.3
   - pandas>=2.3
   - xarray>=2025.1
   - packaging>=24.2
