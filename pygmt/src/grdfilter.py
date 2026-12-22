@@ -15,8 +15,8 @@ from pygmt.helpers import build_arg_list, fmt_docstring, is_given
 __doctest_skip__ = ["grdfilter"]
 
 
-def _alias_option_F(  # ruff: ignore[invalid-function-name]
-    filter=None,  # ruff: ignore[builtin-argument-shadowing]
+def _alias_option_F(  # ruff: ignore[non-lowercase-function-name]
+    filter=None,  # ruff: ignore[builtin-parameter-shadowing]
     width=None,
     highpass=False,
 ):
@@ -69,7 +69,7 @@ def _alias_option_F(  # ruff: ignore[invalid-function-name]
 def grdfilter(
     grid: PathLike | xr.DataArray,
     outgrid: PathLike | None = None,
-    filter: Literal[  # ruff: ignore[builtin-argument-shadowing]
+    filter: Literal[  # ruff: ignore[builtin-parameter-shadowing]
         "boxcar", "cosarch", "gaussian", "minall", "minpos", "maxall", "maxneg"
     ]
     | str
