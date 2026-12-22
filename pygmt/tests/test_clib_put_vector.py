@@ -203,6 +203,22 @@ def test_put_vector_timedelta64_dtype():
             npt.assert_equal(actual=newtimedata, desired=timedata)
 
 
+def test_put_vector_non_native_byte_order():
+    """
+    Reject a numeric buffer that GMT would interpret in the wrong byte order.
+    """
+    data = np.array([1, 2, 3], dtype=np.dtype(np.int32).newbyteorder())
+    with clib.Session() as lib:
+        dataset = lib.create_data(
+            family="GMT_IS_DATASET|GMT_VIA_VECTOR",
+            geometry="GMT_IS_POINT",
+            mode="GMT_CONTAINER_ONLY",
+            dim=[1, 3, 0, 0],
+        )
+        with pytest.raises(GMTValueError, match="native byte order"):
+            lib.put_vector(dataset, column=0, vector=data)
+
+
 def test_put_vector_invalid_dtype():
     """
     Check that it fails with an exception for invalid data types.
