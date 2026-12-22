@@ -77,9 +77,9 @@ jobs:
         include:
           # Python 3.13 + core packages (minimum supported versions) + optional packages (minimum supported versions if any)
           - python-version: "3.13"
-            numpy-version: "2.2"
+            numpy-version: "2.3"
             pandas-version: "=2.3"
-            xarray-version: "=2024.10"
+            xarray-version: "=2025.1"
             optional-packages: " contextily geopandas ipython pyarrow-core rioxarray netCDF4 sphinx-gallery"
           # Python 3.15 + core packages (latest versions) + optional packages
           - python-version: "3.15"

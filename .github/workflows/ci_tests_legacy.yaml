@@ -59,9 +59,9 @@ jobs:
             python=3.13
             gmt=${{ matrix.gmt_version }}
             ghostscript
-            numpy=2.2
+            numpy=2.3
             pandas=2.3
-            xarray=2024.10
+            xarray=2025.1
             packaging=24.2
             contextily=1.5
             geopandas=1.0
