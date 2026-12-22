@@ -11,7 +11,20 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import xarray as xr
+from numpy.typing import DTypeLike
 from pygmt.exceptions import GMTValueError
+
+
+def _as_native_contiguous_array(
+    data: Any, dtype: DTypeLike | None = None
+) -> np.ndarray:
+    """
+    Return a C-contiguous array in native byte order for GMT.
+    """
+    array = np.asarray(data, dtype=dtype)
+    # GMT receives a pointer and a type code, without NumPy's byte order.
+    native = None if array.dtype.isnative else array.dtype.newbyteorder("=")
+    return np.ascontiguousarray(array, dtype=native)
 
 
 def dataarray_to_matrix(
@@ -28,8 +41,8 @@ def dataarray_to_matrix(
     grid are negative, the output matrix will be sorted by the DataArray coordinates to
     yield positive increments.
 
-    If the underlying data array is not C contiguous, for example, if it's a slice of a
-    larger grid, a copy will need to be generated.
+    The grid values are copied if needed to produce a C-contiguous matrix in native
+    byte order.
 
     Parameters
     ----------
@@ -129,7 +142,7 @@ def dataarray_to_matrix(
         inc = [abs(i) for i in inc]
         grid = grid.sortby(variables=list(grid.dims), ascending=True)
 
-    matrix = np.ascontiguousarray(grid[::-1].to_numpy())
+    matrix = _as_native_contiguous_array(grid[::-1].to_numpy())
     region = [float(i) for i in region]
     inc = [float(i) for i in inc]
     return matrix, region, inc
@@ -143,11 +156,8 @@ def _to_numpy(data: Any) -> np.ndarray:
     NumPy arrays with various dtypes, pandas.Series with NumPy/pandas/PyArrow dtypes,
     PyArrow arrays with various dtypes) to a NumPy array.
 
-    The function is internally used in the ``vectors_to_arrays`` function, which is
-    responsible for converting a sequence of vectors to a list of C contiguous NumPy
-    arrays. Thus, the function uses the :numpy:func:`numpy.ascontiguousarray` function
-    rather than the :numpy:func:`numpy.asarray`/:numpy::func:`numpy.asanyarray`
-    functions, to ensure the returned NumPy array is C contiguous.
+    This function prepares vectors for ``vectors_to_arrays``. Numeric arrays must
+    be C contiguous and use native byte order when passed to GMT.
 
     Parameters
     ----------
@@ -182,7 +192,7 @@ def _to_numpy(data: Any) -> np.ndarray:
         # pd.ArrowDtype[pa.Timestamp]
         numpy_dtype = getattr(dtype, "numpy_dtype", None)
 
-    array = np.ascontiguousarray(data, dtype=numpy_dtype)
+    array = _as_native_contiguous_array(data, dtype=numpy_dtype)
 
     # Check if a np.object_ array can be converted to np.datetime64 or np.str_.
     # Try np.datetime64 first then np.str_, because datetime-like objects usually have
@@ -202,7 +212,7 @@ def vectors_to_arrays(vectors: Sequence[Any]) -> list[np.ndarray]:
     If any are not, convert them to C order (which requires copying the memory). This
     usually happens when vectors are columns of a 2-D array or have been sliced.
 
-    The returned arrays are guaranteed to be C contiguous and at least 1-D.
+    The returned arrays are C contiguous, use native byte order and are at least 1-D.
 
     Parameters
     ----------
