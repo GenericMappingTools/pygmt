@@ -10,12 +10,12 @@
 * Redesign the PyGMT website
 * Refactor `Figure.histogram` for a more Pythonic interface
 * Add several new inline examples and two updated tutorials
-* Add support for Python 3.15
+* Add support for Python 3.15 and drop support for Python 3.12
 
 ### Enhancements
 
 * Support for NumPy arrays with non-native byte order ([#5045](https://github.com/GenericMappingTools/pygmt/pull/5045))
-* BREAKING: Figure.coast: Add parameter 'river_lakes' for setting fills of river-lakes separately ([#4376](https://github.com/GenericMappingTools/pygmt/pull/4376))
+* **BREAKING**: Figure.coast: Add parameter 'river_lakes' for setting fills of river-lakes separately ([#4376](https://github.com/GenericMappingTools/pygmt/pull/4376))
 * Figure.colorbar: Add alias 'no_font_scaling' for option '-H' ([#4783](https://github.com/GenericMappingTools/pygmt/pull/4783))
 * Figure.directional_rose: Add parameter 'upright_labels' to force readable labels for rotated projections ([#4867](https://github.com/GenericMappingTools/pygmt/pull/4867))
 * Figure.histogram: Add parameter 'out_range' to handle extreme values ([#4882](https://github.com/GenericMappingTools/pygmt/pull/4882))
@@ -32,7 +32,6 @@
 
 ### Deprecations
 
-* SPEC 0: Bump minimum support version to Python 3.13, NumPy 2.3, and xarray 2025.1 ([#5057](https://github.com/GenericMappingTools/pygmt/pull/5057), [#5058](https://github.com/GenericMappingTools/pygmt/pull/5058))
 * Figure.grdview: Remove deprecated parameters '*pen'/'drapegrid' [Deprecated since v0.18.0] ([#4830](https://github.com/GenericMappingTools/pygmt/pull/4830))
 * Figure.grdcontour: Remove deprecated 'interval' parameter [Deprecated since v0.12.0] ([#4764](https://github.com/GenericMappingTools/pygmt/pull/4764))
 * Figure.histogram: Deprecate parameters 'extreme' and 'annotate' [Will be removed in v0.22.0] ([#4882](https://github.com/GenericMappingTools/pygmt/pull/4882), [#4895](https://github.com/GenericMappingTools/pygmt/pull/4895))
@@ -56,7 +55,7 @@
 * Figure.directional_rose/Figure.magnetic_rose: Fix compatibility with GMT 6.7.0 ([#4729](https://github.com/GenericMappingTools/pygmt/pull/4729))
 * Figure.grdview: Fix the default z-plane with GMT 6.7.0 ([#4804](https://github.com/GenericMappingTools/pygmt/pull/4804))
 * Figure.solar: Fix the bug that terminator datetime doesn't support fractional timezone offsets ([#4916](https://github.com/GenericMappingTools/pygmt/pull/4916))
-* Figure.subplot: Figure.hlines/Figure.vlines: Ensure multiple lines are plotted in the correct panel ([#5031](https://github.com/GenericMappingTools/pygmt/pull/5031))
+* Figure.hlines/Figure.vlines: Ensure multiple lines are plotted in the correct panel ([#5031](https://github.com/GenericMappingTools/pygmt/pull/5031))
 * Figure.tilemap/pygmt.datasets.tile_map: Set User-Agent to avoid blocked access to OSM tile server ([#4816](https://github.com/GenericMappingTools/pygmt/pull/4816))
 * Fix sequence_join treating any string with a space as a datetime ([#4961](https://github.com/GenericMappingTools/pygmt/pull/4961))
 * pygmt.project: Fix the bug that passing x/y/z is not allowed ([#4866](https://github.com/GenericMappingTools/pygmt/pull/4866))
@@ -92,8 +91,7 @@
 * Follow Semantic Versioning and remove the leading v from version string ([#4838](https://github.com/GenericMappingTools/pygmt/pull/4838))
 * Migrate baseline images from DVC to Git LFS ([#4740](https://github.com/GenericMappingTools/pygmt/pull/4740))
 * PEP770: Package SBOM in CycloneDX format into wheels ([#4975](https://github.com/GenericMappingTools/pygmt/pull/4975))
-* Ruff: Enable RUF105 (noqa-comments) and RUF106 (rule-codes-in-suppression-comments) and bump to Ruff>=0.15.22 ([#4761](https://github.com/GenericMappingTools/pygmt/pull/4761), [#4772](https://github.com/GenericMappingTools/pygmt/pull/4772))
-* SPEC 0: Bump minimum supported version to NumPy 2.2 and xarray 2024.10 ([#4883](https://github.com/GenericMappingTools/pygmt/pull/4883))
+* SPEC 0: Bump minimum support version to Python 3.13, NumPy 2.3, and xarray 2025.1 ([#5057](https://github.com/GenericMappingTools/pygmt/pull/5057), [#5058](https://github.com/GenericMappingTools/pygmt/pull/5058))
 * Add the tombi and ryl pre-commit hooks to format/lint TOML and YAML files ([#5003](https://github.com/GenericMappingTools/pygmt/pull/5003), [#5039](https://github.com/GenericMappingTools/pygmt/pull/5039))
 
 **Full Changelog**: <https://github.com/GenericMappingTools/pygmt/compare/v0.19.0...v0.20.0>
