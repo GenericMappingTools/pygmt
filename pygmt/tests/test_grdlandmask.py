@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 import xarray as xr
 from pygmt import grdlandmask
-from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError
 from pygmt.helpers import GMTTempFile
+from pygmt.helpers.testing import assert_grid_allclose
 
 
 @pytest.fixture(scope="module", name="expected_grid")
@@ -43,7 +43,9 @@ def test_grdlandmask_outgrid(expected_grid):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        xr.testing.assert_allclose(a=temp_grid, b=expected_grid)
+        assert_grid_allclose(
+            temp_grid, expected_grid, gtype="geographic", registration="gridline"
+        )
 
 
 @pytest.mark.benchmark
@@ -52,12 +54,9 @@ def test_grdlandmask_no_outgrid(expected_grid):
     Test grdlandmask with no set outgrid.
     """
     result = grdlandmask(spacing=1, region=[125, 130, 30, 35], cores=2)
-    # check information of the output grid
-    assert isinstance(result, xr.DataArray)
-    assert result.gmt.gtype is GridType.GEOGRAPHIC
-    assert result.gmt.registration is GridRegistration.GRIDLINE
-    # check information of the output grid
-    xr.testing.assert_allclose(a=result, b=expected_grid)
+    assert_grid_allclose(
+        result, expected_grid, gtype="geographic", registration="gridline"
+    )
 
 
 def test_grdlandmask_fails():
