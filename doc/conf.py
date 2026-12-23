@@ -266,7 +266,7 @@ latex_documents = [
 ]
 
 
-def remove_emojis(app, doctree, docname):  # ruff: ignore[unused-function-argument]
+def remove_emojis(app, doctree, docname):  # ruff: ignore[unused-function-parameter]
     """
     Remove emojis from the LaTeX/PDF output since the default fonts don't cover them.
     """
