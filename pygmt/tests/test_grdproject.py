@@ -58,7 +58,7 @@ def test_grdproject_file_out(grid, expected_grid):
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
         assert_grid_allclose(
-            temp_grid, expected_grid, gtype="cartesian", registration="pixel"
+            temp_grid, expected_grid, gtype="Cartesian", registration="pixel"
         )
 
 
@@ -77,7 +77,7 @@ def test_grdproject_no_outgrid(grid, projection, expected_grid):
     result = grdproject(
         grid=grid, projection=projection, spacing=3, region=[-53, -51, -20, -17]
     )
-    assert_grid_allclose(result, expected_grid, gtype="cartesian", registration="pixel")
+    assert_grid_allclose(result, expected_grid, gtype="Cartesian", registration="pixel")
 
 
 def test_grdproject_unit_scaling(grid):
