@@ -7,10 +7,9 @@ from pathlib import Path
 import pytest
 import xarray as xr
 from pygmt import grdgradient
-from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError
 from pygmt.helpers import GMTTempFile
-from pygmt.helpers.testing import load_static_earth_relief
+from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
 
 
 @pytest.fixture(scope="module", name="grid")
@@ -51,7 +50,9 @@ def test_grdgradient_outgrid(grid, expected_grid):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        xr.testing.assert_allclose(a=temp_grid, b=expected_grid)
+        assert_grid_allclose(
+            temp_grid, expected_grid, gtype="geographic", registration="pixel"
+        )
 
 
 @pytest.mark.benchmark
@@ -65,12 +66,9 @@ def test_grdgradient_no_outgrid(grid, expected_grid):
     result = grdgradient(
         grid=grid, azimuth=10, region=[-53, -49, -20, -17], outgrid=None
     )
-    # check information of the output grid
-    assert isinstance(result, xr.DataArray)
-    assert result.gmt.gtype is GridType.GEOGRAPHIC
-    assert result.gmt.registration is GridRegistration.PIXEL
-    # check information of the output grid
-    xr.testing.assert_allclose(a=result, b=expected_grid)
+    assert_grid_allclose(
+        result, expected_grid, gtype="geographic", registration="pixel"
+    )
 
 
 def test_grdgradient_normalize_mixed_syntax(grid):
