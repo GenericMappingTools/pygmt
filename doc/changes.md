@@ -62,6 +62,7 @@
 * pygmt.project: Fix the bug that passing x/y/z is not allowed ([#4866](https://github.com/GenericMappingTools/pygmt/pull/4866))
 * pygmt.sphdistance: Allow precomputed Voronoi polygons without an input data- ([#4987](https://github.com/GenericMappingTools/pygmt/pull/4987)⁠)
 * dataarray_to_matrix: Fix region bounds for pixel-registered region bounds with descending coords ([#5007](https://github.com/GenericMappingTools/pygmt/pull/5007))
+* xarray.load_dataarray: Fix the support for pathlib objects using the "gmt" engine ([#5053](https://github.com/GenericMappingTools/pygmt/pull/5053))
 
 ### Documentation
 
