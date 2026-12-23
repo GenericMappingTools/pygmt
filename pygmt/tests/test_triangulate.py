@@ -9,9 +9,9 @@ import pandas as pd
 import pytest
 import xarray as xr
 from pygmt import triangulate, which
-from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTTypeError, GMTValueError
 from pygmt.helpers import GMTTempFile
+from pygmt.helpers.testing import assert_grid_allclose
 
 
 @pytest.fixture(scope="module", name="dataframe")
@@ -139,10 +139,9 @@ def test_regular_grid_no_outgrid(dataframe, expected_grid):
     """
     data = dataframe.to_numpy()
     output = triangulate.regular_grid(data=data, spacing=1, region=[2, 4, 5, 6])
-    assert isinstance(output, xr.DataArray)
-    assert output.gmt.registration is GridRegistration.GRIDLINE
-    assert output.gmt.gtype is GridType.CARTESIAN
-    xr.testing.assert_allclose(a=output, b=expected_grid)
+    assert_grid_allclose(
+        output, expected_grid, gtype="Cartesian", registration="gridline"
+    )
 
 
 def test_regular_grid_with_outgrid_param(dataframe, expected_grid):
@@ -157,7 +156,6 @@ def test_regular_grid_with_outgrid_param(dataframe, expected_grid):
         assert output is None  # check that output is None since outgrid is set
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert isinstance(grid, xr.DataArray)
-        assert grid.gmt.registration is GridRegistration.GRIDLINE
-        assert grid.gmt.gtype is GridType.CARTESIAN
-        xr.testing.assert_allclose(a=grid, b=expected_grid)
+        assert_grid_allclose(
+            grid, expected_grid, gtype="Cartesian", registration="gridline"
+        )
