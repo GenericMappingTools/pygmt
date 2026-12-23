@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 import xarray as xr
 from pygmt import grdfilter
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError, GMTTypeError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
@@ -26,7 +27,7 @@ def fixture_expected_grid():
     """
     Load the expected grdfilter grid result.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[
             [502.61914, 488.27576, 494.10657, 559.06244],
             [614.6496, 601.4992, 569.9743, 606.0966],
@@ -35,6 +36,9 @@ def fixture_expected_grid():
         coords={"lon": [-52.5, -51.5, -50.5, -49.5], "lat": [-19.5, -18.5, -17.5]},
         dims=["lat", "lon"],
     )
+    grid.gmt.gtype = GridType.GEOGRAPHIC
+    grid.gmt.registration = GridRegistration.PIXEL
+    return grid
 
 
 @pytest.mark.benchmark
@@ -50,9 +54,7 @@ def test_grdfilter_dataarray_in_dataarray_out(grid, expected_grid):
         region=[-53, -49, -20, -17],
         cores=2,
     )
-    assert_grid_allclose(
-        result, expected_grid, gtype="geographic", registration="pixel"
-    )
+    assert_grid_allclose(result, expected_grid)
 
 
 def test_grdfilter_dataarray_in_file_out(grid, expected_grid):
@@ -71,9 +73,7 @@ def test_grdfilter_dataarray_in_file_out(grid, expected_grid):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(
-            temp_grid, expected_grid, gtype="geographic", registration="pixel"
-        )
+        assert_grid_allclose(temp_grid, expected_grid)
 
 
 def test_grdfilter_fails():

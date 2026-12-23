@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 import xarray as xr
 from pygmt import grdmask
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import assert_grid_allclose
@@ -26,7 +27,7 @@ def fixture_expected_grid():
     """
     Load the expected grdmask grid result.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[
             [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
             [0.0, 0.0, 1.0, 1.0, 1.0, 0.0],
@@ -41,6 +42,9 @@ def fixture_expected_grid():
         },
         dims=["y", "x"],
     )
+    grid.gmt.gtype = GridType.CARTESIAN
+    grid.gmt.registration = GridRegistration.GRIDLINE
+    return grid
 
 
 @pytest.fixture(scope="module", name="expected_grid_outside_only")
@@ -48,7 +52,7 @@ def fixture_expected_grid_outside_only():
     """
     Load the expected grdmask grid result when only outside is set.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[
             [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
             [3.0, 0.0, 1.0, 1.0, 1.0, 0.0],
@@ -63,6 +67,9 @@ def fixture_expected_grid_outside_only():
         },
         dims=["y", "x"],
     )
+    grid.gmt.gtype = GridType.CARTESIAN
+    grid.gmt.registration = GridRegistration.GRIDLINE
+    return grid
 
 
 def test_grdmask_outgrid(polygon_data, expected_grid):
@@ -79,9 +86,7 @@ def test_grdmask_outgrid(polygon_data, expected_grid):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(
-            temp_grid, expected_grid, gtype="Cartesian", registration="gridline"
-        )
+        assert_grid_allclose(temp_grid, expected_grid)
 
 
 @pytest.mark.benchmark
@@ -90,9 +95,7 @@ def test_grdmask_no_outgrid(polygon_data, expected_grid):
     Test grdmask with no set outgrid.
     """
     result = grdmask(data=polygon_data, spacing=1, region=[125, 130, 30, 35])
-    assert_grid_allclose(
-        result, expected_grid, gtype="Cartesian", registration="gridline"
-    )
+    assert_grid_allclose(result, expected_grid)
 
 
 def test_grdmask_custom_mask_values(polygon_data):
@@ -127,9 +130,7 @@ def test_grdmask_outside_only(polygon_data, expected_grid_outside_only):
         outside=3,
     )
 
-    assert_grid_allclose(
-        result, expected_grid_outside_only, gtype="Cartesian", registration="gridline"
-    )
+    assert_grid_allclose(result, expected_grid_outside_only)
 
 
 def test_grdmask_fails():

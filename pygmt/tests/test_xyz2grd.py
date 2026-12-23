@@ -9,6 +9,7 @@ import pytest
 import xarray as xr
 from pygmt import xyz2grd
 from pygmt.datasets import load_sample_data
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import assert_grid_allclose
@@ -27,7 +28,7 @@ def fixture_expected_grid():
     """
     Load the expected xyz2grd grid result.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[
             [-3651.0608, -3015.214, -2320.1033],
             [-2546.2512, -1977.8754, -963.23303],
@@ -39,6 +40,9 @@ def fixture_expected_grid():
         },
         dims=["y", "x"],
     )
+    grid.gmt.gtype = GridType.CARTESIAN
+    grid.gmt.registration = GridRegistration.GRIDLINE
+    return grid
 
 
 @pytest.mark.benchmark
@@ -48,9 +52,7 @@ def test_xyz2grd_input_array(array_func, ship_data, expected_grid):
     Run xyz2grd by passing in an xarray dataset or numpy array.
     """
     output = xyz2grd(data=array_func(ship_data), spacing=5, region=[245, 255, 20, 30])
-    assert_grid_allclose(
-        output, expected_grid, gtype="Cartesian", registration="gridline"
-    )
+    assert_grid_allclose(output, expected_grid)
 
 
 def test_xyz2grd_input_array_file_out(ship_data, expected_grid):
@@ -67,9 +69,7 @@ def test_xyz2grd_input_array_file_out(ship_data, expected_grid):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(
-            temp_grid, expected_grid, gtype="Cartesian", registration="gridline"
-        )
+        assert_grid_allclose(temp_grid, expected_grid)
 
 
 def test_xyz2grd_missing_region_spacing(ship_data):

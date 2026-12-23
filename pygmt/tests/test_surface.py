@@ -8,6 +8,7 @@ import pandas as pd
 import pytest
 import xarray as xr
 from pygmt import surface, which
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTTypeError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import assert_grid_allclose
@@ -45,7 +46,7 @@ def fixture_expected_grid():
     """
     Load the expected grdcut grid result.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[
             [962.2361, 909.526, 872.2578, 876.5983, 950.573],
             [944.369, 905.8253, 872.1614, 901.8583, 943.6854],
@@ -66,6 +67,9 @@ def fixture_expected_grid():
             "x",
         ],
     )
+    grid.gmt.gtype = GridType.CARTESIAN
+    grid.gmt.registration = GridRegistration.GRIDLINE
+    return grid
 
 
 def test_surface_input_file(region, spacing, expected_grid):
@@ -78,9 +82,7 @@ def test_surface_input_file(region, spacing, expected_grid):
         region=region,
         verbose="error",  # Suppress warnings for IEEE 754 rounding
     )
-    assert_grid_allclose(
-        output, expected_grid, gtype="Cartesian", registration="gridline"
-    )
+    assert_grid_allclose(output, expected_grid)
 
 
 def test_surface_input_data_array(data, region, spacing, expected_grid):
@@ -94,9 +96,7 @@ def test_surface_input_data_array(data, region, spacing, expected_grid):
         region=region,
         verbose="error",  # Suppress warnings for IEEE 754 rounding
     )
-    assert_grid_allclose(
-        output, expected_grid, gtype="Cartesian", registration="gridline"
-    )
+    assert_grid_allclose(output, expected_grid)
 
 
 @pytest.mark.benchmark
@@ -112,9 +112,7 @@ def test_surface_input_xyz(data, region, spacing, expected_grid):
         region=region,
         verbose="error",  # Suppress warnings for IEEE 754 rounding
     )
-    assert_grid_allclose(
-        output, expected_grid, gtype="Cartesian", registration="gridline"
-    )
+    assert_grid_allclose(output, expected_grid)
 
 
 def test_surface_wrong_kind_of_input(data, region, spacing):
@@ -142,6 +140,4 @@ def test_surface_with_outgrid_param(data, region, spacing, expected_grid):
         assert output is None  # check that output is None since outgrid is set
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(
-            grid, expected_grid, gtype="Cartesian", registration="gridline"
-        )
+        assert_grid_allclose(grid, expected_grid)

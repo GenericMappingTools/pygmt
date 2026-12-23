@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 import xarray as xr
 from pygmt import grdproject
-from pygmt.enums import GridType
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
@@ -26,7 +26,7 @@ def fixture_expected_grid():
     """
     Load the expected grdproject grid result.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[
             [427.85062, 431.05698, 452.34268],
             [563.92957, 540.5212, 501.46896],
@@ -40,6 +40,9 @@ def fixture_expected_grid():
         },
         dims=["y", "x"],
     )
+    grid.gmt.gtype = GridType.CARTESIAN
+    grid.gmt.registration = GridRegistration.PIXEL
+    return grid
 
 
 def test_grdproject_file_out(grid, expected_grid):
@@ -57,9 +60,7 @@ def test_grdproject_file_out(grid, expected_grid):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(
-            temp_grid, expected_grid, gtype="Cartesian", registration="pixel"
-        )
+        assert_grid_allclose(temp_grid, expected_grid)
 
 
 @pytest.mark.benchmark
@@ -77,7 +78,7 @@ def test_grdproject_no_outgrid(grid, projection, expected_grid):
     result = grdproject(
         grid=grid, projection=projection, spacing=3, region=[-53, -51, -20, -17]
     )
-    assert_grid_allclose(result, expected_grid, gtype="Cartesian", registration="pixel")
+    assert_grid_allclose(result, expected_grid)
 
 
 def test_grdproject_unit_scaling(grid):

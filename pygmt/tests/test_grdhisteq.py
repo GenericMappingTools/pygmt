@@ -9,6 +9,7 @@ import pandas as pd
 import pytest
 import xarray as xr
 from pygmt import grdhisteq
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError, GMTValueError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
@@ -35,7 +36,7 @@ def fixture_expected_grid():
     """
     Load the expected grdhisteq grid result.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[[0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 1, 1], [1, 1, 1, 1]],
         coords={
             "lon": [-51.5, -50.5, -49.5, -48.5],
@@ -43,6 +44,9 @@ def fixture_expected_grid():
         },
         dims=["lat", "lon"],
     )
+    grid.gmt.gtype = GridType.GEOGRAPHIC
+    grid.gmt.registration = GridRegistration.PIXEL
+    return grid
 
 
 @pytest.fixture(scope="module", name="expected_df")
@@ -67,9 +71,7 @@ def test_equalize_grid_outgrid_file(grid, expected_grid, region):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(
-            temp_grid, expected_grid, gtype="geographic", registration="pixel"
-        )
+        assert_grid_allclose(temp_grid, expected_grid)
 
 
 @pytest.mark.benchmark
@@ -80,9 +82,7 @@ def test_equalize_grid_no_outgrid(grid, expected_grid, region):
     temp_grid = grdhisteq.equalize_grid(
         grid=grid, divisions=2, region=region, outgrid=None
     )
-    assert_grid_allclose(
-        temp_grid, expected_grid, gtype="geographic", registration="pixel"
-    )
+    assert_grid_allclose(temp_grid, expected_grid)
 
 
 @pytest.mark.benchmark

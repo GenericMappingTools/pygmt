@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 import xarray as xr
 from pygmt import grdsample
-from pygmt.enums import GridRegistration
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
@@ -42,7 +42,7 @@ def fixture_expected_grid():
     """
     Load the expected grdsample grid result.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[
             [460.84375, 482.78125, 891.09375],
             [680.46875, 519.09375, 764.9375],
@@ -53,6 +53,9 @@ def fixture_expected_grid():
         coords={"lon": [-52, -50, -48], "lat": [-19.5, -18.5, -17.5, -16.5, -15.5]},
         dims=["lat", "lon"],
     )
+    grid.gmt.gtype = GridType.GEOGRAPHIC
+    grid.gmt.registration = GridRegistration.PIXEL
+    return grid
 
 
 def test_grdsample_file_out(grid, expected_grid, region, spacing):
@@ -66,9 +69,7 @@ def test_grdsample_file_out(grid, expected_grid, region, spacing):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(
-            temp_grid, expected_grid, gtype="geographic", registration="pixel"
-        )
+        assert_grid_allclose(temp_grid, expected_grid)
 
 
 @pytest.mark.benchmark
@@ -77,9 +78,7 @@ def test_grdsample_dataarray_out(grid, expected_grid, region, spacing):
     Test grdsample with no outgrid set and the spacing is changed.
     """
     result = grdsample(grid=grid, spacing=spacing, region=region, cores=2)
-    assert_grid_allclose(
-        result, expected_grid, gtype="geographic", registration="pixel"
-    )
+    assert_grid_allclose(result, expected_grid)
 
 
 def test_grdsample_registration_changes(grid):

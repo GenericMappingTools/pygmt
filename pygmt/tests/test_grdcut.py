@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 import xarray as xr
 from pygmt import grdcut
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTTypeError, GMTValueError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
@@ -32,7 +33,7 @@ def fixture_expected_grid():
     """
     Load the expected grdcut grid result.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[
             [446.5, 481.5, 439.5, 553.0],
             [757.0, 570.5, 538.5, 524.0],
@@ -41,6 +42,9 @@ def fixture_expected_grid():
         coords={"lon": [-52.5, -51.5, -50.5, -49.5], "lat": [-19.5, -18.5, -17.5]},
         dims=["lat", "lon"],
     )
+    grid.gmt.gtype = GridType.GEOGRAPHIC
+    grid.gmt.registration = GridRegistration.PIXEL
+    return grid
 
 
 def test_grdcut_dataarray_in_file_out(grid, expected_grid, region):
@@ -51,9 +55,7 @@ def test_grdcut_dataarray_in_file_out(grid, expected_grid, region):
         result = grdcut(grid, outgrid=tmpfile.name, region=region)
         assert result is None  # grdcut returns None if output to a file
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(
-            temp_grid, expected_grid, gtype="geographic", registration="pixel"
-        )
+        assert_grid_allclose(temp_grid, expected_grid)
 
 
 @pytest.mark.benchmark
@@ -62,9 +64,7 @@ def test_grdcut_dataarray_in_dataarray_out(grid, expected_grid, region):
     Test grdcut on an input DataArray, and output as DataArray.
     """
     outgrid = grdcut(grid, region=region)
-    assert_grid_allclose(
-        outgrid, expected_grid, gtype="geographic", registration="pixel"
-    )
+    assert_grid_allclose(outgrid, expected_grid)
 
 
 def test_grdcut_fails():

@@ -9,6 +9,7 @@ import numpy.testing as npt
 import pytest
 import xarray as xr
 from pygmt import grdfill
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
@@ -31,7 +32,7 @@ def fixture_expected_grid():
     """
     Load the expected grdfill grid result.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[
             [347.5, 344.5, 386.0, 640.5, 617.0, 579.0, 646.5, 671.0],
             [383.0, 284.5, 344.5, 394.0, 491.0, 556.5, 578.5, 618.5],
@@ -54,6 +55,9 @@ def fixture_expected_grid():
         },
         dims=["lat", "lon"],
     )
+    grid.gmt.gtype = GridType.GEOGRAPHIC
+    grid.gmt.registration = GridRegistration.PIXEL
+    return grid
 
 
 @pytest.mark.benchmark
@@ -62,9 +66,7 @@ def test_grdfill_dataarray_out(grid, expected_grid):
     Test grdfill with a DataArray output.
     """
     result = grdfill(grid=grid, constant_fill=20)
-    assert_grid_allclose(
-        result, expected_grid, gtype="geographic", registration="pixel"
-    )
+    assert_grid_allclose(result, expected_grid)
 
 
 def test_grdfill_asymmetric_pad(grid, expected_grid):
@@ -74,12 +76,11 @@ def test_grdfill_asymmetric_pad(grid, expected_grid):
     Regression test for https://github.com/GenericMappingTools/pygmt/issues/1745.
     """
     result = grdfill(grid=grid, constant_fill=20, region=[-55, -50, -24, -16])
-    assert_grid_allclose(
-        result,
-        expected_grid.sel(lon=slice(-55, -50), lat=slice(-24, -16)),
-        gtype="geographic",
-        registration="pixel",
-    )
+    expected = expected_grid.sel(lon=slice(-55, -50), lat=slice(-24, -16))
+    # xarray selections do not retain the GMT accessor metadata.
+    expected.gmt.gtype = expected_grid.gmt.gtype
+    expected.gmt.registration = expected_grid.gmt.registration
+    assert_grid_allclose(result, expected)
 
 
 def test_grdfill_file_out(grid, expected_grid):
@@ -91,9 +92,7 @@ def test_grdfill_file_out(grid, expected_grid):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outfile exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(
-            temp_grid, expected_grid, gtype="geographic", registration="pixel"
-        )
+        assert_grid_allclose(temp_grid, expected_grid)
 
 
 def test_grdfill_grid_fill_dataarray(grid):
@@ -120,9 +119,7 @@ def test_grdfill_hole(grid, expected_grid):
     assert -99999 in grid_no_nan
     # Now fill them with a constant value of 20.
     result = grdfill(grid=grid_no_nan, constant_fill=20, hole=-99999)
-    assert_grid_allclose(
-        result, expected_grid, gtype="geographic", registration="pixel"
-    )
+    assert_grid_allclose(result, expected_grid)
 
 
 def test_grdfill_inquire(grid):

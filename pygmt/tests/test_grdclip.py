@@ -10,6 +10,7 @@ import pytest
 import xarray as xr
 from pygmt import grdclip
 from pygmt.datasets import load_earth_mask
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
@@ -28,7 +29,7 @@ def fixture_expected_grid():
     """
     Load the expected grdclip grid result.
     """
-    return xr.DataArray(
+    grid = xr.DataArray(
         data=[
             [1000.0, 570.5, -1000.0, -1000.0],
             [1000.0, 1000.0, 571.5, 638.5],
@@ -37,6 +38,9 @@ def fixture_expected_grid():
         coords={"lon": [-52.5, -51.5, -50.5, -49.5], "lat": [-18.5, -17.5, -16.5]},
         dims=["lat", "lon"],
     )
+    grid.gmt.gtype = GridType.GEOGRAPHIC
+    grid.gmt.registration = GridRegistration.PIXEL
+    return grid
 
 
 def test_grdclip_outgrid(grid, expected_grid):
@@ -54,9 +58,7 @@ def test_grdclip_outgrid(grid, expected_grid):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(
-            temp_grid, expected_grid, gtype="geographic", registration="pixel"
-        )
+        assert_grid_allclose(temp_grid, expected_grid)
 
 
 @pytest.mark.benchmark
@@ -67,9 +69,7 @@ def test_grdclip_no_outgrid(grid, expected_grid):
     temp_grid = grdclip(
         grid=grid, below=[550, -1000], above=[700, 1000], region=[-53, -49, -19, -16]
     )
-    assert_grid_allclose(
-        temp_grid, expected_grid, gtype="geographic", registration="pixel"
-    )
+    assert_grid_allclose(temp_grid, expected_grid)
 
 
 def test_grdclip_replace():
