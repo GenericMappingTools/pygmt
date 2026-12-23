@@ -8,7 +8,7 @@ import xarray as xr
 from pygmt import grdcut
 from pygmt.exceptions import GMTTypeError, GMTValueError
 from pygmt.helpers import GMTTempFile
-from pygmt.helpers.testing import load_static_earth_relief
+from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
 
 
 @pytest.fixture(scope="module", name="grid")
@@ -51,7 +51,9 @@ def test_grdcut_dataarray_in_file_out(grid, expected_grid, region):
         result = grdcut(grid, outgrid=tmpfile.name, region=region)
         assert result is None  # grdcut returns None if output to a file
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        xr.testing.assert_allclose(a=temp_grid, b=expected_grid)
+        assert_grid_allclose(
+            temp_grid, expected_grid, gtype="geographic", registration="pixel"
+        )
 
 
 @pytest.mark.benchmark
@@ -60,8 +62,9 @@ def test_grdcut_dataarray_in_dataarray_out(grid, expected_grid, region):
     Test grdcut on an input DataArray, and output as DataArray.
     """
     outgrid = grdcut(grid, region=region)
-    assert isinstance(outgrid, xr.DataArray)
-    xr.testing.assert_allclose(a=outgrid, b=expected_grid)
+    assert_grid_allclose(
+        outgrid, expected_grid, gtype="geographic", registration="pixel"
+    )
 
 
 def test_grdcut_fails():
