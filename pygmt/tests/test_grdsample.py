@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 import xarray as xr
 from pygmt import grdsample
-from pygmt.enums import GridRegistration, GridType
+from pygmt.enums import GridRegistration
 from pygmt.exceptions import GMTParameterError
 from pygmt.helpers import GMTTempFile
-from pygmt.helpers.testing import load_static_earth_relief
+from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
 
 
 @pytest.fixture(scope="module", name="grid")
@@ -50,10 +50,7 @@ def fixture_expected_grid():
             [551.75, 666.6875, 958.21875],
             [411.3125, 518.4375, 931.28125],
         ],
-        coords={
-            "lon": [-52, -50, -48],
-            "lat": [-19.5, -18.5, -17.5, -16.5, -15.5],
-        },
+        coords={"lon": [-52, -50, -48], "lat": [-19.5, -18.5, -17.5, -16.5, -15.5]},
         dims=["lat", "lon"],
     )
 
@@ -69,7 +66,9 @@ def test_grdsample_file_out(grid, expected_grid, region, spacing):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        xr.testing.assert_allclose(a=temp_grid, b=expected_grid)
+        assert_grid_allclose(
+            temp_grid, expected_grid, gtype="geographic", registration="pixel"
+        )
 
 
 @pytest.mark.benchmark
@@ -78,12 +77,9 @@ def test_grdsample_dataarray_out(grid, expected_grid, region, spacing):
     Test grdsample with no outgrid set and the spacing is changed.
     """
     result = grdsample(grid=grid, spacing=spacing, region=region, cores=2)
-    # check information of the output grid
-    assert isinstance(result, xr.DataArray)
-    assert result.gmt.gtype is GridType.GEOGRAPHIC
-    assert result.gmt.registration is GridRegistration.PIXEL
-    # check information of the output grid
-    xr.testing.assert_allclose(a=result, b=expected_grid)
+    assert_grid_allclose(
+        result, expected_grid, gtype="geographic", registration="pixel"
+    )
 
 
 def test_grdsample_registration_changes(grid):
