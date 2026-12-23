@@ -9,10 +9,9 @@ import numpy.testing as npt
 import pytest
 import xarray as xr
 from pygmt import grdfill
-from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTParameterError
 from pygmt.helpers import GMTTempFile
-from pygmt.helpers.testing import load_static_earth_relief
+from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
 
 
 @pytest.fixture(scope="module", name="grid")
@@ -63,12 +62,9 @@ def test_grdfill_dataarray_out(grid, expected_grid):
     Test grdfill with a DataArray output.
     """
     result = grdfill(grid=grid, constant_fill=20)
-    # check information of the output grid
-    assert isinstance(result, xr.DataArray)
-    assert result.gmt.gtype is GridType.GEOGRAPHIC
-    assert result.gmt.registration is GridRegistration.PIXEL
-    # check information of the output grid
-    xr.testing.assert_allclose(a=result, b=expected_grid)
+    assert_grid_allclose(
+        result, expected_grid, gtype="geographic", registration="pixel"
+    )
 
 
 def test_grdfill_asymmetric_pad(grid, expected_grid):
@@ -78,13 +74,11 @@ def test_grdfill_asymmetric_pad(grid, expected_grid):
     Regression test for https://github.com/GenericMappingTools/pygmt/issues/1745.
     """
     result = grdfill(grid=grid, constant_fill=20, region=[-55, -50, -24, -16])
-    # check information of the output grid
-    assert isinstance(result, xr.DataArray)
-    assert result.gmt.gtype is GridType.GEOGRAPHIC
-    assert result.gmt.registration is GridRegistration.PIXEL
-    # check information of the output grid
-    xr.testing.assert_allclose(
-        a=result, b=expected_grid.sel(lon=slice(-55, -50), lat=slice(-24, -16))
+    assert_grid_allclose(
+        result,
+        expected_grid.sel(lon=slice(-55, -50), lat=slice(-24, -16)),
+        gtype="geographic",
+        registration="pixel",
     )
 
 
@@ -97,7 +91,9 @@ def test_grdfill_file_out(grid, expected_grid):
         assert result is None  # return value is None
         assert Path(tmpfile.name).stat().st_size > 0  # check that outfile exists
         temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        xr.testing.assert_allclose(a=temp_grid, b=expected_grid)
+        assert_grid_allclose(
+            temp_grid, expected_grid, gtype="geographic", registration="pixel"
+        )
 
 
 def test_grdfill_grid_fill_dataarray(grid):
@@ -124,12 +120,9 @@ def test_grdfill_hole(grid, expected_grid):
     assert -99999 in grid_no_nan
     # Now fill them with a constant value of 20.
     result = grdfill(grid=grid_no_nan, constant_fill=20, hole=-99999)
-
-    # Check information of the output grid
-    assert isinstance(result, xr.DataArray)
-    assert result.gmt.gtype is GridType.GEOGRAPHIC
-    assert result.gmt.registration is GridRegistration.PIXEL
-    xr.testing.assert_allclose(a=result, b=expected_grid)
+    assert_grid_allclose(
+        result, expected_grid, gtype="geographic", registration="pixel"
+    )
 
 
 def test_grdfill_inquire(grid):
