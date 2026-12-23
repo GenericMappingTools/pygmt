@@ -55,7 +55,7 @@ The BibTeX entry for the latest Zenodo archive, i.e., release 0.20.0, of the PyG
                   Uieda, Leonardo and
                   Wessel, Paul},
   title        = {{PyGMT: A Python interface for the Generic Mapping Tools}},
-  month        = nov,
+  month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
   version      = {0.20.0},
