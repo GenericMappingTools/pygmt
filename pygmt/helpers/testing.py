@@ -8,6 +8,7 @@ import string
 from pathlib import Path
 
 import xarray as xr
+from pygmt._typing import PathLike
 from pygmt.exceptions import GMTImageComparisonFailure
 
 
@@ -204,7 +205,7 @@ def skip_if_no(package):
 
 
 def assert_grid_allclose(
-    a: xr.DataArray,
+    a: xr.DataArray | PathLike,
     b: xr.DataArray,
     *,
     rtol: float = 1e-05,
@@ -216,7 +217,7 @@ def assert_grid_allclose(
     Parameters
     ----------
     a
-        The actual grid.
+        The actual grid or a path to a grid file readable by the GMT backend.
     b
         The reference grid, including its GMT grid type and registration.
     rtol
@@ -224,6 +225,8 @@ def assert_grid_allclose(
     atol
         Absolute tolerance.
     """
+    if isinstance(a, PathLike):
+        a = xr.load_dataarray(str(a), engine="gmt", raster_kind="grid")
     xr.testing.assert_allclose(a, b, rtol=rtol, atol=atol)
     assert a.gmt.gtype is b.gmt.gtype  # ruff: ignore[assert]
     assert a.gmt.registration is b.gmt.registration  # ruff: ignore[assert]
