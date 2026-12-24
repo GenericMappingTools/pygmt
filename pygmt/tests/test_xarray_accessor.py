@@ -191,8 +191,8 @@ def test_xarray_accessor_clip(grid):
         coords={"lon": [-52.5, -51.5, -50.5, -49.5], "lat": [-18.5, -17.5, -16.5]},
         dims=["lat", "lon"],
     )
-    expected_clipped_grid.gmt.gtype = GridType.GEOGRAPHIC
-    expected_clipped_grid.gmt.registration = GridRegistration.PIXEL
+    expected_clipped_grid.gmt.gtype = grid.gmt.gtype
+    expected_clipped_grid.gmt.registration = grid.gmt.registration
     assert_grid_allclose(clipped_grid, expected_clipped_grid)
 
 
@@ -212,6 +212,6 @@ def test_xarray_accessor_histeq(grid):
         },
         dims=["lat", "lon"],
     )
-    expected_equalized_grid.gmt.gtype = GridType.GEOGRAPHIC
-    expected_equalized_grid.gmt.registration = GridRegistration.PIXEL
+    expected_equalized_grid.gmt.gtype = grid.gmt.gtype
+    expected_equalized_grid.gmt.registration = grid.gmt.registration
     assert_grid_allclose(equalized_grid, expected_equalized_grid)
