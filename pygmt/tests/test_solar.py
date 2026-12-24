@@ -13,11 +13,16 @@ from pygmt.params import Axis
 
 
 # TODO(GMT>6.6.0): Remove the xfail marker.
+# TODO(GMT>=6.8.0): Replace the old baseline image with the new one.
 @pytest.mark.xfail(
     condition=Version(__gmt_version__) <= Version("6.6.0"),
     reason="Upstream bug fixed in https://github.com/GenericMappingTools/gmt/pull/8938",
 )
-@pytest.mark.mpl_image_compare
+@pytest.mark.mpl_image_compare(
+    filename="test_solar_terminators.png"
+    if Version(__gmt_version__) <= Version("6.7.0")
+    else "test_solar_terminators_6.8.0.png"
+)
 def test_solar_terminators():
     """
     Test passing the solar argument with a time string and no terminator type to confirm
