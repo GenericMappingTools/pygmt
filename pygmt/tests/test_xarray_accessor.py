@@ -11,7 +11,7 @@ from pygmt import which
 from pygmt.datasets import load_earth_relief
 from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTValueError
-from pygmt.helpers.testing import load_static_earth_relief
+from pygmt.helpers.testing import assert_grid_allclose, load_static_earth_relief
 
 _HAS_NETCDF4 = bool(importlib.util.find_spec("netCDF4"))
 
@@ -191,7 +191,9 @@ def test_xarray_accessor_clip(grid):
         coords={"lon": [-52.5, -51.5, -50.5, -49.5], "lat": [-18.5, -17.5, -16.5]},
         dims=["lat", "lon"],
     )
-    xr.testing.assert_allclose(a=clipped_grid, b=expected_clipped_grid)
+    expected_clipped_grid.gmt.gtype = GridType.GEOGRAPHIC
+    expected_clipped_grid.gmt.registration = GridRegistration.PIXEL
+    assert_grid_allclose(clipped_grid, expected_clipped_grid)
 
 
 def test_xarray_accessor_histeq(grid):
@@ -210,4 +212,6 @@ def test_xarray_accessor_histeq(grid):
         },
         dims=["lat", "lon"],
     )
-    xr.testing.assert_allclose(a=equalized_grid, b=expected_equalized_grid)
+    expected_equalized_grid.gmt.gtype = GridType.GEOGRAPHIC
+    expected_equalized_grid.gmt.registration = GridRegistration.PIXEL
+    assert_grid_allclose(equalized_grid, expected_equalized_grid)
