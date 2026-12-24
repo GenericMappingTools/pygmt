@@ -74,11 +74,11 @@ def test_grdfill_asymmetric_pad(grid, expected_grid):
     Regression test for https://github.com/GenericMappingTools/pygmt/issues/1745.
     """
     result = grdfill(grid=grid, constant_fill=20, region=[-55, -50, -24, -16])
-    expected = expected_grid.sel(lon=slice(-55, -50), lat=slice(-24, -16))
+    expected_subset = expected_grid.sel(lon=slice(-55, -50), lat=slice(-24, -16))
     # xarray selections do not retain the GMT accessor metadata.
-    expected.gmt.gtype = expected_grid.gmt.gtype
-    expected.gmt.registration = expected_grid.gmt.registration
-    assert_grid_allclose(result, expected)
+    expected_subset.gmt.gtype = expected_grid.gmt.gtype
+    expected_subset.gmt.registration = expected_grid.gmt.registration
+    assert_grid_allclose(result, expected_subset)
 
 
 def test_grdfill_file_out(grid, expected_grid):
