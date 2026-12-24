@@ -2,8 +2,6 @@
 Test pygmt.grdgradient.
 """
 
-from pathlib import Path
-
 import pytest
 import xarray as xr
 from pygmt import grdgradient
@@ -52,9 +50,7 @@ def test_grdgradient_outgrid(grid, expected_grid):
             grid=grid, outgrid=tmpfile.name, azimuth=10, region=[-53, -49, -20, -17]
         )
         assert result is None  # return value is None
-        assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
-        temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(temp_grid, expected_grid)
+        assert_grid_allclose(tmpfile.name, expected_grid)
 
 
 @pytest.mark.benchmark

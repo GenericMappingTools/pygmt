@@ -156,6 +156,4 @@ def test_regular_grid_with_outgrid_param(dataframe, expected_grid):
             data=data, spacing=1, region=[2, 4, 5, 6], outgrid=tmpfile.name
         )
         assert output is None  # check that output is None since outgrid is set
-        assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
-        grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(grid, expected_grid)
+        assert_grid_allclose(tmpfile.name, expected_grid)

@@ -2,8 +2,6 @@
 Test pygmt.grdlandmask.
 """
 
-from pathlib import Path
-
 import pytest
 import xarray as xr
 from pygmt import grdlandmask
@@ -45,9 +43,7 @@ def test_grdlandmask_outgrid(expected_grid):
     with GMTTempFile(suffix=".nc") as tmpfile:
         result = grdlandmask(outgrid=tmpfile.name, spacing=1, region=[125, 130, 30, 35])
         assert result is None  # return value is None
-        assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
-        temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(temp_grid, expected_grid)
+        assert_grid_allclose(tmpfile.name, expected_grid)
 
 
 @pytest.mark.benchmark

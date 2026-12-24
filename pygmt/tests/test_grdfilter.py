@@ -2,8 +2,6 @@
 Test pygmt.grdfilter.
 """
 
-from pathlib import Path
-
 import numpy as np
 import pytest
 import xarray as xr
@@ -71,9 +69,7 @@ def test_grdfilter_dataarray_in_file_out(grid, expected_grid):
             region=[-53, -49, -20, -17],
         )
         assert result is None  # return value is None
-        assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
-        temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(temp_grid, expected_grid)
+        assert_grid_allclose(tmpfile.name, expected_grid)
 
 
 def test_grdfilter_fails():

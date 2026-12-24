@@ -2,8 +2,6 @@
 Test pygmt.surface.
 """
 
-from pathlib import Path
-
 import pandas as pd
 import pytest
 import xarray as xr
@@ -138,6 +136,4 @@ def test_surface_with_outgrid_param(data, region, spacing, expected_grid):
             verbose="error",  # Suppress warnings for IEEE 754 rounding
         )
         assert output is None  # check that output is None since outgrid is set
-        assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
-        grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(grid, expected_grid)
+        assert_grid_allclose(tmpfile.name, expected_grid)

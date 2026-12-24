@@ -69,9 +69,7 @@ def test_equalize_grid_outgrid_file(grid, expected_grid, region):
             grid=grid, divisions=2, region=region, outgrid=tmpfile.name
         )
         assert result is None  # return value is None
-        assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
-        temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(temp_grid, expected_grid)
+        assert_grid_allclose(tmpfile.name, expected_grid)
 
 
 @pytest.mark.benchmark

@@ -2,8 +2,6 @@
 Test pygmt.xyz2grd.
 """
 
-from pathlib import Path
-
 import numpy as np
 import pytest
 import xarray as xr
@@ -67,9 +65,7 @@ def test_xyz2grd_input_array_file_out(ship_data, expected_grid):
             outgrid=tmpfile.name,
         )
         assert result is None  # return value is None
-        assert Path(tmpfile.name).stat().st_size > 0
-        temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(temp_grid, expected_grid)
+        assert_grid_allclose(tmpfile.name, expected_grid)
 
 
 def test_xyz2grd_missing_region_spacing(ship_data):

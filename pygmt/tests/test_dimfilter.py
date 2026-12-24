@@ -2,8 +2,6 @@
 Test pygmt.dimfilter.
 """
 
-from pathlib import Path
-
 import pytest
 import xarray as xr
 from pygmt import dimfilter
@@ -59,9 +57,7 @@ def test_dimfilter_outgrid(grid, expected_grid):
             region=[-55, -51, -24, -19],
         )
         assert result is None  # return value is None
-        assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
-        temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(temp_grid, expected_grid)
+        assert_grid_allclose(tmpfile.name, expected_grid)
 
 
 @pytest.mark.benchmark

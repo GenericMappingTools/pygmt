@@ -2,8 +2,6 @@
 Test pygmt.grdsample.
 """
 
-from pathlib import Path
-
 import pytest
 import xarray as xr
 from pygmt import grdsample
@@ -67,9 +65,7 @@ def test_grdsample_file_out(grid, expected_grid, region, spacing):
             grid=grid, outgrid=tmpfile.name, spacing=spacing, region=region
         )
         assert result is None  # return value is None
-        assert Path(tmpfile.name).stat().st_size > 0  # check that outgrid exists
-        temp_grid = xr.load_dataarray(tmpfile.name, engine="gmt", raster_kind="grid")
-        assert_grid_allclose(temp_grid, expected_grid)
+        assert_grid_allclose(tmpfile.name, expected_grid)
 
 
 @pytest.mark.benchmark
