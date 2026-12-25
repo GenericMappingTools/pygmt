@@ -108,7 +108,7 @@ fig.show()
 # respectively. Both require creating a colormap via :func:`pygmt.makecpt` first and
 # setting ``cmap=True``. It's also possible to pass the filename (with extension) of a
 # CPT to ``cmap`` previously created and saved, but it is not supported to directly pass
-# a GMT master CPT yet.
+# a GMT master CPT yet (xref: https://github.com/GenericMappingTools/gmt/issues/9314).
 
 fig = pygmt.Figure()
 
