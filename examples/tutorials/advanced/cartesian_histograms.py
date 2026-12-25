@@ -57,7 +57,7 @@ fig.histogram(
         yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
-    # Set the bin width via the "series" parameter based on region
+    # Set the equal bin width. The bin range is determined based on region.
     series=10,
     pen="0.5p,gray30",
 )
