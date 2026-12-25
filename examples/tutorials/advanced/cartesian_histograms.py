@@ -103,12 +103,6 @@ fig.show()
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #
 # The bars can be filled via the ``fill`` parameter with either a color (or a pattern).
-# Besides a constant color, ``fill`` can take two specific arguments, ``"position"`` and
-# ``"value"`` using the mid-coordinate or the value (count or percent) of the bin,
-# respectively. Both require creating a colormap via :func:`pygmt.makecpt` first and
-# setting ``cmap=True``. It's also possible to pass the filename (with extension) of a
-# CPT to ``cmap`` previously created and saved, but it is not supported to directly pass
-# a GMT master CPT yet (xref: https://github.com/GenericMappingTools/gmt/issues/9314).
 
 fig = pygmt.Figure()
 
@@ -123,10 +117,35 @@ fig.histogram(
     data=data1,
     series=10,
     fill="lightbrown",
-    pen="0.5p,gray30",
 )
 
 fig.shift_origin(xshift="w+2c")
+
+fig.histogram(
+    region=[0, 200, 0, 0],
+    projection="X8c",
+    frame=Frame(
+        axes="WStr",
+        xaxis=Axis(annot=20, tick=10),
+        yaxis=Axis(annot=True, label="Counts"),
+    ),
+    data=data1,
+    series=10,
+    fill=Pattern(8),
+    pen="0.5p,gray30",
+)
+fig.show()
+
+
+# %%
+# Besides a constant color, ``fill`` can take two specific arguments, ``"position"`` and
+# ``"value"`` using the mid-coordinate or the value (count or percent) of the bin,
+# respectively. Both require creating a colormap via :func:`pygmt.makecpt` first and
+# setting ``cmap=True``. It's also possible to pass the filename (with extension) of a
+# CPT to ``cmap`` previously created and saved, but it is not supported to directly pass
+# a GMT master CPT yet (xref: https://github.com/GenericMappingTools/gmt/issues/9314).
+
+fig = pygmt.Figure()
 
 pygmt.makecpt(cmap="SCM/batlow", series=[0, 200, 10])
 fig.histogram(
