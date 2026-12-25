@@ -54,7 +54,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
     # Set the bin width via the "series" parameter based on region
