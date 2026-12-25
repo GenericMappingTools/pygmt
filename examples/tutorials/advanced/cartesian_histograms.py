@@ -32,9 +32,7 @@ data2 = rng.normal(loc=mean, scale=stddev * 2, size=42)
 
 # Setting for frame used across the tutorial
 frame = Frame(
-    axes="WStr",
-    xaxis=Axis(annot=20, tick=10),
-    yaxis=Axis(annot=True, label="Counts")
+    axes="WStr", xaxis=Axis(annot=20, tick=10), yaxis=Axis(annot=True, label="Counts")
 )
 
 
