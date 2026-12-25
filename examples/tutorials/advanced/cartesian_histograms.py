@@ -118,7 +118,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
     series=10,
@@ -135,7 +135,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
     series=10,
@@ -154,7 +154,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
     series=10,
@@ -188,7 +188,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
     series=10,
@@ -205,7 +205,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
     series=10,
@@ -235,7 +235,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
     series=10,
@@ -252,7 +252,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
     series=10,
@@ -287,7 +287,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data2,
     series=10,
@@ -390,7 +390,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data2,
     series=10,
@@ -440,7 +440,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
     series=10,
@@ -493,7 +493,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data_merge,
     series=10,
@@ -544,7 +544,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10, grid=10),
-        yaxis=Axis(annot=1, label="Counts"),
+        yaxis=Axis(annot=True, label="Counts"),
     ),
     data=data1,
     series=binwidth,
