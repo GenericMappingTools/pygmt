@@ -30,6 +30,13 @@ stddev = 20
 data1 = rng.normal(loc=mean, scale=stddev, size=42)
 data2 = rng.normal(loc=mean, scale=stddev * 2, size=42)
 
+# Setting for frame used across the tutorial
+frame = Frame(
+    axes="WStr",
+    xaxis=Axis(annot=20, tick=10),
+    yaxis=Axis(annot=True, label="Counts")
+)
+
 
 # %%
 # General set up
@@ -51,11 +58,7 @@ fig.histogram(
     region=[0, 200, 0, 0],
     # Cartesian projection with a width of 8 centimeters
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     # Set the equal bin width. The bin range is determined based on region.
     series=10,
@@ -68,11 +71,7 @@ fig.shift_origin(xshift="w+2c")
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     # Set minimum, maximum and bin with for the bins
     series=[75, 120, 10],
@@ -84,11 +83,7 @@ fig.shift_origin(xshift="w+2c")
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     # Set bin boundaries explicitly
     series=np.array([50, 75, 80, 90, 100, 110, 120, 140, 180]),
@@ -109,11 +104,7 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     fill="lightbrown",
@@ -124,11 +115,7 @@ fig.shift_origin(xshift="w+2c")
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     fill=Pattern(8),
@@ -151,11 +138,7 @@ pygmt.makecpt(cmap="SCM/batlow", series=[0, 200, 10])
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     fill="position",
@@ -170,11 +153,7 @@ pygmt.makecpt(cmap="SCM/batlow", series=[0, 15, 1])
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     fill="value",
@@ -204,11 +183,7 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     fill="lightbrown",
@@ -221,11 +196,7 @@ fig.shift_origin(xshift="w+2c")
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     fill="lightbrown",
@@ -251,11 +222,7 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     fill="lightbrown",
@@ -268,11 +235,7 @@ fig.shift_origin(xshift="w+2c")
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     fill="lightbrown",
@@ -303,11 +266,7 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data2,
     series=10,
     fill="bisque",
@@ -323,11 +282,7 @@ fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
     # Add suffix % (+u)
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=2, tick=1, unit="%", label="Frequency percent"),
-    ),
+    frame=frame,
     data=data2,
     series=10,
     fill="bisque",
@@ -354,11 +309,7 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, len(data1) + 1],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=5, tick=1, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     fill="lightbrown",
@@ -373,11 +324,7 @@ fig.shift_origin(xshift="w+2c")
 fig.histogram(
     region=[0, 200, 0, len(data1) + 1],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=5, tick=1, label="Cumulative counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     # Fill bars with GMT pattern 8, with white background and black foreground.
@@ -406,11 +353,7 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data2,
     series=10,
     fill="bisque",
@@ -456,11 +399,7 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=10,
     fill="lightbrown",
@@ -509,11 +448,7 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data_merge,
     series=10,
     fill="bisque",
@@ -560,11 +495,7 @@ pygmt.config(MAP_GRID_PEN="0.01p,gray60,2_2")
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10, grid=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame,
     data=data1,
     series=binwidth,
     fill="lightbrown",
