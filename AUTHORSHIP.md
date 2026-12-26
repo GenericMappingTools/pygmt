@@ -1,4 +1,4 @@
-# Authorship guidelines for academic papers and software archives
+# PyGMT authorship guidelines
 
 First of all, we are deeply thankful to everyone who has helped to make PyGMT what it
 is today. Our goal for this document is to establish guidelines for giving credit to
@@ -97,3 +97,16 @@ major release that has an associated paper
 (`git shortlog vX.Y.Z..HEAD -sne --group=author --group=trailer:co-authored-by`).
 The order of any author who hasn't made any commits will be decided by all authors. The
 order can also be changed on a case-by-case basis.
+
+## Talks, posters, and workshops
+
+If you are preparing a talk, poster, or workshop about PyGMT, we recommend sharing
+your draft abstract or proposal with the PyGMT Developers before the submission
+deadline. Invite those interested in contributing to review the draft and opt in as
+co-authors. We followed this approach for the [PyGMT talk](doc/presentations.md)
+and the [GMT/PyGMT workshop](https://www.generic-mapping-tools.org/agu24workshop/)
+at AGU24.
+
+Everyone is welcome to teach PyGMT. You can run a tutorial or workshop independently
+of the PyGMT Developers. Please see [Citing PyGMT](doc/citing.md) for guidance on
+crediting the software in your teaching materials.
