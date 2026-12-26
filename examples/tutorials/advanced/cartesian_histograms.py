@@ -175,8 +175,8 @@ fig.show()
 # Bar orientation
 # ~~~~~~~~~~~~~~~
 #
-# By default, a histogram with vertical bars is created. Horizontal bars can be
-# achieved via ``horizontal=True``.
+# By default, a histogram with vertical bars is created. Horizontal bars can be achieved
+# via ``horizontal=True``.
 
 fig = pygmt.Figure()
 
