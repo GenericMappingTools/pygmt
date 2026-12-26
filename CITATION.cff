@@ -36,7 +36,18 @@ authors:
   - given-names: Jiayuan
     family-names: Yao
     affiliation: 'Nanyang Technological University, Singapore'
+  - given-names: Jiayuan
+    family-names: Yao
+    affiliation: 'China University of Geosciences, China'
     orcid: 'https://orcid.org/0000-0001-7036-4238'
+  - given-names: Xingchen
+    family-names: He
+    affiliation: 'Chengdu University of Technology, China'
+    orcid: 'https://orcid.org/0009-0004-7182-2252'
+  - given-names: Liam
+    family-names: Toney
+    affiliation: 'University of Alaska Fairbanks, USA'
+    orcid: 'https://orcid.org/0000-0003-0167-9433'
   - given-names: Jing-Hui
     family-names: Tong
     affiliation: 'National Taiwan Normal University, Taiwan'
