@@ -14,8 +14,8 @@
 
 ### Enhancements
 
-* Support for NumPy arrays with non-native byte order ([#5045](https://github.com/GenericMappingTools/pygmt/pull/5045))
 * **BREAKING**: Figure.coast: Add parameter 'river_lakes' for setting fills of river-lakes separately ([#4376](https://github.com/GenericMappingTools/pygmt/pull/4376))
+* Support for NumPy arrays with non-native byte order ([#5045](https://github.com/GenericMappingTools/pygmt/pull/5045))
 * Figure.colorbar: Add alias 'no_font_scaling' for option '-H' ([#4783](https://github.com/GenericMappingTools/pygmt/pull/4783))
 * Figure.directional_rose: Add parameter 'upright_labels' to force readable labels for rotated projections ([#4867](https://github.com/GenericMappingTools/pygmt/pull/4867))
 * Figure.histogram: Add parameter 'out_range' to handle extreme values ([#4882](https://github.com/GenericMappingTools/pygmt/pull/4882))
@@ -32,7 +32,7 @@
 
 ### Deprecations
 
-* Figure.grdview: Remove deprecated parameters '*pen'/'drapegrid' [Deprecated since v0.18.0] ([#4830](https://github.com/GenericMappingTools/pygmt/pull/4830))
+* Figure.grdview: Remove deprecated parameters 'contourpen'/'facadepen'/'meshpen'/'drapegrid' [Deprecated since v0.18.0] ([#4830](https://github.com/GenericMappingTools/pygmt/pull/4830))
 * Figure.grdcontour: Remove deprecated 'interval' parameter [Deprecated since v0.12.0] ([#4764](https://github.com/GenericMappingTools/pygmt/pull/4764))
 * Figure.histogram: Deprecate parameters 'extreme' and 'annotate' [Will be removed in v0.22.0] ([#4882](https://github.com/GenericMappingTools/pygmt/pull/4882), [#4895](https://github.com/GenericMappingTools/pygmt/pull/4895))
 * Figure.histogram: Remove the deprecated parameter 'barwidth' [Deprecated since 0.18.0] ([#4827](https://github.com/GenericMappingTools/pygmt/pull/4827))
