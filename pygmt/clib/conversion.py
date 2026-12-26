@@ -23,7 +23,7 @@ def _as_native_contiguous_array(
     """
     array = np.ascontiguousarray(data, dtype=dtype)
     if not array.dtype.isnative:
-        array = np.array(array, dtype=array.dtype.newbyteorder("="))
+        array = np.asarray(array, dtype=array.dtype.newbyteorder("="))
     return array
 
 
