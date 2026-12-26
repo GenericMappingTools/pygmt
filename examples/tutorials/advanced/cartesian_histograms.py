@@ -74,7 +74,7 @@ fig.histogram(
     projection="X8c",
     frame=frame,
     data=data1,
-    # Set minimum, maximum and bin with for the bins
+    # Set minimum, maximum, and bin width for the bins
     series=[75, 120, 10],
     pen="0.5p,gray30",
 )
