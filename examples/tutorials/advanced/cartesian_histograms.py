@@ -87,7 +87,7 @@ fig.histogram(
     frame=frame,
     data=data1,
     # Set bin boundaries explicitly
-    series=np.array([50, 75, 80, 90, 100, 110, 120, 140, 180]),
+    series=[50, 75, 80, 90, 100, 110, 120, 140, 180],
     pen="0.5p,gray30",
 )
 
