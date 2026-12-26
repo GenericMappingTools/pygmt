@@ -10,7 +10,8 @@ from unittest.mock import patch
 import pandas as pd
 import pytest
 import xarray as xr
-from pygmt import Figure
+from pygmt import Figure, which
+from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTValueError
 from pygmt.helpers import (
     GMTTempFile,
@@ -21,7 +22,11 @@ from pygmt.helpers import (
     sequence_join,
     unique_name,
 )
-from pygmt.helpers.testing import load_static_earth_relief, skip_if_no
+from pygmt.helpers.testing import (
+    assert_grid_allclose,
+    load_static_earth_relief,
+    skip_if_no,
+)
 from pygmt.params import Axis, Frame
 
 
@@ -36,6 +41,39 @@ def test_load_static_earth_relief():
     assert data.max() == 981
     assert data.median() == 467
     assert isinstance(data, xr.DataArray)
+
+
+@pytest.mark.parametrize("input_type", [xr.DataArray, str, Path])
+def test_assert_grid_allclose(input_type):
+    """
+    Compare a reference grid with an equivalent DataArray or grid file.
+    """
+    expected = load_static_earth_relief()
+    if input_type is xr.DataArray:
+        actual = load_static_earth_relief()
+    else:
+        actual = input_type(which("@static_earth_relief.nc"))
+    assert_grid_allclose(actual, expected)
+
+
+@pytest.mark.parametrize(
+    ("gtype", "registration"),
+    [
+        (GridType.CARTESIAN, GridRegistration.PIXEL),
+        (GridType.GEOGRAPHIC, GridRegistration.GRIDLINE),
+    ],
+    ids=["gtype", "registration"],
+)
+def test_assert_grid_allclose_metadata_mismatch(gtype, registration):
+    """
+    Reject grids that differ only in grid type or registration.
+    """
+    expected = load_static_earth_relief()
+    actual = expected.copy()
+    actual.gmt.gtype = gtype
+    actual.gmt.registration = registration
+    with pytest.raises(AssertionError):
+        assert_grid_allclose(actual, expected)
 
 
 def test_unique_name():
