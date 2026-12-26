@@ -3,6 +3,7 @@ Tests for xarray 'gmt' backend engine.
 """
 
 import importlib.util
+from pathlib import Path
 
 import numpy as np
 import numpy.testing as npt
@@ -11,6 +12,7 @@ import xarray as xr
 from pygmt.enums import GridRegistration, GridType
 from pygmt.exceptions import GMTValueError
 from pygmt.helpers import GMTTempFile
+from pygmt.src import which
 
 _HAS_NETCDF4 = bool(importlib.util.find_spec("netCDF4"))
 
@@ -35,6 +37,21 @@ def test_xarray_backend_load_dataarray():
         assert dataarray.gmt.registration is GridRegistration.PIXEL
         # ensure data array can be saved back to a NetCDF file
         dataarray.to_netcdf(tmpfile.name)
+
+
+def test_xarray_backend_load_dataarray_pathlib():
+    """
+    Ensure that xarray.load_dataarray can read a Path object.
+    """
+    with xr.open_dataarray(
+        Path(which("@static_earth_relief.nc", download="cache")),
+        engine="gmt",
+        raster_kind="grid",
+    ) as da:
+        assert da.sizes == {"lat": 14, "lon": 8}
+        assert da.dtype == "float32"
+        assert da.gmt.gtype is GridType.GEOGRAPHIC
+        assert da.gmt.registration is GridRegistration.PIXEL
 
 
 def test_xarray_backend_gmt_open_nc_grid():

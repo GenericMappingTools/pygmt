@@ -64,6 +64,8 @@ Other official GMT wrappers include:
 
 - [GMT.jl](https://github.com/GenericMappingTools/GMT.jl): A Julia wrapper for GMT.
 - [gmtmex](https://github.com/GenericMappingTools/gmtmex): A Matlab/Octave wrapper for GMT.
+- [i'GMT](https://github.com/GenericMappingTools/InteractiveGMT): A VTK/Qt/Julia graphical
+  user interface to GMT.
 
 ## Funding
 

@@ -145,7 +145,9 @@ class GMTBackendEntrypoint(BackendEntrypoint):
                 kwdict = {"R": region, "T": {"grid": "g", "image": "i"}[raster_kind]}
                 lib.call_module(
                     module="read",
-                    args=[filename_or_obj, voutfile, *build_arg_list(kwdict)],
+                    args=build_arg_list(
+                        kwdict, infile=filename_or_obj, outfile=voutfile
+                    ),
                 )
 
                 raster: xr.DataArray = lib.virtualfile_to_raster(
