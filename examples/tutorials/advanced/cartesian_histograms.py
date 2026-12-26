@@ -272,8 +272,7 @@ fig.histogram(
     series=10,
     fill="bisque",
     pen="0.5p,gray30",
-    # Choose counts via the "histtype" parameter
-    histtype="count",
+    histtype="count",  # Choose counts via the "histtype" parameter
 )
 
 fig.shift_origin(xshift="w+2c")
