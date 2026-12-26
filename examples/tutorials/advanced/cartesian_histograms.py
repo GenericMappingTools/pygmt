@@ -17,18 +17,7 @@ import pygmt
 from pygmt.params import Axis, Frame, Pattern
 
 # %%
-# Generate random data from a normal distribution:
-
-rng = np.random.default_rng(seed=100)
-
-# Mean of distribution
-mean = 100
-# Standard deviation of distribution
-stddev = 20
-
-# Create two data sets
-data1 = rng.normal(loc=mean, scale=stddev, size=42)
-# Create two sample data sets
+# Generate random data from a normal distribution to create two sample data sets
 mean, stddev = 100, 20  # Mean and standard deviation of the distribution
 data1 = rng.normal(loc=mean, scale=stddev, size=42)
 data2 = rng.normal(loc=mean, scale=stddev * 2, size=42)
