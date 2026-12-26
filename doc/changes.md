@@ -54,6 +54,7 @@
 * Figure.region: Ensure the region property always reflects the current plot ([#5024](https://github.com/GenericMappingTools/pygmt/pull/5024), [#5055](https://github.com/GenericMappingTools/pygmt/pull/5055))
 * Figure.directional_rose/Figure.magnetic_rose: Fix compatibility with GMT 6.7.0 ([#4729](https://github.com/GenericMappingTools/pygmt/pull/4729))
 * Figure.grdview: Fix the default z-plane with GMT 6.7.0 ([#4804](https://github.com/GenericMappingTools/pygmt/pull/4804))
+* Figure.histogram: Fix the incorrect x-limits when "series" is set and "region" is not ([#5046](https://github.com/GenericMappingTools/pygmt/pull/5046))
 * Figure.solar: Fix the bug that terminator datetime doesn't support fractional timezone offsets ([#4916](https://github.com/GenericMappingTools/pygmt/pull/4916))
 * Figure.hlines/Figure.vlines: Ensure multiple lines are plotted in the correct panel ([#5031](https://github.com/GenericMappingTools/pygmt/pull/5031))
 * Figure.tilemap/pygmt.datasets.tile_map: Set User-Agent to avoid blocked access to OSM tile server ([#4816](https://github.com/GenericMappingTools/pygmt/pull/4816))
