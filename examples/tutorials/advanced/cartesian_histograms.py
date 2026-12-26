@@ -28,6 +28,9 @@ stddev = 20
 
 # Create two data sets
 data1 = rng.normal(loc=mean, scale=stddev, size=42)
+# Create two sample data sets
+mean, stddev = 100, 20  # Mean and standard deviation of the distribution
+data1 = rng.normal(loc=mean, scale=stddev, size=42)
 data2 = rng.normal(loc=mean, scale=stddev * 2, size=42)
 
 # Setting for frame used across the tutorial
