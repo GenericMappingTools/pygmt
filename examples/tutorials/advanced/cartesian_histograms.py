@@ -214,8 +214,8 @@ fig.show()
 # Stair-steps
 # ~~~~~~~~~~~
 #
-# A stair-step diagram can be created by setting ``stairs=True``. Then only the
-# outer outlines of the bars are drawn, and no internal bars are visible.
+# A stair-step diagram can be created by setting ``stairs=True``. Then only the outer
+# outlines of the bars are drawn, and no internal bars are visible.
 
 fig = pygmt.Figure()
 
