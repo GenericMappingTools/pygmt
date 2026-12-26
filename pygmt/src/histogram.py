@@ -3,11 +3,13 @@ Histogram - Calculate and plot histograms.
 """
 
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Literal
 
+from packaging.version import Version
 from pygmt._typing import PathLike, TableLike
 from pygmt.alias import Alias, AliasSystem, _to_string
-from pygmt.clib import Session
+from pygmt.clib import Session, __gmt_version__
 from pygmt.exceptions import GMTParameterError, GMTTypeError
 from pygmt.helpers import (
     build_arg_list,
@@ -19,6 +21,7 @@ from pygmt.helpers import (
     use_alias,
 )
 from pygmt.params import Axis, Frame, Pattern
+from pygmt.src import info
 from pygmt.src._common import _parse_series
 
 __doctest_skip__ = ["histogram"]
@@ -189,7 +192,7 @@ def _alias_option_N(  # ruff: ignore[non-lowercase-function-name]
 @deprecate_parameter("extreme", "out_range", "0.20.0", remove_version="0.22.0")
 @deprecate_parameter("annotate", "annot", "0.20.0", remove_version="0.22.0")
 @use_alias(b="binary", d="nodata", e="find", h="header", l="label", w="wrap")
-def histogram(
+def histogram(  # ruff: ignore[too-many-branches]
     self,
     data: PathLike | TableLike,
     weights: bool | Sequence[float] = False,
@@ -491,15 +494,39 @@ def histogram(
     if weights is not False:
         aliasdict["Z"] = f"{aliasdict.get('Z', '')}+w"
 
+    _series = _parse_series(series)
+    # TODO(GMT>6.7.0): Remove this workaround for GMT issue #9330.
+    if Version(__gmt_version__) <= Version("6.7.0") and _series is not None:
+        # Check if region is set or was set previously.
+        _auto_region = aliasdict.get("R") is None and self.region is None
+        _min_max_inc = isinstance(_series, str) and _series.count("/") == 2
+
+        # Workaround for upstream bug that -Tmin/max/inc is ignored when -R was/is set.
+        if _min_max_inc and not _auto_region:
+            with Session() as lib, lib.virtualfile_out(kind="dataset") as vouttbl:
+                lib.call_module(
+                    module="math", args=[f"-T{_series}", "-o0", "T", "=", vouttbl]
+                )
+                _series = lib.virtualfile_to_dataset(
+                    vfname=vouttbl, output_type="numpy"
+                )[:, 0]
+        # Workaround for upstream bug that x-limits are incorrectly determined from the
+        # input data when -T<file> is given and -R is/was not set.
+        # PyGMT uses virtual files for a series of values, so it's also affected.
+        if _auto_region:
+            if is_nonstr_iter(_series):
+                aliasdict["R"] = f"{min(_series)}/{max(_series)}/0/0"
+            elif Path(_series).is_file():  # type: ignore[arg-type]
+                _xmin, _xmax = info(_series, per_column=True, incols=0)
+                aliasdict["R"] = f"{_xmin}/{_xmax}/0/0"
+
     self._activate_figure()
     with Session() as lib:
         vfargs = {"x": data, "y": weights} if _weight_is_array else {"data": data}
         with (
             lib.virtualfile_in(check_kind="vector", **vfargs) as vintbl,
             lib.virtualfile_in(
-                check_kind="vector",
-                data=_parse_series(series),
-                required=False,
+                check_kind="vector", data=_series, required=False
             ) as vseries,
         ):
             aliasdict["T"] = vseries

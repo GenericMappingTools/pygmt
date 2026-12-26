@@ -84,6 +84,30 @@ def test_histogram_series_nparray(data):
     return fig
 
 
+@pytest.mark.mpl_image_compare(filename="test_histogram_series_region.png")
+@pytest.mark.parametrize(
+    "series",
+    [[2, 6, 1], "2/6/1", (2, 3, 4, 5, 6), "series.txt"],
+    ids=["minmax", "string", "tuple", "file"],
+)
+def test_histogram_series_region(data, series, tmp_path):
+    """
+    Test that the x-limits are correct when "region" is set or not.
+
+    See https://github.com/GenericMappingTools/gmt/issues/9330.
+    """
+    if series == "series.txt":  # series is given via a file.
+        series = tmp_path / "series.txt"
+        series.write_text("2\n3\n4\n5\n6\n")
+
+    fig = Figure()
+    kwargs = {"projection": "X5c/5c", "series": series, "frame": True, "fill": "green"}
+    fig.histogram(data=data, **kwargs)
+    fig.shift_origin(xshift="w+2c")
+    fig.histogram(data=data, region=[0, 8, 0, 0], **kwargs)
+    return fig
+
+
 def test_histogram_baroffset(data):
     """
     Test passing bar_offset requires bar_width.
