@@ -98,7 +98,7 @@ fig.show()
 # Bar fill: ``fill`` and ``cmap`` parameters
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #
-# The bars can be filled via the ``fill`` parameter with either a color (or a pattern).
+# The bars can be filled via the ``fill`` parameter with either a color or a pattern.
 
 fig = pygmt.Figure()
 
