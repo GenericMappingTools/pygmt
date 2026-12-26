@@ -17,7 +17,7 @@ import pygmt
 from pygmt.params import Axis, Frame, Pattern
 
 # %%
-# Generate random data from a normal distribution:
+# Generate random data from a normal distribution
 rng = np.random.default_rng(seed=100)
 
 # Create two sample data sets
