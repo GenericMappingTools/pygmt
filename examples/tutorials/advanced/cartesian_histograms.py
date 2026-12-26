@@ -288,7 +288,6 @@ fig.histogram(
     fill="bisque",
     pen="0.5p,gray30",
     histtype="percent",  # Choose percentages via the "histtype" parameter
-
 )
 
 fig.show()
