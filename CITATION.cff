@@ -29,14 +29,18 @@ authors:
     family-names: Jones
     affiliation: 'University of Hawaiʻi at Mānoa, USA'
     orcid: 'https://orcid.org/0000-0003-0180-8928'
+  - given-names: Jiayuan
+    family-names: Yao
+    affiliation: 'China University of Geosciences, China'
+    orcid: 'https://orcid.org/0000-0001-7036-4238'
+  - given-names: Xingchen
+    family-names: He
+    affiliation: 'Chengdu University of Technology, China'
+    orcid: 'https://orcid.org/0009-0004-7182-2252'
   - given-names: Liam
     family-names: Toney
     affiliation: 'University of Alaska Fairbanks, USA'
     orcid: 'https://orcid.org/0000-0003-0167-9433'
-  - given-names: Jiayuan
-    family-names: Yao
-    affiliation: 'Nanyang Technological University, Singapore'
-    orcid: 'https://orcid.org/0000-0001-7036-4238'
   - given-names: Jing-Hui
     family-names: Tong
     affiliation: 'National Taiwan Normal University, Taiwan'
@@ -69,10 +73,6 @@ authors:
     family-names: Quinn
     affiliation: 'University College London, United Kingdom'
     orcid: 'https://orcid.org/0000-0002-0268-7032'
-  - given-names: Xingchen
-    family-names: He
-    affiliation: 'Chengdu University of Technology, China'
-    orcid: 'https://orcid.org/0009-0004-7182-2252'
   - given-names: Leonardo
     family-names: Uieda
     affiliation: 'Universidade de São Paulo, Brazil'
@@ -83,11 +83,11 @@ authors:
     orcid: 'https://orcid.org/0000-0001-5708-7336'
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.19398871
+    value: 10.5281/zenodo.24271916
 repository-code: 'https://github.com/GenericMappingTools/pygmt'
 license: BSD-3-Clause
-version: 0.19.0
-date-released: '2026-07-07'
+version: 0.20.0
+date-released: '2026-11-22'
 preferred-citation:
   type: article
   authors:
