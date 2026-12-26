@@ -14,7 +14,7 @@ from typing import TextIO
 
 from packaging.requirements import Requirement
 from packaging.version import Version
-from pygmt.clib import Session, __gmt_version__, required_gmt_version
+from pygmt.clib import Session, __gmt_version__, _gmt_version_is, required_gmt_version
 
 # Get semantic version through setuptools-scm, in one of the following forms:
 # - <major>.<minor>.<micro> (e.g., 0.1.2)
@@ -102,7 +102,7 @@ def _check_ghostscript_version(gs_version: str | None) -> str | None:
                 f"Ghostscript {gs_version} has known bugs. "
                 "Please consider upgrading to Ghostscript 10.02 or later."
             )
-        case v if v >= Version("10.02") and Version(__gmt_version__) < Version("6.5.0"):
+        case v if v >= Version("10.02") and _gmt_version_is("<6.5.0"):
             return (
                 f"GMT {__gmt_version__} doesn't support Ghostscript {gs_version}. "
                 "Please consider upgrading to GMT>=6.5.0 or downgrading to Ghostscript "

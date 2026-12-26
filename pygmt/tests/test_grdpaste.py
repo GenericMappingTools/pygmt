@@ -4,9 +4,8 @@ Test pygmt.grdpaste.
 
 import pytest
 import xarray as xr
-from packaging.version import Version
 from pygmt import grdcut, grdpaste
-from pygmt.clib import __gmt_version__
+from pygmt.clib import _gmt_version_is
 from pygmt.exceptions import GMTTypeError
 from pygmt.helpers import GMTTempFile
 from pygmt.helpers.testing import load_static_earth_relief
@@ -77,7 +76,7 @@ def test_grdpaste_file_in_xarray_out(grid):
 
 # TODO(GMT>6.6.0): Remove the xfail marker.
 @pytest.mark.xfail(
-    condition=Version(__gmt_version__) <= Version("6.6.0"),
+    condition=_gmt_version_is("<=6.6.0"),
     reason="Upstream bug fixed in https://github.com/GenericMappingTools/gmt/pull/8901",
 )
 def test_grdpaste(grid_top, grid_bottom):
@@ -98,7 +97,7 @@ def test_grdpaste(grid_top, grid_bottom):
 
 # TODO(GMT>6.6.0): Remove the xfail marker.
 @pytest.mark.xfail(
-    condition=Version(__gmt_version__) <= Version("6.6.0"),
+    condition=_gmt_version_is("<=6.6.0"),
     reason="Upstream bug fixed in https://github.com/GenericMappingTools/gmt/pull/8901",
 )
 def test_grdpaste_outgrid(grid_top, grid_bottom):
