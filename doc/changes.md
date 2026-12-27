@@ -54,7 +54,7 @@
 * Figure.region: Ensure the region property always reflects the current plot ([#5024](https://github.com/GenericMappingTools/pygmt/pull/5024), [#5055](https://github.com/GenericMappingTools/pygmt/pull/5055))
 * Figure.directional_rose/Figure.magnetic_rose: Fix compatibility with GMT 6.7.0 ([#4729](https://github.com/GenericMappingTools/pygmt/pull/4729))
 * Figure.grdview: Fix the default z-plane with GMT 6.7.0 ([#4804](https://github.com/GenericMappingTools/pygmt/pull/4804))
-* Figure.histogram: Fix the incorrect x-limits when "series" is set and "region" is not ([#5046](https://github.com/GenericMappingTools/pygmt/pull/5046))
+* Figure.histogram: Fix the incorrect x-limits when 'series' is set and 'region' is not ([#5046](https://github.com/GenericMappingTools/pygmt/pull/5046))
 * Figure.solar: Fix the bug that terminator datetime doesn't support fractional timezone offsets ([#4916](https://github.com/GenericMappingTools/pygmt/pull/4916))
 * Figure.hlines/Figure.vlines: Ensure multiple lines are plotted in the correct panel ([#5031](https://github.com/GenericMappingTools/pygmt/pull/5031))
 * Figure.tilemap/pygmt.datasets.tile_map: Set User-Agent to avoid blocked access to OSM tile server ([#4816](https://github.com/GenericMappingTools/pygmt/pull/4816))
@@ -62,14 +62,14 @@
 * pygmt.project: Fix the bug that passing x/y/z is not allowed ([#4866](https://github.com/GenericMappingTools/pygmt/pull/4866))
 * pygmt.sphdistance: Allow precomputed Voronoi polygons without an input data- ([#4987](https://github.com/GenericMappingTools/pygmt/pull/4987)⁠)
 * dataarray_to_matrix: Fix region bounds for pixel-registered region bounds with descending coords ([#5007](https://github.com/GenericMappingTools/pygmt/pull/5007))
-* xarray.load_dataarray: Fix the support for pathlib objects using the "gmt" engine ([#5053](https://github.com/GenericMappingTools/pygmt/pull/5053))
+* xarray.load_dataarray: Fix the support for pathlib objects using the 'gmt' engine ([#5053](https://github.com/GenericMappingTools/pygmt/pull/5053))
 
 ### Documentation
 
 * Document supported plot and distance units ([#4359](https://github.com/GenericMappingTools/pygmt/pull/4359))
 * Add blockmedian and surface gallery example ([#4771](https://github.com/GenericMappingTools/pygmt/pull/4771))
-* Demonstrate parameter 'straight_line' in tutorial "Plotting lines" ([#4971](https://github.com/GenericMappingTools/pygmt/pull/4971))
-* Improve tutorial "Cartesian histograms" ([#4965](https://github.com/GenericMappingTools/pygmt/pull/4965))
+* Demonstrate parameter 'straight_line' in tutorial 'Plotting lines' ([#4971](https://github.com/GenericMappingTools/pygmt/pull/4971))
+* Improve tutorial 'Cartesian histograms' ([#4965](https://github.com/GenericMappingTools/pygmt/pull/4965))
 * Document the supported array dtypes ([#3582](https://github.com/GenericMappingTools/pygmt/pull/3582))
 * Figuer.ternary: Add an inline example ([#4931](https://github.com/GenericMappingTools/pygmt/pull/4931))
 * Figure.contour: Add an inline example ([#4934](https://github.com/GenericMappingTools/pygmt/pull/4934))
