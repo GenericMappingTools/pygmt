@@ -240,20 +240,23 @@ def test_info_dict():
 
 def test_fails_for_wrong_version(monkeypatch):
     """
-    Make sure that importing clib raise an exception if GMT is too old.
+    Check that importing clib raises an exception if GMT is too old.
     """
-    with monkeypatch.context() as mpatch:
-        # Make sure the current GMT major version is 6.
-        assert clib.__gmt_version__.split(".")[0] == "6"
+    original_version = clib.__gmt_version__
+    assert original_version.split(".")[0] == "6"
 
-        # Monkeypatch the version string returned by pygmt.clib.loading.get_gmt_version.
-        mpatch.setattr(clib.loading, "get_gmt_version", lambda libgmt: "5.4.3")  # ruff: ignore[unused-lambda-parameter]
+    try:
+        with monkeypatch.context() as mpatch:
+            mpatch.setattr(clib.loading, "get_gmt_version", lambda _libgmt: "5.4.3")
+            importlib.reload(clib.session)
+            assert clib.session.__gmt_version__ == "5.4.3"
 
-        # Reload clib.session and check the __gmt_version__ string.
+            with pytest.raises(GMTVersionError):
+                importlib.reload(clib)
+            assert clib.__gmt_version__ == "5.4.3"
+    finally:
+        # Both modules cache the GMT version at import time.
         importlib.reload(clib.session)
-        assert clib.session.__gmt_version__ == "5.4.3"
+        importlib.reload(clib)
 
-        # Should raise an exception when pygmt.clib is loaded/reloaded.
-        with pytest.raises(GMTVersionError):
-            importlib.reload(clib)
-        assert clib.__gmt_version__ == "5.4.3"  # Make sure it's still the old version
+    assert clib.session.__gmt_version__ == clib.__gmt_version__ == original_version
