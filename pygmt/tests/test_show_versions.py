@@ -43,7 +43,7 @@ def test_show_versions_ghostscript_warnings(gs_version, gmt_version):
     Check that pygmt.show_versions reports warnings for GMT-Ghostscript incompatibility.
     """
     with (
-        patch("pygmt._show_versions.__gmt_version__", gmt_version),
+        patch("pygmt.clib.__gmt_version__", gmt_version),
         patch("pygmt._show_versions._get_ghostscript_version", return_value=gs_version),
     ):
         buf = io.StringIO()
