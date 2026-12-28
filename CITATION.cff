@@ -87,7 +87,7 @@ identifiers:
 repository-code: 'https://github.com/GenericMappingTools/pygmt'
 license: BSD-3-Clause
 version: 0.20.0
-date-released: '2026-11-22'
+date-released: '2026-12-31'
 preferred-citation:
   type: article
   authors:

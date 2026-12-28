@@ -1,6 +1,6 @@
 # Changelog
 
-## Release v0.20.0 (2026/11/22)
+## Release v0.20.0 (2026/12/31)
 
 [![Digital Object Identifier for PyGMT v0.20.0](https://img.shields.io/badge/DOI-10.5281/zenodo.24271916-blue)](https://doi.org/10.5281/zenodo.24271916)
 
