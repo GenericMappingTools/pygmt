@@ -33,7 +33,7 @@ permissions: {}
 
 jobs:
   test_gmt_dev:
-    name: ${{ matrix.os }} - GMT ${{ matrix.gmt_git_ref }}
+    name: ${{ matrix.os }} - GMT ${{ matrix.gmt_git_ref }}${{ matrix.suffix }}
     runs-on: ${{ matrix.os }}
     environment:
       name: pr-tests
@@ -44,6 +44,12 @@ jobs:
       matrix:
         os: [ubuntu-26.04, ubuntu-26.04-arm, macos-26, windows-2025]
         gmt_git_ref: [master]
+        lapack: [liblapack]
+        include:
+          - os: ubuntu-26.04
+            gmt_git_ref: "6.7.0"
+            lapack: "liblapack=*=*mkl"
+            suffix: "-MKL"
     timeout-minutes: 30
     defaults:
       run:
@@ -68,7 +74,7 @@ jobs:
           environment-name: pygmt
           cache-environment: true
           # environment cache is persistent for one week.
-          cache-environment-key: micromamba-environment-${{ steps.date.outputs.date }}
+          cache-environment-key: micromamba-environment-${{ steps.date.outputs.date }}${{ matrix.suffix }}
           create-args: >-
             python=3.15
             cmake
@@ -82,7 +88,7 @@ jobs:
             libblas
             libcblas
             libgdal
-            liblapack
+            ${{ matrix.lapack }}
             libnetcdf
             pcre
             zlib
@@ -175,5 +181,5 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: ${{ failure() }}
         with:
-          name: artifact-${{ matrix.os }}-GMT-${{ matrix.gmt_git_ref }}
+          name: artifact-${{ matrix.os }}-GMT-${{ matrix.gmt_git_ref }}${{ matrix.suffix }}
           path: tmp-test-dir-with-unique-name
