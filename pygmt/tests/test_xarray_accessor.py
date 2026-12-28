@@ -211,3 +211,35 @@ def test_xarray_accessor_histeq(grid):
         dims=["lat", "lon"],
     )
     xr.testing.assert_allclose(a=equalized_grid, b=expected_equalized_grid)
+
+
+@pytest.mark.parametrize(
+    "grdinfo_output",
+    [
+        "",
+        "0",
+        "not_an_int another_str",
+        "0 1 2 3 1 99",
+        "0 1 2 3 99 1",
+    ],
+)
+def test_xarray_accessor_fallback_on_unparsable_grdinfo(
+    tmp_path, monkeypatch, grdinfo_output
+):
+    """
+    Check that the accessor falls back to the default gridline registration and
+    Cartesian grid type without raising UnboundLocalError or partially updating state
+    when grdinfo output cannot be parsed into valid enum values.
+    """
+    source_file = tmp_path / "dummy.nc"
+    source_file.write_bytes(b"")
+
+    monkeypatch.setattr(
+        "pygmt.xarray.accessor.grdinfo", lambda *_args, **_kwargs: grdinfo_output
+    )
+
+    grid = xr.DataArray(data=[[0.1, 0.2], [0.3, 0.4]])
+    grid.encoding["source"] = str(source_file)
+
+    assert grid.gmt.registration is GridRegistration.GRIDLINE
+    assert grid.gmt.gtype is GridType.CARTESIAN
