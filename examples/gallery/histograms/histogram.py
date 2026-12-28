@@ -26,7 +26,6 @@ fig.histogram(
         axes="WSne",
         title="Histogram",
         fill="lightgray",
-        xaxis=Axis(label="Elevation (m)"),
         yaxis=Axis(label="Counts"),
     ),
     series=5,  # Generate equal-width bins with bin width of 5
