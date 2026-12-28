@@ -5,7 +5,9 @@ The pygmt.clib.Session class wraps the GMT C shared library (libgmt) with a Pyth
 interface. Access to the C library is done through ctypes.
 """
 
-from packaging.specifiers import SpecifierSet
+from typing.abc import Iterable
+
+from packaging.specifiers import Specifier, SpecifierSet
 from packaging.version import Version
 from pygmt.clib.session import Session, __gmt_version__
 from pygmt.exceptions import GMTVersionError

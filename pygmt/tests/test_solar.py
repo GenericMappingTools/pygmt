@@ -19,7 +19,7 @@ from pygmt.params import Axis
 )
 @pytest.mark.mpl_image_compare(
     filename="test_solar_terminators.png"
-    if Version(__gmt_version__) <= Version("6.7.0")
+    if _gmt_version_is("<=6.7.0")
     else "test_solar_terminators_6.8.0.png"
 )
 def test_solar_terminators():
