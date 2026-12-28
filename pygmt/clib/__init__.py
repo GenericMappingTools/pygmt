@@ -13,7 +13,7 @@ from pygmt.exceptions import GMTVersionError
 required_gmt_version = "6.5.0"
 
 
-def _gmt_version_is(specifier: str) -> bool:
+def _gmt_version_is(specifiers: str | Iterable[Specifier | str]) -> bool:
     """
     Check if the GMT version matches a version specifier.
 
@@ -37,7 +37,7 @@ def _gmt_version_is(specifier: str) -> bool:
     >>> _gmt_version_is("<6.5.0")
     False
     """
-    return Version(__gmt_version__) in SpecifierSet(specifier)
+    return Version(__gmt_version__) in SpecifierSet(specifiers)
 
 
 # Check if the GMT version is older than the required version.
