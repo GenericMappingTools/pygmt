@@ -497,7 +497,7 @@ fig.histogram(
     bar_offset=binwidth / 4,
     label="data2",
     # Plot frame again to cover the bottom outlines of the bars of the second histogram
-	frame=0,
+    frame=0,
 )
 
 fig.legend()
