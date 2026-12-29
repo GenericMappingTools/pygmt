@@ -273,7 +273,6 @@ fig.shift_origin(xshift="w+2c")
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    # Add suffix % (+u)
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
