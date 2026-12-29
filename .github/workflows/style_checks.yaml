@@ -45,13 +45,12 @@ jobs:
 
       - name: Ensure example scripts have at least one code block separator
         run: |
-          git ls-files 'examples/**/*.py' | xargs grep --files-without-match '# %%' > output.txt
-          nfiles=$(wc --lines output.txt | awk '{print $1}')
-          if [[ $nfiles > 0 ]]; then
+          git grep -L '# %%' -- 'examples/**/*.py' > output.txt || test "$?" -eq 1
+          if [[ -s output.txt ]]; then
             echo "Code block separator '# %%' is required in following example files:"
             cat output.txt
             rm output.txt
-            exit $nfiles
+            exit 1
           fi
 
       - name: Ensure hyphens are not used in names of directories and files
@@ -77,11 +76,10 @@ jobs:
 
       - name: Ensure "Examples" instead of "Example" is used as the docstring heading
         run: |
-          git ls-files '*.py' | xargs grep --line-number -E '^\s*Example\s*$' > output.txt || true
-          nlines=$(wc --lines output.txt | awk '{print $1}')
-          if [[ $nlines > 0 ]]; then
+          git grep -nE '^[[:space:]]*Example[[:space:]]*$' -- '*.py' > output.txt || test "$?" -eq 1
+          if [[ -s output.txt ]]; then
             echo "Use 'Examples' instead of 'Example' as the docstring heading in following lines:"
             cat output.txt
             rm output.txt
-            exit $nlines
+            exit 1
           fi
