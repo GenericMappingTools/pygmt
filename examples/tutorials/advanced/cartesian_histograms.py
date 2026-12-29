@@ -401,7 +401,8 @@ fig.histogram(
 )
 
 # Create histogram for data2
-# It is plotted on top of the histogram for data1
+# It is plotted on top of the histogram for data1, and filled with color "bisque" using
+# a transparency of 50% ("@50").
 fig.histogram(
     data=data2,
     series=10,
