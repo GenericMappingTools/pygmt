@@ -507,7 +507,6 @@ fig.histogram(
     bar_width=bar_width,
     bar_offset=bar_offset,
     label="data2",
-    # Plot frame again to cover the bottom outlines of the bars of the second histogram
     frame=0,
 )
 
