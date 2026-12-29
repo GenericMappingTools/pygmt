@@ -477,8 +477,8 @@ fig.show()
 
 # Width used for binning the data
 bin_width = 10
-# Calculate the bar width in respect to the bin width, here for two data sets half
-# of the bin width
+# Calculate the bar width in respect to the bin width, here for two data sets half of the
+# bin width
 bar_width = bin_width / 2
 # Offset the bars to align each bar with the left limit of the corresponding bin
 bar_offset = bin_width / 4
