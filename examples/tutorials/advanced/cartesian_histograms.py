@@ -465,7 +465,10 @@ fig.show()
 # - Difficult to see the variations of the single data sets
 
 # Width used for binning the data
-binwidth = 10
+bin_width = 10
+# Set the bar width and offset with respect to the bin width.
+bar_width = bin_width / 2
+bar_offset = bin_width / 4
 
 fig = pygmt.Figure()
 pygmt.config(MAP_GRID_PEN="0.01p,gray60,2_2")
@@ -476,25 +479,25 @@ fig.histogram(
     projection="X8c",
     frame=frame,
     data=data1,
-    series=binwidth,
+    series=bin_width,
     fill="lightbrown",
     pen="0.5p,gray30",
     # Calculate the bar width in respect to the bin width, here for two data sets half
     # of the bin width
-    bar_width=binwidth / 2,
+    bar_width=bar_width,
     # Offset the bars to align each bar with the left limit of the corresponding bin
-    bar_offset=-binwidth / 4,
+    bar_offset=-bar_offset,
     label="data1",
 )
 
 # Create histogram for data2
 fig.histogram(
     data=data2,
-    series=binwidth,
+    series=bin_width,
     fill="bisque",
     pen="0.5p,gray30",
-    bar_width=binwidth / 2,
-    bar_offset=binwidth / 4,
+    bar_width=bar_width,
+    bar_offset=bar_offset,
     label="data2",
     # Plot frame again to cover the bottom outlines of the bars of the second histogram
     frame=0,
