@@ -956,7 +956,13 @@ class Session:
         # 1-D arrays can be numeric or text, 2-D arrays can only be numeric.
         valid_dtypes = DTYPES if ndim == 1 else DTYPES_NUMERIC
         if (dtype := array.dtype.type) not in valid_dtypes:
-            raise GMTTypeError(dtype)
+            raise GMTTypeError(
+                dtype,
+                reason=(
+                    "Please cast the input to a supported dtype. "
+                    "See https://www.pygmt.org/latest/techref/array_dtypes.html."
+                ),
+            )
         if dtype in DTYPES_NUMERIC and not array.dtype.isnative:
             raise GMTValueError(
                 array.dtype, reason="Numeric arrays must use native byte order."
