@@ -492,7 +492,6 @@ fig.histogram(
     data=data1,
     series=bin_width,
     fill="lightbrown",
-    pen="0.5p,gray30",
     # Calculate the bar width in respect to the bin width, here for two data sets half
     # of the bin width
     bar_width=bar_width,
@@ -506,7 +505,6 @@ fig.histogram(
     data=data2,
     series=bin_width,
     fill="bisque",
-    pen="0.5p,gray30",
     bar_width=bar_width,
     bar_offset=bar_offset,
     label="data2",
