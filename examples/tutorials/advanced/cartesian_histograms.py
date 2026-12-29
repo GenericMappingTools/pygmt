@@ -406,7 +406,6 @@ fig.histogram(
 fig.histogram(
     data=data2,
     series=10,
-    # Fill bars with color "bisque", use a transparency of 50% ("@50")
     fill="bisque@50",
     pen="0.5p,gray30",
     label="data2",
