@@ -240,7 +240,7 @@ def test_info_dict():
 
 def test_fails_for_wrong_version(monkeypatch):
     """
-    Check that importing clib raises an exception if GMT is too old.
+    Check that importing clib raises an exception if a too low GMT version is installed.
     """
     original_version = clib.__gmt_version__
     assert original_version.split(".")[0] == "6"
