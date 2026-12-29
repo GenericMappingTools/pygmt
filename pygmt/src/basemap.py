@@ -67,7 +67,6 @@ def basemap(
     Parameters
     ----------
     $projection
-        *Required if this is the first plot command.*
     $region
         *Required if this is the first plot command.*
     $frame
@@ -130,11 +129,28 @@ def basemap(
 
     Examples
     --------
-    Plot a basic map with a specified region, projection, and frame settings.
+    Plot a basic map with a specified region, projection, and default frame settings.
 
     >>> import pygmt
     >>> fig = pygmt.Figure()
     >>> fig.basemap(region="g", projection="H15c", frame=True)
+    >>> fig.show()
+
+    Create a Cartesian plot, with customized frame settings via the
+    :class:`pygmt.params.Frame` and :class:`pygmt.params.Axis` classes.
+
+    >>> from pygmt.params import Axis, Frame
+    >>> fig = pygmt.Figure()
+    >>> fig.basemap(
+    ...     region=[0, 10, 0, 100],
+    ...     projection="X10c/6c",
+    ...     frame=Frame(
+    ...         axes="WSen",
+    ...         title="Cartesian plot",
+    ...         xaxis=Axis(annot=2, tick=1, label="Distance (km)"),
+    ...         yaxis=Axis(annot=20, tick=10, label="Elevation (m)"),
+    ...     ),
+    ... )
     >>> fig.show()
     """
     for name, value, recommendation in (
