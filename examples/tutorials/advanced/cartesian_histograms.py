@@ -274,7 +274,11 @@ fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
     # Add suffix % (+u)
-    frame=frame,
+    frame=Frame(
+        axes="WStr",
+        xaxis=Axis(annot=20, tick=10),
+        yaxis=Axis(annot=2, tick=1, unit="%", label="Frequency percent"),
+    ),
     data=data2,
     series=10,
     fill="bisque",
