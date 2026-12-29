@@ -236,7 +236,7 @@ def load_tile_map(
             if crs != _source_crs:
                 dataarray = dataarray.rio.reproject(dst_crs=crs)
 
-        if len(regions) > 1:
+        if len(regions) > 1 or longitude_offset != 0.0:
             # Remove tile padding before joining the two sides of the antimeridian.
             dataarray = dataarray.sel(x=slice(region_west, region_east))
             dataarray = dataarray.assign_coords(x=dataarray.x + longitude_offset)
