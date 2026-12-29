@@ -508,7 +508,6 @@ fig.histogram(
     label="data2",
 )
 
-# Add legend
 fig.legend()
 
 fig.show()
