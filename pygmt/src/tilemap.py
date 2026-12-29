@@ -72,6 +72,8 @@ def tilemap(
         The bounding box of the map in the form of a list [*xmin*, *xmax*, *ymin*,
         *ymax*]. These coordinates should be in longitude/latitude if ``lonlat=True`` or
         Spherical Mercator (EPSG:3857) if ``lonlat=False``.
+        With ``lonlat=True``, longitudes may also range from 0° to 360° (e.g.,
+        ``[120, 190, -48, -9]`` to cross the dateline).
     zoom
         Level of detail. Higher levels (e.g. ``22``) mean a zoom level closer to the
         Earth's surface, with more tiles covering a smaller geographical area and thus
