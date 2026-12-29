@@ -477,8 +477,10 @@ fig.show()
 
 # Width used for binning the data
 bin_width = 10
-# Set the bar width and offset with respect to the bin width.
+# Calculate the bar width in respect to the bin width, here for two data sets half
+# of the bin width
 bar_width = bin_width / 2
+# Offset the bars to align each bar with the left limit of the corresponding bin
 bar_offset = bin_width / 4
 
 fig = pygmt.Figure()
@@ -492,10 +494,7 @@ fig.histogram(
     data=data1,
     series=bin_width,
     fill="lightbrown",
-    # Calculate the bar width in respect to the bin width, here for two data sets half
-    # of the bin width
     bar_width=bar_width,
-    # Offset the bars to align each bar with the left limit of the corresponding bin
     bar_offset=-bar_offset,
     label="data1",
 )
