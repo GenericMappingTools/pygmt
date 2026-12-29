@@ -404,11 +404,7 @@ fig.histogram(
 # It is plotted on top of the histogram for data1, and filled with color "bisque" using
 # a transparency of 50% ("@50").
 fig.histogram(
-    data=data2,
-    series=10,
-    fill="bisque@50",
-    pen="0.5p,gray30",
-    label="data2",
+    data=data2, series=10, fill="bisque@50", pen="0.5p,gray30", label="data2"
 )
 fig.legend()
 
