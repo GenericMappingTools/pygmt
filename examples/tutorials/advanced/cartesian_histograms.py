@@ -276,7 +276,7 @@ fig.histogram(
     frame=Frame(
         axes="WStr",
         xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=2, tick=1, unit="%", label="Frequency percent"),
+        yaxis=Axis(annot=True, unit="%", label="Frequency percent"),
     ),
     data=data2,
     series=10,
