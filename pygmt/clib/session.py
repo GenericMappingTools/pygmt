@@ -959,8 +959,8 @@ class Session:
             raise GMTTypeError(
                 dtype,
                 reason=(
-                    " Please cast the input to a supported dtype."
-                    " See https://www.pygmt.org/latest/techref/array_dtypes.html."
+                    "Please cast the input to a supported dtype. "
+                    "See https://www.pygmt.org/latest/techref/array_dtypes.html."
                 ),
             )
         if dtype in DTYPES_NUMERIC and not array.dtype.isnative:
