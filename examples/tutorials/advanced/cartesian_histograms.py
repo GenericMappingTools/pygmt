@@ -397,7 +397,7 @@ fig.histogram(
     series=10,
     fill="lightbrown",
     pen="0.5p,gray30",
-    label="data1",
+    label="data1",  # Set legend entry
 )
 
 # Create histogram for data2
