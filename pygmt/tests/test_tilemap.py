@@ -74,6 +74,22 @@ def test_tilemap_ogc_crs84_crosses_dateline():
     )
 
 
+@pytest.mark.skipif(
+    not (_HAS_CONTEXTILY and _HAS_RIOXARRAY),
+    reason="contextily and rioxarray are not installed",
+)
+def test_tilemap_ogc_crs84_single_0_360_region():
+    """Create a tilemap for a single region in the 0-360 convention."""
+    fig = Figure()
+    fig.tilemap(
+        region=[200.0, 250.0, -48.0, -9.0],
+        zoom=2,
+        source=contextily.providers.OpenStreetMap.Mapnik,
+        frame=Axis(annot=True, tick=True, grid=True),
+        projection="R225/5c",
+    )
+
+
 @pytest.mark.mpl_image_compare
 @pytest.mark.parametrize("no_clip", [False, True])
 @pytest.mark.skipif(
