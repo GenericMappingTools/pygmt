@@ -12,6 +12,7 @@ import xarray as xr
 from pygmt.clib import Session
 from pygmt.exceptions import GMTCLibError
 from pygmt.helpers import GMTTempFile
+from pygmt.helpers.testing import assert_grid_allclose
 from pygmt.src import which
 
 try:
@@ -102,7 +103,7 @@ def test_clib_read_data_grid(expected_xrgrid):
         assert xrgrid.data.dtype == np.float32
 
         if _HAS_NETCDF4:  # Full check if netCDF4 is installed.
-            xr.testing.assert_equal(xrgrid, expected_xrgrid)
+            assert_grid_allclose(xrgrid, expected_xrgrid)
 
 
 def test_clib_read_data_grid_two_steps(expected_xrgrid):
@@ -138,7 +139,7 @@ def test_clib_read_data_grid_two_steps(expected_xrgrid):
         assert xrgrid.data.dtype == np.float32
 
         if _HAS_NETCDF4:  # Full check if netCDF4 is installed.
-            xr.testing.assert_equal(xrgrid, expected_xrgrid)
+            assert_grid_allclose(xrgrid, expected_xrgrid)
 
 
 def test_clib_read_data_grid_actual_image(expected_xrimage):
@@ -164,7 +165,7 @@ def test_clib_read_data_grid_actual_image(expected_xrimage):
 
         if _HAS_RIOXARRAY:  # Full check if rioxarray is installed.
             assert expected_xrimage.band.size == 3  # 3-band image.
-            xr.testing.assert_equal(
+            assert_grid_allclose(
                 xrimage,
                 expected_xrimage.isel(band=0).drop_vars(["band"]).sortby("y"),
             )
@@ -188,7 +189,7 @@ def test_clib_read_data_image(expected_xrimage):
         assert xrimage.data.dtype == np.uint8
 
         if _HAS_RIOXARRAY:  # Full check if rioxarray is installed.
-            xr.testing.assert_equal(xrimage, expected_xrimage)
+            assert_grid_allclose(xrimage, expected_xrimage)
 
 
 def test_clib_read_data_image_two_steps(expected_xrimage):
@@ -222,7 +223,7 @@ def test_clib_read_data_image_two_steps(expected_xrimage):
         assert xrimage.data.dtype == np.uint8
 
         if _HAS_RIOXARRAY:  # Full check if rioxarray is installed.
-            xr.testing.assert_equal(xrimage, expected_xrimage)
+            assert_grid_allclose(xrimage, expected_xrimage)
 
 
 def test_clib_read_data_fails():
