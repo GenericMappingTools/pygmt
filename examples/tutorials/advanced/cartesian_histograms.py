@@ -395,7 +395,6 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=frame,
     data=data1,
     series=10,
     fill="lightbrown",
@@ -413,7 +412,7 @@ fig.histogram(
     pen="0.5p,gray30",
     label="data2",
     # Plot frame again to cover the bottom outlines of the bars of the second histogram
-    frame=0,
+    frame=frame,
 )
 fig.legend()
 
@@ -443,7 +442,6 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=frame,
     data=data_merge,
     series=10,
     fill="bisque",
@@ -455,7 +453,7 @@ fig.histogram(
 # Create histogram for data1
 # It is plotted on top of the histogram for data2
 fig.histogram(
-    data=data1, series=10, fill="lightbrown", pen="0.5p,gray30", label="data1", frame=0
+    data=data1, series=10, fill="lightbrown", pen="0.5p,gray30", label="data1", frame=frame
 )
 
 fig.legend()
@@ -489,7 +487,6 @@ fig = pygmt.Figure()
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=frame,
     data=data1,
     series=bin_width,
     fill="lightbrown",
@@ -506,7 +503,7 @@ fig.histogram(
     bar_width=bar_width,
     bar_offset=bar_offset,
     label="data2",
-    frame=0,
+    frame=frame,
 )
 
 fig.legend()
