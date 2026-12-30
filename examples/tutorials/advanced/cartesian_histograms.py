@@ -12,6 +12,8 @@ In this tutorial, different histogram related aspects are addressed:
 """
 
 # %%
+import copy
+
 import numpy as np
 import pygmt
 from pygmt.params import Axis, Frame, Pattern
@@ -253,6 +255,10 @@ fig.show()
 # ``histtype`` parameter to ``"percent"``. For further
 # options please have a look at the documentation of :meth:`pygmt.Figure.histogram`.
 
+frame2 = copy.deepcopy(frame)
+frame2.yaxis.unit = "%"
+frame2.yaxis.label = "Frequency percent"
+
 fig = pygmt.Figure()
 
 # Create histogram for data2 showing counts
@@ -273,11 +279,7 @@ fig.shift_origin(xshift="w+2c")
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10),
-        yaxis=Axis(annot=True, unit="%", label="Frequency percent"),
-    ),
+    frame=frame2,
     data=data2,
     series=10,
     fill="bisque",
@@ -486,6 +488,9 @@ bar_width = bin_width / 3
 # Offset the bars to align each bar with the left limit of the corresponding bin
 bar_offset = bar_width / 2
 
+frame3 = copy.deepcopy(frame)
+frame3.xaxis.grid = 10
+
 fig = pygmt.Figure()
 pygmt.config(MAP_GRID_PEN="0.01p,gray60,2_2")
 
@@ -509,11 +514,7 @@ fig.histogram(
     bar_width=bar_width,
     bar_offset=bar_offset,
     label="data2",
-    frame=Frame(
-        axes="WStr",
-        xaxis=Axis(annot=20, tick=10, grid=10),
-        yaxis=Axis(annot=True, label="Counts"),
-    ),
+    frame=frame3,
 )
 
 fig.legend()
