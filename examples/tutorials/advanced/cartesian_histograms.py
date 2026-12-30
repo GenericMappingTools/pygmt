@@ -486,7 +486,11 @@ bar_width = bin_width / 2
 # Offset the bars to align each bar with the left limit of the corresponding bin
 bar_offset = bar_width / 2
 
+frame2 = frame
+frame2.xaxis.grid = 10
+
 fig = pygmt.Figure()
+pygmt.config(MAP_GRID_PEN="0.01p,gray60,2_2")
 
 # Create histogram for data1
 fig.histogram(
@@ -508,7 +512,7 @@ fig.histogram(
     bar_width=bar_width,
     bar_offset=bar_offset,
     label="data2",
-    frame=frame,
+    frame=frame2,
 )
 
 fig.legend()
