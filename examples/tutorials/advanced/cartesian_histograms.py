@@ -484,7 +484,6 @@ bar_width = bin_width / 2
 bar_offset = bin_width / 4
 
 fig = pygmt.Figure()
-pygmt.config(MAP_GRID_PEN="0.01p,gray60,2_2")
 
 # Create histogram for data1
 fig.histogram(
