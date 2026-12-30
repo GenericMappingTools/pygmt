@@ -187,8 +187,8 @@ class GMTDataArrayAccessor:
         self._obj = xarray_obj
 
         # Default to Gridline registration and Cartesian grid type
-        self._registration = GridRegistration.GRIDLINE
-        self._gtype = GridType.CARTESIAN
+        _registration: int = GridRegistration.GRIDLINE
+        _gtype: int = GridType.CARTESIAN
 
         # If the source file exists, get grid registration and grid type from the last
         # two columns of the shortened summary information of grdinfo.
@@ -197,8 +197,8 @@ class GMTDataArrayAccessor:
                 _registration, _gtype = map(
                     int, grdinfo(_source, per_column="n").split()[-2:]
                 )
-            self._registration = GridRegistration(_registration)
-            self._gtype = GridType(_gtype)
+        self._registration = GridRegistration(_registration)
+        self._gtype = GridType(_gtype)
 
     @property
     def registration(self) -> GridRegistration:
