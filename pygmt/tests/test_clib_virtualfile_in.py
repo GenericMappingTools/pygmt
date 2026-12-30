@@ -9,9 +9,8 @@ import numpy as np
 import pandas as pd
 import pytest
 import xarray as xr
-from packaging.version import Version
 from pygmt import clib
-from pygmt.clib import __gmt_version__
+from pygmt.clib import _gmt_version_is
 from pygmt.exceptions import GMTInvalidInput
 from pygmt.helpers import GMTTempFile, data_kind
 
@@ -105,7 +104,7 @@ def test_virtualfile_in_fail_non_valid_data(data):
 
 # TODO(GMT>6.5.0): Remove the xfail marker for GMT<=6.5.0.
 @pytest.mark.xfail(
-    condition=Version(__gmt_version__) <= Version("6.5.0"),
+    condition=_gmt_version_is("<=6.5.0"),
     reason="Upstream bug fixed in https://github.com/GenericMappingTools/gmt/pull/8600",
 )
 def test_virtualfile_in_matrix_string_dtype():

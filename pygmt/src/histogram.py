@@ -6,10 +6,9 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Literal
 
-from packaging.version import Version
 from pygmt._typing import PathLike, TableLike
 from pygmt.alias import Alias, AliasSystem, _to_string
-from pygmt.clib import Session, __gmt_version__
+from pygmt.clib import Session, _gmt_version_is
 from pygmt.exceptions import GMTParameterError, GMTTypeError
 from pygmt.helpers import (
     build_arg_list,
@@ -496,7 +495,7 @@ def histogram(  # ruff: ignore[too-many-branches]
 
     _series = _parse_series(series)
     # TODO(GMT>6.7.0): Remove this workaround for GMT issue #9330.
-    if Version(__gmt_version__) <= Version("6.7.0") and _series is not None:
+    if _gmt_version_is("<=6.7.0") and _series is not None:
         # Check if region is set or was set previously.
         _auto_region = aliasdict.get("R") is None and self.region is None
         _min_max_inc = isinstance(_series, str) and _series.count("/") == 2
