@@ -8,7 +8,7 @@ In this tutorial, different histogram related aspects are addressed:
 - General set up: bin width, bar fill
 - Histogram styles: bar orientation, stair-steps
 - Histogram types: count and frequency percent, cumulative values, distribution curve
-- Multi-dataset histograms: grouped bars, stacked bars, overlaied bars
+- Multi data set histograms: grouped bars, stacked bars, overlaid bars
 """
 
 # %%
@@ -371,8 +371,8 @@ fig.show()
 
 
 # %%
-# Multi-dataset histograms
-# ------------------------
+# Multi data set histograms
+# -------------------------
 #
 
 # %%
