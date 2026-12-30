@@ -46,8 +46,8 @@ frame = Frame(
 fig = pygmt.Figure()
 
 fig.histogram(
-    # Define the plot range as a list of xmin, xmax, ymin, ymax
-    # Let ymin and ymax determined automatically by setting both to the same value
+    # Define the plot range as a list of xmin, xmax, ymin, ymax; let ymin and ymax
+    # determined automatically by setting both to zero.
     region=[0, 200, 0, 0],
     # Cartesian projection with a width of 8 centimeters
     projection="X8c",
