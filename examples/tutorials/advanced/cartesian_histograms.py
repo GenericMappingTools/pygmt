@@ -482,7 +482,7 @@ fig.show()
 bin_width = 10
 # Calculate the bar width in respect to the bin width, here for two data sets half of
 # the bin width
-bar_width = bin_width / 2
+bar_width = bin_width / 3
 # Offset the bars to align each bar with the left limit of the corresponding bin
 bar_offset = bar_width / 2
 
