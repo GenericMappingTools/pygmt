@@ -411,7 +411,7 @@ fig.histogram(
     fill="bisque@50",
     pen="0.5p,gray30",
     label="data2",
-    # Plot frame again to cover the bottom outlines of the bars of the second histogram
+    # Plot frame together with second histogram to cover the bottom outlines of the bars.
     frame=frame,
 )
 fig.legend()
