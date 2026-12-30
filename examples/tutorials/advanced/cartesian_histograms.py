@@ -453,7 +453,12 @@ fig.histogram(
 # Create histogram for data1
 # It is plotted on top of the histogram for data2
 fig.histogram(
-    data=data1, series=10, fill="lightbrown", pen="0.5p,gray30", label="data1", frame=frame
+    data=data1,
+    series=10,
+    fill="lightbrown",
+    pen="0.5p,gray30",
+    label="data1",
+    frame=frame,
 )
 
 fig.legend()
