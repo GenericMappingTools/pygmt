@@ -21,10 +21,10 @@ def _as_native_contiguous_array(
     """
     Return a C-contiguous array in native byte order for GMT.
     """
-    array = np.asarray(data, dtype=dtype)
-    # GMT receives a pointer and a type code, without NumPy's byte order.
-    native = None if array.dtype.isnative else array.dtype.newbyteorder("=")
-    return np.ascontiguousarray(array, dtype=native)
+    array = np.ascontiguousarray(data, dtype=dtype)
+    if not array.dtype.isnative:
+        array = np.asarray(array, dtype=array.dtype.newbyteorder("="))
+    return array
 
 
 def dataarray_to_matrix(
