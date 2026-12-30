@@ -484,7 +484,7 @@ bin_width = 10
 # the bin width
 bar_width = bin_width / 2
 # Offset the bars to align each bar with the left limit of the corresponding bin
-bar_offset = bin_width / 4
+bar_offset = bar_width / 2
 
 fig = pygmt.Figure()
 
