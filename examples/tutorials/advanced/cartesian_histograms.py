@@ -8,7 +8,7 @@ In this tutorial, different histogram related aspects are addressed:
 - General set up: bin width, bar fill
 - Histogram styles: bar orientation, stair-steps
 - Histogram types: count and frequency percent, cumulative values, distribution curve
-- Multi data set histograms: grouped bars, stacked bars, overlaid bars
+- Multi-dataset histograms: grouped bars, stacked bars, overlaid bars
 """
 
 # %%
@@ -22,7 +22,7 @@ from pygmt.params import Axis, Frame, Pattern
 # Generate random data from a normal distribution
 rng = np.random.default_rng(seed=100)
 
-# Create two sample data sets
+# Create two sample datasets
 mean, stddev = 100, 20  # Mean and standard deviation of the distribution
 data1 = rng.normal(loc=mean, scale=stddev, size=42)
 data2 = rng.normal(loc=mean, scale=stddev * 2, size=42)
@@ -373,8 +373,8 @@ fig.show()
 
 
 # %%
-# Multi data set histograms
-# -------------------------
+# Multi-dataset histograms
+# ------------------------
 #
 
 # %%
@@ -382,14 +382,14 @@ fig.show()
 # ~~~~~~~~~~~~~
 #
 # Overlaid or overlapping bars can be achieved by plotting two or several histograms,
-# each for one data set, on top of each other. The legend entry can be specified via
+# each for one dataset, on top of each other. The legend entry can be specified via
 # the ``label`` parameter.
 #
 # Limitations of histograms with overlaid bars are:
 #
 # - Mixing of colors or/and patterns
-# - Visually more colors or/and patterns than data sets
-# - Visually a "third histogram" (or more in case of more than two data sets)
+# - Visually more colors or/and patterns than datasets
+# - Visually a "third histogram" (or more in case of more than two datasets)
 
 fig = pygmt.Figure()
 
@@ -426,7 +426,7 @@ fig.show()
 # ~~~~~~~~~~~~
 #
 # Histograms with stacked bars are not directly supported by PyGMT. Thus, before
-# plotting, combined data sets have to be created from the single data sets. Then,
+# plotting, combined datasets have to be created from the single datasets. Then,
 # stacked bars can be achieved similar to overlaid bars via plotting two or several
 # histograms on top of each other.
 #
@@ -435,12 +435,12 @@ fig.show()
 # - No common baseline
 # - Partly not directly clear whether overlaid or stacked bars
 
-# Combine the two data sets to one data set
+# Combine the two datasets to one dataset
 data_merge = np.concatenate((data1, data2), axis=None)
 
 fig = pygmt.Figure()
 
-# Create histogram for data2 by using the combined data set
+# Create histogram for data2 by using the combined dataset
 fig.histogram(
     region=[0, 200, 0, 0],
     projection="X8c",
@@ -448,7 +448,7 @@ fig.histogram(
     series=10,
     fill="bisque",
     pen="0.5p,gray30",
-    # The combined data set appears in the final histogram visually as data set data2
+    # The combined dataset appears in the final histogram visually as dataset data2
     label="data2",
 )
 
@@ -478,11 +478,11 @@ fig.show()
 # Limitations of histograms with grouped bars are:
 #
 # - Careful setting width and position of the bars in respect to the bin width
-# - Difficult to see the variations of the single data sets
+# - Difficult to see the variations of the single datasets
 
 # Width used for binning the data
 bin_width = 10
-# Calculate the bar width in respect to the bin width, here for two data sets, being
+# Calculate the bar width in respect to the bin width, here for two datasets, being
 # a third of the bin width to have a small gap between the bar groups.
 bar_width = bin_width / 3
 # Offset the bars to align each bar with the left limit of the corresponding bin
