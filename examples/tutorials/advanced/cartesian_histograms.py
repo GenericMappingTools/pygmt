@@ -255,7 +255,7 @@ fig.show()
 
 frame2 = frame
 frame2.yaxis.unit = "%"
-frame2.yaxis.lable = "Frequency percent"
+frame2.yaxis.label = "Frequency percent"
 
 fig = pygmt.Figure()
 
