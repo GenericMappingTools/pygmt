@@ -1,0 +1,13 @@
+pygmt.clib.Session.set\_comment
+===============================
+
+.. currentmodule:: pygmt.clib
+
+.. automethod:: Session.set_comment
+
+.. minigallery:: pygmt.clib.Session.set_comment
+    :add-heading:
+
+.. raw:: html
+
+     <div style='clear:both'></div>
