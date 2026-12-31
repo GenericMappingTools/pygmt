@@ -1,5 +1,13 @@
 # Map author/committer names and/or email addresses for git.
 # Reference: https://git-scm.com/docs/gitmailmap
+#
+# To check contributor counts after applying the existing mappings, run:
+#
+#   git shortlog -sne --group=author --group=trailer:co-authored-by
+#
+# To reduce the maintenance burden, add a new alias only if it appears in more than
+# five commits as an author or co-author.
+#
 
 # Canonical identities: "Canonical Name <Canonical Email>"
 Dongdong Tian <seisman.info@gmail.com>

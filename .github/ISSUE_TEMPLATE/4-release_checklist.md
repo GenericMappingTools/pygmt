@@ -23,6 +23,7 @@ assignees: ''
 - [ ] Reserve a DOI on [Zenodo](https://zenodo.org) by clicking on "New Version"
 - [ ] Check [SPEC 0](https://scientific-python.org/specs/spec-0000/) to see if we need to bump the minimum supported versions of GMT, Python and core package dependencies (NumPy, pandas, xarray)
 - [ ] Review the ["PyGMT Team" page](https://www.pygmt.org/dev/team.html)
+- [ ] Run `git shortlog -sne --group=author --group=trailer:co-authored-by` to check for duplicate contributor identities and update `.mailmap` when necessary.
 - [ ] README looks good on TestPyPI. Visit [TestPyPI](https://test.pypi.org/project/pygmt/#history), click the latest pre-release, and check the homepage.
 - [ ] Review new parameter names added/changed for clarity and consistency across the API
 - [ ] Check to ensure that:
