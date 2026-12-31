@@ -357,7 +357,7 @@ fig.histogram(
 )
 
 # Creating a legend for the distribution curves can be done by plotting dummy data
-# outside the plotting region of the histogram and using the names and choosen pens of
+# outside the plotting region of the histogram and using the names and chosen pens of
 # the distributions, respectively.
 for pen, label in zip(
     ["1.5p,cyan2", "1.5p,steelblue,4_2", "1.5p,darkblue,2_2"],
