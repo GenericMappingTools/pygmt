@@ -1,11 +1,11 @@
-# Supported Array Dtypes
+# Supported Array dtypes
 
 PyGMT uses NumPy arrays as its core data structure for storing data and exchanging data
 with the GMT C API. This design allows PyGMT to support a wide range of array-like
 objects and data types (*dtypes*), as long as they can be converted to NumPy arrays.
 This page provides a comprehensive overview of the array dtypes supported by PyGMT.
 
-## Numeric Dtypes
+## Numeric dtypes
 
 In addition to Python's built-in numeric types ({class}`int` and {class}`float`), PyGMT
 supports most of the numeric dtypes provided by NumPy, pandas, and PyArrow.
@@ -66,7 +66,7 @@ pa.array([1, 2, 3], type=pa.uint8())
 ```
 :::
 
-## String Dtypes
+## String dtypes
 
 In addition to Python's built-in {class}`str` type, PyGMT also supports the following
 string dtypes:
@@ -99,7 +99,7 @@ pa.array(["a", "b", "c"], type=pa.string())
 ```
 :::
 
-## Datetime Dtypes
+## Datetime dtypes
 
 PyGMT supports a variety of datetime types:
 
@@ -112,7 +112,7 @@ PyGMT supports a variety of datetime types:
 - PyArrow: {func}`pyarrow.date32`, {func}`pyarrow.date64` and {func}`pyarrow.timestamp`
   with various resolutions and timezone support.
 
-## Timedelta Dtypes
+## Timedelta dtypes
 
 PyGMT supports NumPy arrays with the {class}`numpy.timedelta64` dtype. Timedelta values
 are passed to GMT as their underlying integer values, so their unit determines the
@@ -123,7 +123,7 @@ Timedelta values can also be used in sequence-valued parameters such as ``region
 The timedelta dtype does not, by itself, configure a GMT relative-time axis; configure
 GMT time settings explicitly when a relative-time axis is required.
 
-## Unsupported Dtypes
+## Unsupported dtypes
 
 The following dtypes are intentionally unsupported, and should be cast to an appropriate
 supported dtype before passing to PyGMT:
