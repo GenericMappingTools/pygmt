@@ -69,7 +69,7 @@
 * Document supported plot and distance units ([#4359](https://github.com/GenericMappingTools/pygmt/pull/4359))
 * Add blockmedian and surface gallery example ([#4771](https://github.com/GenericMappingTools/pygmt/pull/4771))
 * Demonstrate parameter 'straight_line' in tutorial 'Plotting lines' ([#4971](https://github.com/GenericMappingTools/pygmt/pull/4971))
-* Improve tutorial 'Cartesian histograms' ([#4965](https://github.com/GenericMappingTools/pygmt/pull/4965))
+* Improve tutorial 'Cartesian histograms' ([#4988](https://github.com/GenericMappingTools/pygmt/pull/4988))
 * Document the supported array dtypes ([#3582](https://github.com/GenericMappingTools/pygmt/pull/3582))
 * Figure.contour: Add an inline example ([#4934](https://github.com/GenericMappingTools/pygmt/pull/4934))
 * Figure.legend: Add an inline example ([#4930](https://github.com/GenericMappingTools/pygmt/pull/4930))
