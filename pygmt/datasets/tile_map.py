@@ -194,32 +194,58 @@ def load_tile_map(
         contextily_kwargs["headers"] = headers
 
     west, east, south, north = region
-    image, extent = contextily.bounds2img(
-        w=west, s=south, e=east, n=north, **contextily_kwargs
-    )
 
-    # Turn RGBA img from channel-last to channel-first and get 3-band RGB only
-    _image = image.transpose(2, 0, 1)  # Change image from (H, W, C) to (C, H, W)
-    rgb_image = _image[0:3, :, :]  # Get just RGB by dropping RGBA's alpha channel
+    # Web tile providers use longitudes in the range [-180, 180]. Split regions in
+    # 0-360 coordinates at the antimeridian, then reproject and join the two images in
+    # the requested coordinate range. This keeps Figure.tilemap compatible with GMT's
+    # 0-360 geographic regions.
+    regions = [(west, east, 0.0)]
+    if lonlat and crs != _source_crs:
+        if west < 180 < east <= 360:
+            regions = [(west, 180.0, 0.0), (-180.0, east - 360.0, 360.0)]
+        elif 180 <= west < east <= 360:
+            regions = [(west - 360.0, east - 360.0, 360.0)]
 
-    # Georeference RGB image into an xarray.DataArray
-    left, right, bottom, top = extent
-    dataarray = xr.DataArray(
-        data=rgb_image,
-        coords={
-            "band": np.array(object=[1, 2, 3], dtype=np.uint8),  # Red, Green, Blue
-            "y": np.linspace(start=top, stop=bottom, num=rgb_image.shape[1]),
-            "x": np.linspace(start=left, stop=right, num=rgb_image.shape[2]),
-        },
-        dims=("band", "y", "x"),
-    )
+    rasters = []
+    for region_west, region_east, longitude_offset in regions:
+        image, extent = contextily.bounds2img(
+            w=region_west, s=south, e=region_east, n=north, **contextily_kwargs
+        )
 
-    # If rioxarray is installed, set the coordinate reference system.
-    if hasattr(dataarray, "rio"):
-        dataarray = dataarray.rio.write_crs(input_crs=_source_crs)
+        # Turn RGBA img from channel-last to channel-first and get 3-band RGB only
+        _image = image.transpose(2, 0, 1)  # Change image from (H, W, C) to (C, H, W)
+        rgb_image = _image[0:3, :, :]  # Get just RGB by dropping RGBA's alpha channel
 
-        # Reproject raster image from the source CRS to the specified CRS.
-        if crs != _source_crs:
-            dataarray = dataarray.rio.reproject(dst_crs=crs)
+        # Georeference RGB image into an xarray.DataArray
+        left, right, bottom, top = extent
+        dataarray = xr.DataArray(
+            data=rgb_image,
+            coords={
+                "band": np.array(object=[1, 2, 3], dtype=np.uint8),  # Red, Green, Blue
+                "y": np.linspace(start=top, stop=bottom, num=rgb_image.shape[1]),
+                "x": np.linspace(start=left, stop=right, num=rgb_image.shape[2]),
+            },
+            dims=("band", "y", "x"),
+        )
+
+        # If rioxarray is installed, set the coordinate reference system.
+        if hasattr(dataarray, "rio"):
+            dataarray = dataarray.rio.write_crs(input_crs=_source_crs)
+
+            # Reproject raster image from the source CRS to the specified CRS.
+            if crs != _source_crs:
+                dataarray = dataarray.rio.reproject(dst_crs=crs)
+
+        if len(regions) > 1:
+            # Remove tile padding before joining the two sides of the antimeridian.
+            dataarray = dataarray.sel(x=slice(region_west, region_east))
+        if longitude_offset != 0.0:
+            dataarray = dataarray.assign_coords(x=dataarray.x + longitude_offset)
+        rasters.append(dataarray)
+
+    if len(rasters) > 1:
+        dataarray = xr.concat(
+            rasters, dim="x", join="override", combine_attrs="override"
+        )
 
     return dataarray
