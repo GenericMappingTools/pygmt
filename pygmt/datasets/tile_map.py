@@ -60,6 +60,8 @@ def load_tile_map(
         The bounding box of the map in the form of a list [*xmin*, *xmax*, *ymin*,
         *ymax*]. These coordinates should be in longitude/latitude if ``lonlat=True`` or
         Spherical Mercator (EPSG:3857) if ``lonlat=False``.
+        With ``lonlat=True`` and ``crs="OGC:CRS84"``, longitudes may also range
+        from 0° to 360° (e.g., ``[120, 190, -48, -9]`` to cross the dateline).
     zoom
         Level of detail. Higher levels (e.g. ``22``) mean a zoom level closer to the
         Earth's surface, with more tiles covering a smaller geographical area and thus
@@ -194,9 +196,19 @@ def load_tile_map(
         contextily_kwargs["headers"] = headers
 
     west, east, south, north = region
-    image, extent = contextily.bounds2img(
-        w=west, s=south, e=east, n=north, **contextily_kwargs
-    )
+    if (
+        lonlat
+        and crs == "OGC:CRS84"
+        and _source_crs == "EPSG:3857"
+        and 0 <= west < east <= 360
+        and east > 180
+    ):
+        image, extent, shift = _wrapped_tiles(region, **contextily_kwargs)
+    else:
+        shift = 0
+        image, extent = contextily.bounds2img(
+            w=west, s=south, e=east, n=north, **contextily_kwargs
+        )
 
     # Turn RGBA img from channel-last to channel-first and get 3-band RGB only
     _image = image.transpose(2, 0, 1)  # Change image from (H, W, C) to (C, H, W)
@@ -222,4 +234,52 @@ def load_tile_map(
         if crs != _source_crs:
             dataarray = dataarray.rio.reproject(dst_crs=crs)
 
+    if shift:
+        dataarray = dataarray.assign_coords(x=dataarray.x + shift)
+        dataarray = dataarray.rio.write_transform()
+
     return dataarray
+
+
+def _wrapped_tiles(
+    region: Sequence[float], **kwargs
+) -> tuple[np.ndarray, tuple[float, float, float, float], int]:
+    """
+    Load Web Mercator tiles east of 180° and return the image, its extent in
+    pixel centers and the offset to restore after reprojection.
+    """
+    west, east, south, north = region
+    if west >= 180:
+        start, stop = west - 360, east - 360
+    else:
+        start, stop = west, 180
+        # Contextily would otherwise pick different resolutions for unequal halves.
+        if kwargs["zoom"] == "auto":
+            zoom = contextily.tile._calculate_zoom(west, south, east, north)
+            zoom += kwargs.pop("zoom_adjust") or 0
+            source = kwargs["source"] or contextily.providers.OpenStreetMap.HOT
+            kwargs["zoom"] = min(zoom, getattr(source, "max_zoom", zoom))
+
+    image, (left, right, bottom, top) = contextily.bounds2img(
+        w=start, s=south, e=stop, n=north, **kwargs
+    )
+    shift = 180
+    if left == -right:
+        # At zoom zero a single tile covers the globe, starting at -180°.
+        image = np.roll(image, shift=image.shape[1] // 2, axis=1)
+    elif west >= 180:
+        shift = 360
+    else:
+        other, (xmin, xmax, _, _) = contextily.bounds2img(
+            w=-180, s=south, e=east - 360, n=north, **kwargs
+        )
+        image = np.concatenate((image, other), axis=1)
+        # Center the mosaic on the dateline before reprojecting. Web Mercator
+        # x is linear in longitude, so both edges of the dateline map to x=0.
+        left, right = left - right, xmax - xmin
+
+    # Contextily returns tile edges. Keep pixel centers inside the Web Mercator
+    # bounds so reprojection does not wrap a half pixel around the globe.
+    dx = (right - left) / (2 * image.shape[1])
+    dy = (top - bottom) / (2 * image.shape[0])
+    return image, (left + dx, right - dx, bottom + dy, top - dy), shift
