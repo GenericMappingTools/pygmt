@@ -9,7 +9,9 @@ import pytest
 import xarray as xr
 from pygmt import grdcut
 from pygmt.datasets import load_blue_marble
+from pygmt.enums import GridRegistration, GridType
 from pygmt.helpers import GMTTempFile
+from pygmt.helpers.testing import assert_grid_allclose
 
 try:
     import rioxarray
@@ -32,7 +34,7 @@ def fixture_expected_image():
     """
     Load the expected grdcut image result.
     """
-    return xr.DataArray(
+    image = xr.DataArray(
         data=np.array(
             [
                 [[90, 93, 95, 90], [91, 90, 91, 91], [91, 90, 89, 90]],
@@ -52,6 +54,9 @@ def fixture_expected_image():
             "add_offset": 0.0,
         },
     )
+    image.gmt.gtype = GridType.GEOGRAPHIC
+    image.gmt.registration = GridRegistration.PIXEL
+    return image
 
 
 @pytest.mark.benchmark
@@ -60,7 +65,7 @@ def test_grdcut_image_file(region, expected_image):
     Test grdcut on an input image file.
     """
     result = grdcut("@earth_day_01d", region=region, kind="image")
-    xr.testing.assert_allclose(a=result, b=expected_image)
+    assert_grid_allclose(result, expected_image)
 
 
 @pytest.mark.benchmark
@@ -71,7 +76,7 @@ def test_grdcut_image_dataarray(region, expected_image):
     """
     raster = load_blue_marble()
     result = grdcut(raster, region=region, kind="image")
-    xr.testing.assert_allclose(a=result, b=expected_image)
+    assert_grid_allclose(result, expected_image)
 
 
 def test_grdcut_image_file_in_file_out(region, expected_image):
@@ -85,4 +90,4 @@ def test_grdcut_image_file_in_file_out(region, expected_image):
         if _HAS_RIOXARRAY:
             with rioxarray.open_rasterio(tmp.name) as raster:
                 image = raster.load().drop_vars("spatial_ref")
-                xr.testing.assert_allclose(a=image, b=expected_image)
+                assert_grid_allclose(image, expected_image)
