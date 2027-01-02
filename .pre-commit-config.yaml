@@ -32,7 +32,7 @@ repos:
       - id: tombi-lint
         args: ["--cache-ttl", "604800"]  # Set the cache expiration time to 7 days
   - repo: https://github.com/owenlamont/ryl-pre-commit
-    rev: v0.30.0
+    rev: v0.31.0
     hooks:
       - id: ryl-check
         args: ["--fix"]
